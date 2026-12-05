@@ -9,10 +9,12 @@
         <div class="topbar-title">
             <i class="fas fa-undo-alt text-warning"></i>
             <span>Financial Oversight: Refund Approval Queue</span>
-            <span class="badge bg-warning text-dark rounded-pill ms-2" id="pendingRefundsBadge" style="font-size: 12px; font-family: 'Raleway', sans-serif;">2 Pending</span>
+            <span class="badge bg-warning text-dark rounded-pill ms-2" id="pendingRefundsBadge"
+                style="font-size: 12px; font-family: 'Raleway', sans-serif;">2 Pending</span>
         </div>
         <div class="topbar-actions">
-            <button type="button" class="btn btn-secondary" onclick="loadRefunds()" style="font-size: 13px; padding: 8px 16px;">
+            <button type="button" class="btn btn-secondary" onclick="loadRefunds()"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-sync-alt me-1"></i> Refresh
             </button>
             <a href="/admin/revenue" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
@@ -47,19 +49,24 @@
 <!-- Modal: Confirm Refund Approval (Section K.8 Spec) -->
 <div class="app-modal-overlay" id="approveRefundModal">
     <div class="app-modal-card" style="max-width: 500px; text-align: left;">
-        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.2) !important;">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+            style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
             <h5 class="m-0 fw-bold text-success" style="font-family: 'Cinzel', serif;">
                 <i class="fas fa-shield-check me-2"></i> Confirm Refund Approval
             </h5>
-            <button type="button" onclick="closeApproveModal()" style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
+            <button type="button" onclick="closeApproveModal()"
+                style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
         </div>
         <div class="alert alert-warning py-2 small mb-3">
-            <i class="fas fa-exclamation-triangle me-1"></i> <strong>Irreversible Audit Action:</strong> Approving this refund triggers credit to guest ledger and registers before/after state diff in <code>audit_logs</code>.
+            <i class="fas fa-exclamation-triangle me-1"></i> <strong>Irreversible Audit Action:</strong> Approving this
+            refund triggers credit to guest ledger and registers before/after state diff in <code>audit_logs</code>.
         </div>
         <p class="mb-3" style="color: var(--text-bright);">
-            Authorize full refund <strong id="modalRefundId" class="text-warning">rf_88</strong> for <strong class="text-success" id="modalRefundAmount">₹4,500.00</strong>?
+            Authorize full refund <strong id="modalRefundId" class="text-warning">rf_88</strong> for <strong
+                class="text-success" id="modalRefundAmount">₹4,500.00</strong>?
         </p>
-        <div class="d-flex justify-content-end gap-2 pt-2 border-top" style="border-color: rgba(212,175,55,0.2) !important;">
+        <div class="d-flex justify-content-end gap-2 pt-2 border-top"
+            style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
             <button type="button" class="btn btn-secondary" onclick="closeApproveModal()">Cancel</button>
             <button type="button" class="btn btn-primary" id="confirmApproveBtn" onclick="executeApproveRefund()">
                 <i class="fas fa-check me-1"></i> Authorize Refund
@@ -68,66 +75,68 @@
     </div>
 </div>
 
+{% endblock %}
+
 {% block extra_js %}
 <script>
-let refundRequests = [];
-let targetRefundId = null;
+    let refundRequests = [];
+    let targetRefundId = null;
 
-async function loadRefunds() {
-    const tbody = document.getElementById('refundsTableBody');
-    const stacked = document.getElementById('stackedRefunds');
-    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5"><div class="skeleton skeleton-title mx-auto" style="width: 40%;"></div><div class="skeleton skeleton-text mx-auto" style="width: 60%;"></div></td></tr>';
+    async function loadRefunds() {
+        const tbody = document.getElementById('refundsTableBody');
+        const stacked = document.getElementById('stackedRefunds');
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5"><div class="skeleton skeleton-title mx-auto" style="width: 40%;"></div><div class="skeleton skeleton-text mx-auto" style="width: 60%;"></div></td></tr>';
 
-    try {
-        const res = await fetch('/api/admin/refunds');
-        const json = await res.json();
-        tbody.innerHTML = '';
-        stacked.innerHTML = '';
+        try {
+            const res = await fetch('/api/admin/refunds');
+            const json = await res.json();
+            tbody.innerHTML = '';
+            stacked.innerHTML = '';
 
-        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
-            refundRequests = json.data;
-        } else {
-            refundRequests = [
-                {
-                    refund_id: 'rf_88',
-                    guest_name: 'Elena Rostova',
-                    booking_id: 'bk_5521',
-                    amount: 4500,
-                    reason: 'Flight cancelled due to inclement storm conditions >48h prior',
-                    requested_date: '2026-09-13T11:20:00Z',
-                    status: 'pending'
-                },
-                {
-                    refund_id: 'rf_89',
-                    guest_name: 'Marcus Brody',
-                    booking_id: 'bk_5540',
-                    amount: 8200,
-                    reason: 'Emergency medical quarantine certification attached',
-                    requested_date: '2026-09-13T09:45:00Z',
-                    status: 'pending'
-                }
-            ];
-        }
+            if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+                refundRequests = json.data;
+            } else {
+                refundRequests = [
+                    {
+                        refund_id: 'rf_88',
+                        guest_name: 'Elena Rostova',
+                        booking_id: 'bk_5521',
+                        amount: 4500,
+                        reason: 'Flight cancelled due to inclement storm conditions >48h prior',
+                        requested_date: '2026-09-13T11:20:00Z',
+                        status: 'pending'
+                    },
+                    {
+                        refund_id: 'rf_89',
+                        guest_name: 'Marcus Brody',
+                        booking_id: 'bk_5540',
+                        amount: 8200,
+                        reason: 'Emergency medical quarantine certification attached',
+                        requested_date: '2026-09-13T09:45:00Z',
+                        status: 'pending'
+                    }
+                ];
+            }
 
-        document.getElementById('pendingRefundsBadge').textContent = `${refundRequests.length} Pending`;
+            document.getElementById('pendingRefundsBadge').textContent = `${refundRequests.length} Pending`;
 
-        if (refundRequests.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5 text-muted">No pending refunds in the approval queue.</td></tr>';
-            stacked.innerHTML = '<div class="ui-empty-state"><div class="ui-empty-icon"><i class="fas fa-check-circle text-success"></i></div><div class="ui-empty-title">Queue Cleared</div><div class="ui-empty-message">All guest cancellation disputes have been resolved.</div></div>';
-            return;
-        }
+            if (refundRequests.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5 text-muted">No pending refunds in the approval queue.</td></tr>';
+                stacked.innerHTML = '<div class="ui-empty-state"><div class="ui-empty-icon"><i class="fas fa-check-circle text-success"></i></div><div class="ui-empty-title">Queue Cleared</div><div class="ui-empty-message">All guest cancellation disputes have been resolved.</div></div>';
+                return;
+            }
 
-        refundRequests.forEach(rf => {
-            const tr = document.createElement('tr');
-            tr.id = `row_${rf.refund_id}`;
+            refundRequests.forEach(rf => {
+                const tr = document.createElement('tr');
+                tr.id = `row_${rf.refund_id}`;
 
-            tr.innerHTML = `
+                tr.innerHTML = `
                 <td style="padding-left: 24px;">
                     <div class="fw-bold" style="color: var(--text-bright);">${rf.guest_name}</div>
                     <div style="font-size: 11px; color: var(--text-secondary);">Refund #${rf.refund_id}</div>
                 </td>
-                <td><span class="badge rounded-pill" style="background: rgba(212,175,55,0.15); color: var(--primary-color);">${rf.booking_id}</span></td>
-                <td class="fw-bold" style="color: #2ee59d; font-size: 15px;">₹${(rf.amount || 0).toLocaleString('en-IN')}</td>
+                <td><span class="badge rounded-pill" style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color);">${rf.booking_id}</span></td>
+                <td class="fw-bold" style="color: var(--teal); font-size: 15px;">₹${(rf.amount || 0).toLocaleString('en-IN')}</td>
                 <td style="color: var(--text-primary); font-size: 13px; max-width: 320px;">${rf.reason}</td>
                 <td style="color: var(--text-secondary); font-size: 12px;">${(rf.requested_date || '').replace('T', ' ').slice(0, 16)}</td>
                 <td class="text-end" style="padding-right: 24px;">
@@ -141,13 +150,13 @@ async function loadRefunds() {
                     </div>
                 </td>
             `;
-            tbody.appendChild(tr);
+                tbody.appendChild(tr);
 
-            // Stacked card for mobile/tablet <=1024px
-            const sCard = document.createElement('div');
-            sCard.className = 'stacked-card';
-            sCard.id = `scard_${rf.refund_id}`;
-            sCard.innerHTML = `
+                // Stacked card for mobile/tablet <=1024px
+                const sCard = document.createElement('div');
+                sCard.className = 'stacked-card';
+                sCard.id = `scard_${rf.refund_id}`;
+                sCard.innerHTML = `
                 <div class="stacked-card-row">
                     <span class="fw-bold" style="color: var(--text-bright);">${rf.guest_name}</span>
                     <span class="fw-bold text-success">₹${(rf.amount || 0).toLocaleString('en-IN')}</span>
@@ -165,72 +174,71 @@ async function loadRefunds() {
                     <button class="btn btn-sm btn-danger" onclick="rejectRefund('${rf.refund_id}')">Reject</button>
                 </div>
             `;
-            stacked.appendChild(sCard);
-        });
-    } catch (e) {
-        console.error(e);
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load refund requests');
+                stacked.appendChild(sCard);
+            });
+        } catch (e) {
+            console.error(e);
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load refund requests');
+        }
     }
-}
 
-function openApproveModal(refundId, amount) {
-    targetRefundId = refundId;
-    document.getElementById('modalRefundId').textContent = refundId;
-    document.getElementById('modalRefundAmount').textContent = `₹${amount.toLocaleString('en-IN')}`;
-    document.getElementById('approveRefundModal').classList.add('active');
-}
+    function openApproveModal(refundId, amount) {
+        targetRefundId = refundId;
+        document.getElementById('modalRefundId').textContent = refundId;
+        document.getElementById('modalRefundAmount').textContent = `₹${amount.toLocaleString('en-IN')}`;
+        document.getElementById('approveRefundModal').classList.add('active');
+    }
 
-function closeApproveModal() {
-    document.getElementById('approveRefundModal').classList.remove('active');
-}
+    function closeApproveModal() {
+        document.getElementById('approveRefundModal').classList.remove('active');
+    }
 
-async function executeApproveRefund() {
-    if (!targetRefundId) return;
-    const btn = document.getElementById('confirmApproveBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-spinner"></span> Approving...';
+    async function executeApproveRefund() {
+        if (!targetRefundId) return;
+        const btn = document.getElementById('confirmApproveBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="btn-spinner"></span> Approving...';
 
-    try {
-        const res = await fetch(`/api/admin/refunds/${targetRefundId}/approve`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' }
-        });
-        const json = await res.json();
-        if (json.ok) {
-            closeApproveModal();
-            if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Refund ${targetRefundId} approved & transaction updated to refunded.`);
+        try {
+            const res = await fetch(`/api/admin/refunds/${targetRefundId}/approve`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const json = await res.json();
+            if (json.ok) {
+                closeApproveModal();
+                if (window.AppConventions && AppConventions.Toast) {
+                    AppConventions.Toast.success(`Refund ${targetRefundId} approved & transaction updated to refunded.`);
+                }
+                // Remove from local memory
+                refundRequests = refundRequests.filter(r => r.refund_id !== targetRefundId);
+                document.getElementById(`row_${targetRefundId}`)?.remove();
+                document.getElementById(`scard_${targetRefundId}`)?.remove();
+                document.getElementById('pendingRefundsBadge').textContent = `${refundRequests.length} Pending`;
+            } else {
+                const errMsg = json.message || 'Failed to approve refund';
+                if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
             }
-            // Remove from local memory
-            refundRequests = refundRequests.filter(r => r.refund_id !== targetRefundId);
-            document.getElementById(`row_${targetRefundId}`)?.remove();
-            document.getElementById(`scard_${targetRefundId}`)?.remove();
+        } catch (e) {
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error executing refund');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-check me-1"></i> Authorize Refund';
+        }
+    }
+
+    function rejectRefund(refundId) {
+        if (window.confirm(`Are you sure you want to reject refund request ${refundId}?`)) {
+            if (window.AppConventions && AppConventions.Toast) {
+                AppConventions.Toast.info(`Refund ${refundId} marked as rejected.`);
+            }
+            document.getElementById(`row_${refundId}`)?.remove();
+            document.getElementById(`scard_${refundId}`)?.remove();
+            refundRequests = refundRequests.filter(r => r.refund_id !== refundId);
             document.getElementById('pendingRefundsBadge').textContent = `${refundRequests.length} Pending`;
-        } else {
-            const errMsg = json.message || 'Failed to approve refund';
-            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
         }
-    } catch (e) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error executing refund');
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-check me-1"></i> Authorize Refund';
     }
-}
 
-function rejectRefund(refundId) {
-    if (window.confirm(`Are you sure you want to reject refund request ${refundId}?`)) {
-        if (window.AppConventions && AppConventions.Toast) {
-            AppConventions.Toast.info(`Refund ${refundId} marked as rejected.`);
-        }
-        document.getElementById(`row_${refundId}`)?.remove();
-        document.getElementById(`scard_${refundId}`)?.remove();
-        refundRequests = refundRequests.filter(r => r.refund_id !== refundId);
-        document.getElementById('pendingRefundsBadge').textContent = `${refundRequests.length} Pending`;
-    }
-}
-
-document.addEventListener('DOMContentLoaded', loadRefunds);
+    document.addEventListener('DOMContentLoaded', loadRefunds);
 </script>
-{% endblock %}
 {% endblock %}

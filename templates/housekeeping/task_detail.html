@@ -9,22 +9,27 @@
         <a href="/staff/housekeeping" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
             <i class="fas fa-arrow-left me-1"></i> Back to Task Board
         </a>
-        <span class="badge rounded-pill px-3 py-2" style="background: rgba(212,175,55,0.15); color: var(--primary-color); border: 1px solid rgba(212,175,55,0.3);">
+        <span class="badge rounded-pill px-3 py-2"
+            style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);">
             Task ID: <strong>{{ task_id }}</strong>
         </span>
     </div>
 
     <!-- Main Card -->
-    <div class="card p-0 overflow-hidden mb-4" style="border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px; background: rgba(22, 34, 54, 0.85); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-        <div class="p-4 border-bottom" style="border-color: rgba(212, 175, 55, 0.2) !important; background: rgba(15, 26, 42, 0.8);">
+    <div class="card p-0 overflow-hidden mb-4"
+        style="border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--surface) 85%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <div class="p-4 border-bottom"
+            style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important; background: color-mix(in srgb, var(--surface) 80%, transparent);">
             <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
                 <div>
-                    <span class="badge bg-warning text-dark fw-bold fs-6 px-3 py-1 rounded mb-2">Room {{ task.room_id if task and task.room_id else '101' }}</span>
+                    <span class="badge bg-warning text-dark fw-bold fs-6 px-3 py-1 rounded mb-2">Room {{ task.room_id if
+                        task and task.room_id else '101' }}</span>
                     <h2 class="h4 fw-bold mb-1" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
                         {{ (task.type or 'turnover_clean')|replace('_', ' ')|title }}
                     </h2>
                     <p class="small mb-0" style="color: var(--text-secondary);">
-                        Origin: <strong>{{ task.created_from if task and task.created_from else 'Automated Checkout Clean' }}</strong>
+                        Origin: <strong>{{ task.created_from if task and task.created_from else 'Automated Checkout
+                            Clean' }}</strong>
                     </p>
                 </div>
                 <div class="text-md-end">
@@ -57,20 +62,23 @@
                 </button>
             </div>
 
-            <hr style="border-color: rgba(212, 175, 55, 0.2);">
+            <hr style="border-color: color-mix(in srgb, var(--teal) 20%, transparent);">
 
             <!-- Maintenance Reporting Section per Section E.3 -->
-            <div class="p-4 rounded-3 border" style="background: rgba(199, 0, 57, 0.08); border-color: rgba(199, 0, 57, 0.35) !important;">
+            <div class="p-4 rounded-3 border"
+                style="background: color-mix(in srgb, var(--bad) 8%, transparent); border-color: color-mix(in srgb, var(--bad) 35%, transparent) !important;">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
                     <div>
                         <h6 class="fw-bold mb-1 text-danger" style="font-family: 'Cinzel', serif; font-size: 16px;">
                             <i class="fas fa-exclamation-triangle me-1"></i> Maintenance Defect Discovered?
                         </h6>
                         <p class="small mb-0" style="color: var(--text-primary);">
-                            Found broken plumbing, AC leaking, electrical malfunction, or furniture damage during cleaning? Escalate immediately.
+                            Found broken plumbing, AC leaking, electrical malfunction, or furniture damage during
+                            cleaning? Escalate immediately.
                         </p>
                     </div>
-                    <button type="button" class="btn btn-danger" onclick="openReportModal()" style="font-size: 13px; padding: 10px 20px;">
+                    <button type="button" class="btn btn-danger" onclick="openReportModal()"
+                        style="font-size: 13px; padding: 10px 20px;">
                         <i class="fas fa-tools me-1"></i> Report Issue
                     </button>
                 </div>
@@ -82,16 +90,19 @@
 <!-- Report Issue Modal (Section E.3 Spec) -->
 <div class="app-modal-overlay" id="reportIssueModal">
     <div class="app-modal-card" style="max-width: 520px;">
-        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212, 175, 55, 0.25) !important;">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+            style="border-color: color-mix(in srgb, var(--teal) 25%, transparent) !important;">
             <h5 class="m-0 fw-bold" style="font-family: 'Cinzel', serif; color: var(--danger-color);">
                 <i class="fas fa-tools me-2"></i> Report Maintenance Defect
             </h5>
-            <button type="button" onclick="closeReportModal()" style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
+            <button type="button" onclick="closeReportModal()"
+                style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
         </div>
 
         <form id="reportIssueForm" onsubmit="submitReportIssue(event)" novalidate>
             <div class="alert alert-warning py-2 small mb-3">
-                <i class="fas fa-shield-alt me-1"></i> Submitting this issue puts <strong>Room {{ task.room_id if task and task.room_id else '101' }}</strong> into <strong>Maintenance block</strong> automatically.
+                <i class="fas fa-shield-alt me-1"></i> Submitting this issue puts <strong>Room {{ task.room_id if task
+                    and task.room_id else '101' }}</strong> into <strong>Maintenance block</strong> automatically.
             </div>
 
             <!-- Issue Type -->
@@ -111,7 +122,8 @@
             <!-- Description -->
             <div class="form-group mb-3">
                 <label class="form-label required" for="issueDescription">Description</label>
-                <textarea class="form-control" id="issueDescription" name="description" rows="3" maxlength="500" placeholder="State exact location and nature of the defect..." required></textarea>
+                <textarea class="form-control" id="issueDescription" name="description" rows="3" maxlength="500"
+                    placeholder="State exact location and nature of the defect..." required></textarea>
                 <div class="d-flex justify-content-between align-items-center mt-1">
                     <div class="form-field-error" data-for="description"></div>
                     <div class="small text-muted ms-auto"><span id="descCharCount">0</span>/500</div>
@@ -122,29 +134,34 @@
             <div class="form-group mb-3">
                 <label class="form-label" for="issuePhoto">Photo Evidence (Optional, max 5MB)</label>
                 <input type="file" class="form-control" id="issuePhoto" accept="image/*">
-                <div class="small mt-1" style="color: var(--text-secondary); font-size: 11px;">Image files only (JPG, PNG).</div>
+                <div class="small mt-1" style="color: var(--text-secondary); font-size: 11px;">Image files only (JPG,
+                    PNG).</div>
             </div>
 
             <!-- Priority -->
             <div class="form-group mb-4">
                 <label class="form-label required d-block">Priority Level</label>
                 <div class="d-flex gap-4">
-                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-primary); font-size: 13px;">
+                    <label
+                        style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-primary); font-size: 13px;">
                         <input type="radio" name="priorityRadio" value="low">
                         <span>Low</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-primary); font-size: 13px;">
+                    <label
+                        style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-primary); font-size: 13px;">
                         <input type="radio" name="priorityRadio" value="medium" checked>
                         <span>Medium</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: #ff6b6b; font-size: 13px; font-weight: bold;">
+                    <label
+                        style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--bad); font-size: 13px; font-weight: bold;">
                         <input type="radio" name="priorityRadio" value="high">
                         <span>High (Urgent)</span>
                     </label>
                 </div>
             </div>
 
-            <div class="d-flex justify-content-end gap-2 pt-2 border-top" style="border-color: rgba(212,175,55,0.2) !important;">
+            <div class="d-flex justify-content-end gap-2 pt-2 border-top"
+                style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                 <button type="button" class="btn btn-secondary" onclick="closeReportModal()">Cancel</button>
                 <button type="submit" class="btn btn-danger" id="submitIssueBtn">
                     <i class="fas fa-paper-plane me-1"></i> Submit Ticket
@@ -154,102 +171,103 @@
     </div>
 </div>
 
+{% endblock %}
+
 {% block extra_js %}
 <script>
-const taskId = "{{ task_id }}";
+    const taskId = "{{ task_id }}";
 
-document.getElementById('issueDescription')?.addEventListener('input', function() {
-    document.getElementById('descCharCount').textContent = this.value.length;
-});
+    document.getElementById('issueDescription')?.addEventListener('input', function () {
+        document.getElementById('descCharCount').textContent = this.value.length;
+    });
 
-function openReportModal() {
-    document.getElementById('reportIssueModal').classList.add('active');
-}
+    function openReportModal() {
+        document.getElementById('reportIssueModal').classList.add('active');
+    }
 
-function closeReportModal() {
-    document.getElementById('reportIssueModal').classList.remove('active');
-}
+    function closeReportModal() {
+        document.getElementById('reportIssueModal').classList.remove('active');
+    }
 
-async function setTaskStatus(status) {
-    try {
-        const res = await fetch(`/api/housekeeping/tasks/${taskId}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: status })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Task marked as ${status.replace(/_/g, ' ')}`);
+    async function setTaskStatus(status) {
+        try {
+            const res = await fetch(`/api/housekeeping/tasks/${taskId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: status })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                if (window.AppConventions && AppConventions.Toast) {
+                    AppConventions.Toast.success(`Task marked as ${status.replace(/_/g, ' ')}`);
+                }
+                setTimeout(() => window.location.reload(), 600);
+            } else {
+                const errMsg = json.message || 'Failed to update status';
+                if (window.AppConventions && AppConventions.Toast) {
+                    AppConventions.Toast.error(errMsg);
+                }
             }
-            setTimeout(() => window.location.reload(), 600);
-        } else {
-            const errMsg = json.message || 'Failed to update status';
+        } catch (e) {
             if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.error(errMsg);
+                AppConventions.Toast.error('Network error updating task status');
             }
         }
-    } catch (e) {
-        if (window.AppConventions && AppConventions.Toast) {
-            AppConventions.Toast.error('Network error updating task status');
+    }
+
+    async function submitReportIssue(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitIssueBtn');
+        const issueType = document.getElementById('issueType').value;
+        const description = document.getElementById('issueDescription').value.trim();
+        const priority = document.querySelector('input[name="priorityRadio"]:checked')?.value || 'medium';
+
+        if (!issueType) {
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Please select an issue category.');
+            return;
         }
-    }
-}
+        if (!description) {
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Please provide a description.');
+            return;
+        }
 
-async function submitReportIssue(e) {
-    e.preventDefault();
-    const btn = document.getElementById('submitIssueBtn');
-    const issueType = document.getElementById('issueType').value;
-    const description = document.getElementById('issueDescription').value.trim();
-    const priority = document.querySelector('input[name="priorityRadio"]:checked')?.value || 'medium';
+        btn.disabled = true;
+        btn.innerHTML = '<span class="btn-spinner"></span> Submitting...';
 
-    if (!issueType) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Please select an issue category.');
-        return;
-    }
-    if (!description) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Please provide a description.');
-        return;
-    }
-
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-spinner"></span> Submitting...';
-
-    try {
-        const res = await fetch(`/api/housekeeping/tasks/${taskId}/report-issue`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                issue_type: issueType,
-                description: description,
-                priority: priority
-            })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            closeReportModal();
-            if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Maintenance ticket ${json.data.maintenance_ticket_id} created. Room placed in maintenance block.`);
+        try {
+            const res = await fetch(`/api/housekeeping/tasks/${taskId}/report-issue`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    issue_type: issueType,
+                    description: description,
+                    priority: priority
+                })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                closeReportModal();
+                if (window.AppConventions && AppConventions.Toast) {
+                    AppConventions.Toast.success(`Maintenance ticket ${json.data.maintenance_ticket_id} created. Room placed in maintenance block.`);
+                }
+                setTimeout(() => {
+                    window.location.href = '/staff/housekeeping';
+                }, 1200);
+            } else {
+                const errMsg = json.message || 'Failed to file maintenance report';
+                if (window.AppConventions && AppConventions.Toast) {
+                    AppConventions.Toast.error(errMsg);
+                }
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Submit Ticket';
             }
-            setTimeout(() => {
-                window.location.href = '/staff/housekeeping';
-            }, 1200);
-        } else {
-            const errMsg = json.message || 'Failed to file maintenance report';
+        } catch (err) {
             if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.error(errMsg);
+                AppConventions.Toast.error('Network error submitting maintenance report');
             }
             btn.disabled = false;
             btn.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Submit Ticket';
         }
-    } catch (err) {
-        if (window.AppConventions && AppConventions.Toast) {
-            AppConventions.Toast.error('Network error submitting maintenance report');
-        }
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Submit Ticket';
     }
-}
 </script>
-{% endblock %}
 {% endblock %}

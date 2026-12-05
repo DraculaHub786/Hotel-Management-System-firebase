@@ -2,184 +2,36 @@
 
 {% block title %}Ticket #{{ ticket_id }} — Maintenance — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block content %}
-<div class="container py-4" style="max-width: 900px; padding-top: 30px;">
-    <!-- Breadcrumb -->
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <a href="/staff/maintenance" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
-            <i class="fas fa-arrow-left me-1"></i> Back to Ticket Queue
-        </a>
-        <span class="badge rounded-pill px-3 py-2" style="background: rgba(212,175,55,0.15); color: var(--primary-color); border: 1px solid rgba(212,175,55,0.3);">
-            Ticket Ref: <strong>{{ ticket_id }}</strong>
-        </span>
-    </div>
-
-    <!-- Stepper Card -->
-    <div class="card p-4 mb-4" style="background: rgba(22, 34, 54, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px;">
-        <h5 class="fw-bold mb-4" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-            <i class="fas fa-tools text-warning me-2"></i> Maintenance Lifecycle Flow
-        </h5>
-
-        <div class="stepper-wrapper mb-4">
-            <div class="stepper-item" id="step-reported">
-                <div class="step-counter"><i class="fas fa-bell"></i></div>
-                <div class="step-name">Reported</div>
-            </div>
-            <div class="stepper-item" id="step-assigned">
-                <div class="step-counter"><i class="fas fa-user-check"></i></div>
-                <div class="step-name">Assigned</div>
-            </div>
-            <div class="stepper-item" id="step-in_progress">
-                <div class="step-counter"><i class="fas fa-hammer"></i></div>
-                <div class="step-name">In Progress</div>
-            </div>
-            <div class="stepper-item" id="step-resolved">
-                <div class="step-counter"><i class="fas fa-check"></i></div>
-                <div class="step-name">Resolved</div>
-            </div>
-        </div>
-
-        <div class="d-flex flex-wrap gap-2 justify-content-center pt-2">
-            <button class="btn btn-sm btn-secondary" onclick="patchTicket('reported')">Mark Reported</button>
-            <button class="btn btn-sm btn-secondary" onclick="openAssignModal()">Assign Technician</button>
-            <button class="btn btn-sm btn-secondary" onclick="patchTicket('in_progress')">Mark In Progress</button>
-            <button class="btn btn-sm btn-primary" onclick="openResolveModal()">
-                <i class="fas fa-check-circle me-1"></i> Resolve & Restore Room
-            </button>
-        </div>
-    </div>
-
-    <!-- Ticket Detail Card -->
-    <div class="card p-0 overflow-hidden mb-4" style="background: rgba(22, 34, 54, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px;">
-        <div class="p-4 border-bottom" style="border-color: rgba(212, 175, 55, 0.2) !important; background: rgba(15, 26, 42, 0.8);">
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
-                <div>
-                    <span class="badge bg-warning text-dark fw-bold fs-6 px-3 py-1 rounded mb-2">Room {{ ticket.room_id if ticket and ticket.room_id else '204' }}</span>
-                    <h3 class="h4 fw-bold mb-1 text-capitalize" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-                        {{ ((ticket.issue_type if ticket and ticket.issue_type else 'ac_heating')|replace('_', ' ')) }}
-                    </h3>
-                    <p class="small mb-0" style="color: var(--text-secondary);">
-                        Technician Assigned: <strong style="color: var(--text-bright);">{{ ticket.assigned_to if ticket and ticket.assigned_to else 'Unassigned' }}</strong>
-                    </p>
-                </div>
-                <div class="text-md-end">
-                    <span id="currentStatusBadge" class="badge rounded-pill fs-6 px-3 py-2
-                        {% if ticket and ticket.status == 'resolved' %}bg-success text-white
-                        {% elif ticket and ticket.status == 'in_progress' %}bg-warning text-dark
-                        {% elif ticket and ticket.status == 'assigned' %}bg-info text-dark
-                        {% else %}bg-danger text-white{% endif %}">
-                        {{ ((ticket.status if ticket and ticket.status else 'reported')|replace('_', ' '))|title }}
-                    </span>
-                    <div class="small mt-2" style="color: var(--text-secondary);">
-                        Priority: <strong class="text-uppercase text-danger">{{ ticket.priority if ticket and ticket.priority else 'High' }}</strong>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="p-4">
-            <h6 class="fw-bold mb-2" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-                <i class="fas fa-file-alt text-warning me-2"></i> Defect Description
-            </h6>
-            <div class="p-3 rounded-3 mb-4" style="background: rgba(15,26,42,0.8); border: 1px solid rgba(212,175,55,0.2); color: var(--text-primary); font-size: 14px; line-height: 1.6;">
-                {{ ticket.description if ticket and ticket.description else 'AC unit leaking water near window and making vibrating sound.' }}
-            </div>
-
-            <!-- Resolution Note Box per Section J.2 -->
-            <div id="resolutionBox" class="{% if not (ticket and ticket.resolution_note) %}d-none{% endif %} mb-3">
-                <h6 class="fw-bold text-success mb-2" style="font-family: 'Cinzel', serif;">
-                    <i class="fas fa-clipboard-check me-1"></i> Engineering Resolution Note
-                </h6>
-                <div class="p-3 rounded-3" style="background: rgba(0,134,112,0.15); border: 1px solid rgba(0,134,112,0.35); color: #fff9e6;">
-                    <div id="resolutionText" class="mb-2 fw-semibold">{{ ticket.resolution_note if ticket and ticket.resolution_note else '' }}</div>
-                    <div class="small text-success d-flex align-items-center gap-1">
-                        <i class="fas fa-door-open"></i> Room status has been unblocked and returned to <strong>Available</strong> for front desk reservations.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Modal: Assign Technician -->
-<div class="app-modal-overlay" id="assignModal">
-    <div class="app-modal-card" style="max-width: 480px;">
-        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.2) !important;">
-            <h5 class="m-0 fw-bold" style="font-family: 'Cinzel', serif; color: var(--primary-color);">Assign Technician</h5>
-            <button type="button" onclick="closeAssignModal()" style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
-        </div>
-        <form onsubmit="handleAssign(event)">
-            <div class="form-group mb-3">
-                <label class="form-label required" for="technicianName">Select Maintenance Engineer</label>
-                <select id="technicianName" class="form-control" required>
-                    <option value="" disabled selected>Choose specialist...</option>
-                    <option value="Vikram Sharma (HVAC Lead)">Vikram Sharma (HVAC Lead)</option>
-                    <option value="Ramesh Patel (Plumbing Specialist)">Ramesh Patel (Plumbing Specialist)</option>
-                    <option value="Devendra Singh (Master Electrician)">Devendra Singh (Master Electrician)</option>
-                    <option value="Anand Kumar (Carpentry & Fixtures)">Anand Kumar (Carpentry & Fixtures)</option>
-                </select>
-            </div>
-            <div class="d-flex justify-content-end gap-2 pt-2 border-top" style="border-color: rgba(212,175,55,0.2) !important;">
-                <button type="button" class="btn btn-secondary" onclick="closeAssignModal()">Cancel</button>
-                <button type="submit" class="btn btn-primary">Save Assignment</button>
-            </div>
-        </form>
-    </div>
-</div>
-
-<!-- Modal: Resolve Ticket per Section J.2 -->
-<div class="app-modal-overlay" id="resolveModal">
-    <div class="app-modal-card" style="max-width: 520px;">
-        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.2) !important;">
-            <h5 class="m-0 fw-bold text-success" style="font-family: 'Cinzel', serif;">
-                <i class="fas fa-check-circle me-2"></i> Resolve Ticket & Unblock Room
-            </h5>
-            <button type="button" onclick="closeResolveModal()" style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
-        </div>
-        <form id="resolveForm" onsubmit="handleResolve(event)">
-            <div class="alert alert-success py-2 small mb-3">
-                <i class="fas fa-info-circle me-1"></i> Resolving this ticket automatically removes the maintenance hold on <strong>Room {{ ticket.room_id if ticket and ticket.room_id else '204' }}</strong>.
-            </div>
-            <div class="form-group mb-3">
-                <label class="form-label required" for="resolutionNoteInput">Resolution Work Performed</label>
-                <textarea id="resolutionNoteInput" class="form-control" rows="3" placeholder="Describe actions taken (e.g. Replaced AC compressor unit, cleared drain trap, tested thermostat)..." required></textarea>
-            </div>
-            <div class="d-flex justify-content-end gap-2 pt-2 border-top" style="border-color: rgba(212,175,55,0.2) !important;">
-                <button type="button" class="btn btn-secondary" onclick="closeResolveModal()">Cancel</button>
-                <button type="submit" class="btn btn-primary" id="btnConfirmResolve">
-                    <i class="fas fa-check me-1"></i> Resolve & Unblock
-                </button>
-            </div>
-        </form>
-    </div>
-</div>
-
+{% block extra_css %}
 <style>
-.stepper-wrapper {
+  .stepper-wrapper {
     display: flex;
     justify-content: space-between;
     position: relative;
     margin-bottom: 20px;
-}
-.stepper-wrapper::before {
+  }
+
+  .stepper-wrapper::before {
     position: absolute;
     top: 24px;
     left: 40px;
     right: 40px;
     height: 3px;
     content: '';
-    background: rgba(212, 175, 55, 0.2);
+    background: color-mix(in srgb, var(--teal) 20%, transparent);
     z-index: 1;
-}
-.stepper-item {
+  }
+
+  .stepper-item {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     flex: 1;
     z-index: 2;
-}
-.stepper-item .step-counter {
+  }
+
+  .stepper-item .step-counter {
     position: relative;
     z-index: 5;
     display: flex;
@@ -188,118 +40,297 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: #162236;
-    border: 2px solid rgba(212, 175, 55, 0.3);
+    background: var(--surface);
+    border: 2px solid color-mix(in srgb, var(--teal) 30%, transparent);
     color: var(--text-secondary);
     font-size: 18px;
     transition: all 0.3s;
-}
-.stepper-item .step-name {
+  }
+
+  .stepper-item .step-name {
     margin-top: 10px;
     font-size: 12px;
     font-weight: 600;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-}
-.stepper-item.active .step-counter {
+  }
+
+  .stepper-item.active .step-counter {
     border-color: var(--primary-color);
     background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    color: #0f1a2a;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
-}
-.stepper-item.active .step-name {
+    color: var(--surface);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--teal) 60%, transparent);
+  }
+
+  .stepper-item.active .step-name {
     color: var(--primary-color);
-}
-.stepper-item.completed .step-counter {
+  }
+
+  .stepper-item.completed .step-counter {
     border-color: var(--success-color);
     background: var(--success-color);
-    color: #ffffff;
-}
-.stepper-item.completed .step-name {
-    color: #2ee59d;
-}
+    color: var(--text);
+  }
+
+  .stepper-item.completed .step-name {
+    color: var(--teal);
+  }
 </style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 900px; padding-top: 30px;">
+  <!-- Breadcrumb -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <a href="/staff/maintenance" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
+      <i class="fas fa-arrow-left me-1"></i> Back to Ticket Queue
+    </a>
+    <span class="badge rounded-pill px-3 py-2"
+      style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);">
+      Ticket Ref: <strong>{{ ticket_id }}</strong>
+    </span>
+  </div>
+
+  <!-- Stepper Card -->
+  <div class="card p-4 mb-4"
+    style="background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px;">
+    <h5 class="fw-bold mb-4" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+      <i class="fas fa-tools text-warning me-2"></i> Maintenance Lifecycle Flow
+    </h5>
+
+    <div class="stepper-wrapper mb-4">
+      <div class="stepper-item" id="step-reported">
+        <div class="step-counter"><i class="fas fa-bell"></i></div>
+        <div class="step-name">Reported</div>
+      </div>
+      <div class="stepper-item" id="step-assigned">
+        <div class="step-counter"><i class="fas fa-user-check"></i></div>
+        <div class="step-name">Assigned</div>
+      </div>
+      <div class="stepper-item" id="step-in_progress">
+        <div class="step-counter"><i class="fas fa-hammer"></i></div>
+        <div class="step-name">In Progress</div>
+      </div>
+      <div class="stepper-item" id="step-resolved">
+        <div class="step-counter"><i class="fas fa-check"></i></div>
+        <div class="step-name">Resolved</div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center pt-2">
+      <button class="btn btn-sm btn-secondary" onclick="patchTicket('reported')">Mark Reported</button>
+      <button class="btn btn-sm btn-secondary" onclick="openAssignModal()">Assign Technician</button>
+      <button class="btn btn-sm btn-secondary" onclick="patchTicket('in_progress')">Mark In Progress</button>
+      <button class="btn btn-sm btn-primary" onclick="openResolveModal()">
+        <i class="fas fa-check-circle me-1"></i> Resolve & Restore Room
+      </button>
+    </div>
+  </div>
+
+  <!-- Ticket Detail Card -->
+  <div class="card p-0 overflow-hidden mb-4"
+    style="background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px;">
+    <div class="p-4 border-bottom"
+      style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important; background: color-mix(in srgb, var(--surface) 80%, transparent);">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+          <span class="badge bg-warning text-dark fw-bold fs-6 px-3 py-1 rounded mb-2">Room {{ ticket.room_id if ticket
+            and ticket.room_id else '204' }}</span>
+          <h3 class="h4 fw-bold mb-1 text-capitalize" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+            {{ ((ticket.issue_type if ticket and ticket.issue_type else 'ac_heating')|replace('_', ' ')) }}
+          </h3>
+          <p class="small mb-0" style="color: var(--text-secondary);">
+            Technician Assigned: <strong style="color: var(--text-bright);">{{ ticket.assigned_to if ticket and
+              ticket.assigned_to else 'Unassigned' }}</strong>
+          </p>
+        </div>
+        <div class="text-md-end">
+          <span id="currentStatusBadge" class="badge rounded-pill fs-6 px-3 py-2
+                        {% if ticket and ticket.status == 'resolved' %}bg-success text-white
+                        {% elif ticket and ticket.status == 'in_progress' %}bg-warning text-dark
+                        {% elif ticket and ticket.status == 'assigned' %}bg-info text-dark
+                        {% else %}bg-danger text-white{% endif %}">
+            {{ ((ticket.status if ticket and ticket.status else 'reported')|replace('_', ' '))|title }}
+          </span>
+          <div class="small mt-2" style="color: var(--text-secondary);">
+            Priority: <strong class="text-uppercase text-danger">{{ ticket.priority if ticket and ticket.priority else
+              'High' }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4">
+      <h6 class="fw-bold mb-2" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+        <i class="fas fa-file-alt text-warning me-2"></i> Defect Description
+      </h6>
+      <div class="p-3 rounded-3 mb-4"
+        style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); color: var(--text-primary); font-size: 14px; line-height: 1.6;">
+        {{ ticket.description if ticket and ticket.description else 'AC unit leaking water near window and making
+        vibrating sound.' }}
+      </div>
+
+      <!-- Resolution Note Box per Section J.2 -->
+      <div id="resolutionBox" class="{% if not (ticket and ticket.resolution_note) %}d-none{% endif %} mb-3">
+        <h6 class="fw-bold text-success mb-2" style="font-family: 'Cinzel', serif;">
+          <i class="fas fa-clipboard-check me-1"></i> Engineering Resolution Note
+        </h6>
+        <div class="p-3 rounded-3"
+          style="background: color-mix(in srgb, var(--teal) 15%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent); color: var(--text);">
+          <div id="resolutionText" class="mb-2 fw-semibold">{{ ticket.resolution_note if ticket and
+            ticket.resolution_note else '' }}</div>
+          <div class="small text-success d-flex align-items-center gap-1">
+            <i class="fas fa-door-open"></i> Room status has been unblocked and returned to <strong>Available</strong>
+            for front desk reservations.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Assign Technician -->
+<div class="app-modal-overlay" id="assignModal">
+  <div class="app-modal-card" style="max-width: 480px;">
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+      style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
+      <h5 class="m-0 fw-bold" style="font-family: 'Cinzel', serif; color: var(--primary-color);">Assign Technician</h5>
+      <button type="button" onclick="closeAssignModal()"
+        style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
+    </div>
+    <form onsubmit="handleAssign(event)">
+      <div class="form-group mb-3">
+        <label class="form-label required" for="technicianName">Select Maintenance Engineer</label>
+        <select id="technicianName" class="form-control" required>
+          <option value="" disabled selected>Choose specialist...</option>
+          <option value="Vikram Sharma (HVAC Lead)">Vikram Sharma (HVAC Lead)</option>
+          <option value="Ramesh Patel (Plumbing Specialist)">Ramesh Patel (Plumbing Specialist)</option>
+          <option value="Devendra Singh (Master Electrician)">Devendra Singh (Master Electrician)</option>
+          <option value="Anand Kumar (Carpentry & Fixtures)">Anand Kumar (Carpentry & Fixtures)</option>
+        </select>
+      </div>
+      <div class="d-flex justify-content-end gap-2 pt-2 border-top"
+        style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
+        <button type="button" class="btn btn-secondary" onclick="closeAssignModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Assignment</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Resolve Ticket per Section J.2 -->
+<div class="app-modal-overlay" id="resolveModal">
+  <div class="app-modal-card" style="max-width: 520px;">
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+      style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
+      <h5 class="m-0 fw-bold text-success" style="font-family: 'Cinzel', serif;">
+        <i class="fas fa-check-circle me-2"></i> Resolve Ticket & Unblock Room
+      </h5>
+      <button type="button" onclick="closeResolveModal()"
+        style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
+    </div>
+    <form id="resolveForm" onsubmit="handleResolve(event)">
+      <div class="alert alert-success py-2 small mb-3">
+        <i class="fas fa-info-circle me-1"></i> Resolving this ticket automatically removes the maintenance hold on
+        <strong>Room {{ ticket.room_id if ticket and ticket.room_id else '204' }}</strong>.
+      </div>
+      <div class="form-group mb-3">
+        <label class="form-label required" for="resolutionNoteInput">Resolution Work Performed</label>
+        <textarea id="resolutionNoteInput" class="form-control" rows="3"
+          placeholder="Describe actions taken (e.g. Replaced AC compressor unit, cleared drain trap, tested thermostat)..."
+          required></textarea>
+      </div>
+      <div class="d-flex justify-content-end gap-2 pt-2 border-top"
+        style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
+        <button type="button" class="btn btn-secondary" onclick="closeResolveModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btnConfirmResolve">
+          <i class="fas fa-check me-1"></i> Resolve & Unblock
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
 
 {% block extra_js %}
 <script>
-const ticketId = "{{ ticket_id }}";
-let currentTicketStatus = "{{ (ticket.status if ticket and ticket.status else 'reported') }}";
+  const ticketId = "{{ ticket_id }}";
+  let currentTicketStatus = "{{ (ticket.status if ticket and ticket.status else 'reported') }}";
 
-const stages = ['reported', 'assigned', 'in_progress', 'resolved'];
+  const stages = ['reported', 'assigned', 'in_progress', 'resolved'];
 
-function updateStepperUI(status) {
+  function updateStepperUI(status) {
     const idx = stages.indexOf(status);
     stages.forEach((st, i) => {
-        const el = document.getElementById(`step-${st}`);
-        if (!el) return;
-        el.classList.remove('active', 'completed');
-        if (i < idx) el.classList.add('completed');
-        else if (i === idx) el.classList.add('active');
+      const el = document.getElementById(`step-${st}`);
+      if (!el) return;
+      el.classList.remove('active', 'completed');
+      if (i < idx) el.classList.add('completed');
+      else if (i === idx) el.classList.add('active');
     });
-}
+  }
 
-async function patchTicket(status, extraData = {}) {
+  async function patchTicket(status, extraData = {}) {
     try {
-        const payload = { status: status, ...extraData };
-        const res = await fetch(`/api/maintenance/tickets/${ticketId}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        if (json.ok) {
-            currentTicketStatus = status;
-            updateStepperUI(currentTicketStatus);
-            if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Ticket marked as ${status.replace(/_/g, ' ')}`);
-            }
-            if (status === 'resolved') {
-                document.getElementById('resolutionBox').classList.remove('d-none');
-                document.getElementById('resolutionText').textContent = extraData.resolution_note || 'Resolved';
-                if (window.AppConventions && AppConventions.Toast) {
-                    AppConventions.Toast.success('Room unblocked and set back to Available!');
-                }
-            }
-            setTimeout(() => window.location.reload(), 1000);
-        } else {
-            const errMsg = json.message || 'Status transition failed';
-            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+      const payload = { status: status, ...extraData };
+      const res = await fetch(`/api/maintenance/tickets/${ticketId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.ok) {
+        currentTicketStatus = status;
+        updateStepperUI(currentTicketStatus);
+        if (window.AppConventions && AppConventions.Toast) {
+          AppConventions.Toast.success(`Ticket marked as ${status.replace(/_/g, ' ')}`);
         }
+        if (status === 'resolved') {
+          document.getElementById('resolutionBox').classList.remove('d-none');
+          document.getElementById('resolutionText').textContent = extraData.resolution_note || 'Resolved';
+          if (window.AppConventions && AppConventions.Toast) {
+            AppConventions.Toast.success('Room unblocked and set back to Available!');
+          }
+        }
+        setTimeout(() => window.location.reload(), 1000);
+      } else {
+        const errMsg = json.message || 'Status transition failed';
+        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+      }
     } catch (e) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error');
+      if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error');
     }
-}
+  }
 
-function openAssignModal() { document.getElementById('assignModal').classList.add('active'); }
-function closeAssignModal() { document.getElementById('assignModal').classList.remove('active'); }
+  function openAssignModal() { document.getElementById('assignModal').classList.add('active'); }
+  function closeAssignModal() { document.getElementById('assignModal').classList.remove('active'); }
 
-function handleAssign(e) {
+  function handleAssign(e) {
     e.preventDefault();
     const tech = document.getElementById('technicianName').value;
     if (tech) {
-        closeAssignModal();
-        patchTicket('assigned', { assigned_to: tech });
+      closeAssignModal();
+      patchTicket('assigned', { assigned_to: tech });
     }
-}
+  }
 
-function openResolveModal() { document.getElementById('resolveModal').classList.add('active'); }
-function closeResolveModal() { document.getElementById('resolveModal').classList.remove('active'); }
+  function openResolveModal() { document.getElementById('resolveModal').classList.add('active'); }
+  function closeResolveModal() { document.getElementById('resolveModal').classList.remove('active'); }
 
-function handleResolve(e) {
+  function handleResolve(e) {
     e.preventDefault();
     const note = document.getElementById('resolutionNoteInput').value.trim();
     if (!note) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Resolution note is required.');
-        return;
+      if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Resolution note is required.');
+      return;
     }
     closeResolveModal();
     patchTicket('resolved', { resolution_note: note });
-}
+  }
 
-document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     updateStepperUI(currentTicketStatus);
-});
+  });
 </script>
-{% endblock %}
 {% endblock %}

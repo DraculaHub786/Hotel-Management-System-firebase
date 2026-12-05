@@ -709,13 +709,26 @@ def init_seed_users():
         {"email": "user@nur-e-haya.com", "name": "Guest Traveler", "role": "guest", "staff_role": None}
     ]
     col = users_col()
-    pw_hash = hash_password("Hotel@123")
+    pw_hash = None
     now_str = datetime.utcnow().isoformat() + "Z"
+
+    try:
+        existing_docs = {}
+        for doc in col.stream():
+            d = doc.to_dict() or {}
+            em = d.get('email')
+            if em and em not in existing_docs:
+                existing_docs[em] = doc
+    except Exception as e:
+        logger.warning(f"Seed user bulk fetch error: {e}")
+        return
 
     for s in seeds:
         try:
-            q = list(col.where('email', '==', s['email']).limit(1).get())
-            if not q:
+            doc = existing_docs.get(s['email'])
+            if not doc:
+                if pw_hash is None:
+                    pw_hash = hash_password("Hotel@123")
                 user_doc = {
                     "email": s['email'],
                     "name": s['name'],
@@ -732,12 +745,14 @@ def init_seed_users():
                 col.add(user_doc)
                 logger.info(f"🌱 Seeded user: {s['email']} ({s['role']})")
             else:
-                doc = q[0]
-                doc.reference.update({
+                cur = doc.to_dict() or {}
+                desired = {
                     "name": s['name'],
                     "role": s['role'],
                     "staff_role": s.get('staff_role'),
                     "is_active": True
-                })
+                }
+                if any(cur.get(k) != v for k, v in desired.items()):
+                    doc.reference.update(desired)
         except Exception as e:
             logger.warning(f"Seed user error for {s['email']}: {e}")

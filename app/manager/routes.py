@@ -20,9 +20,10 @@ manager_bp = Blueprint('manager', __name__)
 @manager_bp.route('/manager', methods=['GET'])
 @role_required('admin', 'manager')
 def dashboard():
-    total_rooms = len(list(rooms_col().stream()))
-    occupied_rooms = len(list(rooms_col().where('status', '==', 'occupied').stream()))
-    cleaning_rooms = len(list(rooms_col().where('status', '==', 'cleaning').stream()))
+    rooms = [d.to_dict() or {} for d in rooms_col().stream()]
+    total_rooms = len(rooms)
+    occupied_rooms = sum(1 for r in rooms if r.get('status') == 'occupied')
+    cleaning_rooms = sum(1 for r in rooms if r.get('status') == 'cleaning')
     occupancy_pct = round((occupied_rooms / total_rooms * 100), 1) if total_rooms else 0
 
     # Today's revenue

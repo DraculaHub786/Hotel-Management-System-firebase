@@ -1,6 +1,6 @@
 # 🏨 Nur-e-Haya — Enterprise Hotel Management SaaS
 
-A full-stack, enterprise-grade Hotel Management SaaS platform built with **Python (Flask)**, **Firebase Firestore**, and a custom **Glassmorphism & Gold Luxury Design System** powered by **Bootstrap 5**.
+A full-stack, enterprise-grade Hotel Management SaaS platform built with **Python (Flask)**, **Firebase Firestore**, and the **Quiet Design System** (light/dark warm architectural themes powered by **Bootstrap 5** and CSS design tokens).
 
 ---
 
@@ -18,7 +18,11 @@ A full-stack, enterprise-grade Hotel Management SaaS platform built with **Pytho
 
 ## 📸 Visual Showcase & Screen Gallery
 
-### 1. Guest Discovery & Public Authentication
+### 1. Editorial Landing, Guest Discovery & Authentication
+| Flagship Editorial Landing (`/landing`) | Guest Stay Portal (`/dashboard`) |
+| :---: | :---: |
+| ![Landing Page](screenshots/landing.png) | ![Guest Dashboard](screenshots/guest_dashboard.png) |
+
 | Public Sign In (`/login`) | Guest Registration (`/signup`) |
 | :---: | :---: |
 | ![Sign In Screen](screenshots/login.png) | ![Sign Up Screen](screenshots/signup.png) |
@@ -26,6 +30,10 @@ A full-stack, enterprise-grade Hotel Management SaaS platform built with **Pytho
 | Luxury Rooms & Suites (`/rooms`) | Fine Dining & Room Service (`/menu`) |
 | :---: | :---: |
 | ![Rooms Catalog](screenshots/rooms_explore.png) | ![Dining Menu](screenshots/menu_dining.png) |
+
+| Spa, Wellness & Experiences (`/facilities`) | |
+| :---: | :---: |
+| ![Spa & Wellness](screenshots/facilities.png) | |
 
 ---
 
@@ -173,7 +181,7 @@ A demo staff invite is pre-seeded into Firestore so you can test the onboarding 
 
 | Module | Route | Accessible Roles | Features |
 | :--- | :--- | :--- | :--- |
-| **Public** | `/` or `/login` | Public | Glassmorphic Sign In & Google Authentication |
+| **Public** | `/`, `/landing`, `/login` | Public | Editorial Landing, Sign In & Google Authentication |
 | **Guest** | `/dashboard` | Guest | My Reservations, Bookings History, AI Concierge |
 | **Rooms** | `/rooms` | Public / Guest | Room inventory, amenity filters, real-time booking |
 | **Dining** | `/menu` | Public / Guest | Kitchen menu items, dietary filters, cart integration |
@@ -205,15 +213,17 @@ python test_section_b.py
 ## 📁 Project Structure
 
 ```
-├── app.py                      # Core Flask application and REST API endpoints
+├── app.py                      # Application entry point
+├── app/                        # Modular Flask blueprints & Firestore cache layer
 ├── chatbot.py                  # AI Concierge & Chatbot engine
 ├── guest_service.py            # Pricing calculations, QR generator, seed data
 ├── api_utils.py                # Standard API envelope helpers & RBAC decorators
 ├── static/
-│   ├── css/conventions.css     # Luxury dark & gold UI tokens, shimmer, toast styles
-│   └── js/conventions.js      # AppAPI, Toast, AppStates, and AppForm validators
+│   ├── css/quiet.css           # Quiet design system tokens (light/dark themes, layout shell)
+│   └── js/                     # quiet.js, sync.js, conventions.js, main.js
 ├── templates/
 │   ├── base.html               # Master shell layout with role-filtered sidebar
+│   ├── landing.html            # Public editorial landing experience
 │   ├── login.html              # Authentication screen
 │   ├── signup.html             # Guest registration
 │   ├── admin/                  # Administrative and BI dashboards

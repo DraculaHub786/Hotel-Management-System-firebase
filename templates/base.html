@@ -1,589 +1,262 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F7F2EA">
     <meta name="user-role" content="{{ session.get('user_role', 'guest') }}">
     <meta name="staff-role" content="{{ session.get('staff_role', '') }}">
     <meta name="room-number" content="{{ session.get('room_number', '') }}">
     <meta name="user-email" content="{{ session.get('user_email', '') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{% block title %}Hotel Management System{% endblock %}</title>
-    
-    
+    <title>{% block title %}Nur-e-Haya{% endblock %}</title>
+
+    <!-- Apply saved / OS theme before first paint (prevents a light flash in dark mode) -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('nh-theme'); if (!t) { t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                document.documentElement.setAttribute('data-theme', t); document.documentElement.setAttribute('data-bs-theme', t);
+            } catch (e) { }
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet">
+    <!-- Font Awesome stays: ~1,100 icons across existing templates use it -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/conventions.css') }}">
-    
-    <style>
-        .container {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 0 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        @keyframes pulseGlow {
-            0% { opacity: 0.25; }
-            50% { opacity: 0.55; }
-            100% { opacity: 0.25; }
-        }
-
-        .bg-pulse {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            background: radial-gradient(circle at 80% 20%, rgba(16, 78, 139, 0.25), transparent 45%),
-                        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.2), transparent 45%);
-            animation: pulseGlow 12s infinite ease-in-out;
-            pointer-events: none;
-        }
-
-        .geometric-pattern {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23d4af37' fill-opacity='0.035'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2l-2 2V0zm0 4l4-4h2l-6 6V4zm0 4l8-8h2L40 10V8zm0 4L52 0h2L40 14v-2zm0 4L56 0h2L40 18v-2zm0 4L60 0h2L40 22v-2zm0 4L64 0h2L40 26v-2zm0 4L68 0h2L40 30v-2zm0 4L72 0h2L40 34v-2zm0 4L76 0h2L40 38v-2zm0 4L80 0v2L42 40h-2zm4 0L80 4v2L46 40h-2zm4 0L80 8v2L50 40h-2zm4 0l28-28v2L54 40h-2zm4 0l24-24v2L58 40h-2zm4 0l20-20v2L62 40h-2zm4 0l16-16v2L66 40h-2zm4 0l12-12v2L70 40h-2zm4 0l8-8v2l-6 6h-2zm4 0l4-4v2l-2 2h-2z'/%3E%3C/g%3E%3C/svg%3E");
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.04;
-        }
-
-        .decorative-border {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.08);
-            z-index: -1;
-            pointer-events: none;
-            border-radius: 14px;
-        }
-
-        .decorative-border::before {
-            content: '';
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            right: 15px;
-            bottom: 15px;
-            border: 1px solid rgba(212, 175, 55, 0.04);
-            border-radius: 10px;
-        }
-
-        /* Ambient Corner Ornaments */
-        .corner-ornament {
-            position: fixed;
-            width: 140px;
-            height: 140px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%23d4af37' stroke-width='1' opacity='0.18' d='M95,5 L5,95 M95,25 L25,95 M95,45 L45,95 M95,65 L65,95 M95,85 L85,95 M75,5 L5,75 M55,5 L5,55 M35,5 L5,35 M15,5 L5,15'/%3E%3C/svg%3E");
-            opacity: 0.25;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .corner-top-left { top: 0; left: 0; transform: rotate(0deg); }
-        .corner-top-right { top: 0; right: 0; transform: rotate(90deg); }
-        .corner-bottom-left { bottom: 0; left: 0; transform: rotate(270deg); }
-        .corner-bottom-right { bottom: 0; right: 0; transform: rotate(180deg); }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #f7df8b 0%, var(--primary-color) 60%, var(--primary-dark) 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 12px var(--primary-glow);
-            display: inline-block;
-        }
-    </style>
+    <!-- Quiet design system replaces theme.css + conventions.css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiet.css') }}">
     {% block extra_css %}{% endblock %}
 </head>
+
 <body>
-    <div class="bg-pulse"></div>
-    <div class="geometric-pattern"></div>
-    <div class="decorative-border"></div>
-    
-    <!-- Corner ornaments -->
-    <div class="corner-ornament corner-top-left"></div>
-    <div class="corner-ornament corner-top-right"></div>
-    <div class="corner-ornament corner-bottom-left"></div>
-    <div class="corner-ornament corner-bottom-right"></div>
-    
-    <!-- Shared Toast Container for Section A transient notifications -->
     <div class="toast-container" id="toast-container"></div>
 
+    {% macro mark() %}<svg class="q-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M5 25V13.5C5 8 9 4 14 4s9 4 9 9.5V25" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" />
+        <path d="M10.5 25v-9.2c0-2 1.5-3.6 3.5-3.6s3.5 1.6 3.5 3.6V25" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" />
+    </svg>{% endmacro %}
+    {% macro theme_toggle() %}<div class="q-theme" role="group" aria-label="Theme"><button type="button"
+            data-theme-set="light" title="Light"><i class="fas fa-sun"></i></button><button type="button"
+            data-theme-set="dark" title="Dark"><i class="fas fa-moon"></i></button></div>{% endmacro %}
+
     {% if session.get('user_email') %}
-    <!-- Section M: Shared Shell Layout (Authenticated) -->
-    <div class="app-shell d-flex" style="height: 100vh; overflow: hidden;">
-        <!-- Sidebar: 260px, scrollable independently without moving the main content -->
-        <aside class="app-sidebar d-flex flex-column flex-shrink-0 bg-dark-surface p-3" id="appSidebar" style="height: 100vh; max-height: 100vh; width: 260px; overflow: hidden; border-right: 1px solid rgba(212, 175, 55, 0.2);">
-            <!-- Brand Logo -->
-            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-decoration-none text-white brand-header flex-shrink-0">
-                <i class="fas fa-hotel text-warning fs-4 me-2"></i>
-                <span class="fs-5 fw-bold brand-text" style="font-family: 'Cinzel', serif; letter-spacing: 1px; color: #d4af37;">Nur-E-Haya</span>
-            </a>
-            <hr class="border-secondary my-2 flex-shrink-0">
+    {% set role = session.get('user_role', 'guest') %}
+    {# ---------------- Role navigation (single source of truth) ---------------- #}
+    {% set STAFF =
+    ['front_desk','housekeeping','laundry','room_service','kitchen','chef','waiter','maintenance','security','concierge','accountant','manager','admin','super_admin']
+    %}
+    {% set NAV = [
+    ('Super admin', ['super_admin'], [('/super-admin/settings','fa-sliders','Global
+    settings'),('/super-admin/audit-log','fa-clock-rotate-left','Audit
+    log'),('/super-admin/admins','fa-user-shield','Admins'),('/super-admin/properties','fa-city','Properties'),('/super-admin/impersonate','fa-user-secret','Impersonate')]),
+    ('Insights', ['admin','super_admin'],
+    [('/admin','fa-gauge','Overview'),('/admin/revenue','fa-chart-line','Revenue'),('/admin/bookings','fa-calendar-check','Bookings'),('/admin/refunds','fa-rotate-left','Refunds')]),
+    ('Property', ['admin','super_admin'],
+    [('/admin/rooms','fa-bed','Rooms'),('/admin/menu','fa-utensils','Menu'),('/admin/facilities','fa-spa','Facilities'),('/admin/incidents','fa-shield-halved','Incidents')]),
+    ('People', ['admin','super_admin'],
+    [('/admin/staff','fa-users','Staff'),('/admin/newsletter','fa-envelope-open-text','Newsletter'),('/admin/promo-codes','fa-ticket','Promo
+    codes')]),
+    ('Operations', ['admin','super_admin'],
+    [('/manager','fa-chart-pie','Management'),('/staff/front-desk','fa-door-open','Front
+    desk'),('/staff/housekeeping','fa-broom','Housekeeping'),('/staff/kitchen','fa-fire-burner','Kitchen'),('/staff/maintenance','fa-screwdriver-wrench','Engineering'),('/staff/security','fa-shield-halved','Security'),('/staff/concierge','fa-bell-concierge','Concierge'),('/accounts/ledger','fa-book','Finance')]),
+    ('Management', ['manager'], [('/manager','fa-chart-pie','Overview'),('/manager/tasks/assign','fa-list-check','Assign
+    tasks'),('/manager/rates','fa-tag','Rates'),('/manager/shifts','fa-clock','Shifts'),('/manager/expenses','fa-receipt','Expenses'),('/manager/announcements','fa-bullhorn','Broadcasts'),('/manager/reports','fa-file-lines','Reports')]),
+    ('Front desk', ['front_desk'], [('/staff/front-desk','fa-door-open','Arrivals &
+    departures'),('/staff/front-desk/rooms','fa-table-cells-large','Room
+    board'),('/frontdesk/tape-chart','fa-calendar-days','Tape
+    chart'),('/frontdesk/checkin','fa-key','Check-in'),('/frontdesk/checkout','fa-receipt','Check-out'),('/frontdesk/walkin','fa-user-plus','Walk-in'),('/frontdesk/guests','fa-address-book','Guests'),('/frontdesk/night-audit','fa-moon','Night
+    audit')]),
+    ('Housekeeping', ['housekeeping'], [('/staff/housekeeping','fa-broom','Task
+    board'),('/services/room-status','fa-bed','Room status'),('/services/deep-cleaning','fa-spray-can-sparkles','Deep
+    cleaning'),('/services/lost-found','fa-box-archive','Lost & found'),('/services/linen','fa-layer-group','Linen
+    tracker')]),
+    ('Laundry', ['laundry'], [('/staff/laundry','fa-shirt','Laundry board')]),
+    ('Kitchen & dining', ['room_service','kitchen','chef','waiter'], [('/staff/kitchen','fa-fire-burner','Live
+    orders'),('/staff/room-service','fa-bell-concierge','Room service'),('/dining/tables','fa-chair','Table
+    layout'),('/staff/kitchen/menu','fa-toggle-on','Menu
+    availability'),('/dining/inventory','fa-boxes-stacked','Inventory')]),
+    ('Engineering', ['maintenance'], [('/staff/maintenance','fa-screwdriver-wrench','Work
+    orders'),('/maintenance/preventive','fa-calendar-check','Preventive'),('/maintenance/assets','fa-server','Assets')]),
+    ('Security', ['security'], [('/staff/security','fa-shield-halved','Incident
+    log'),('/staff/security/flags','fa-id-badge','Verification
+    flags'),('/security/visitors','fa-user-group','Visitors'),('/security/parking','fa-square-parking','Parking')]),
+    ('Concierge', ['concierge'],
+    [('/staff/concierge','fa-bell-concierge','Requests'),('/concierge/transfers','fa-plane-arrival','Transfers')]),
+    ('Finance', ['accountant'],
+    [('/accounts/ledger','fa-book','Ledger'),('/accounts/settlement','fa-scale-balanced','Settlement'),('/accounts/qr-verify','fa-qrcode','QR
+    verify')]),
+    ('', ['guest','member','vip','user'],
+    [('/dashboard','fa-house','Home'),('/rooms','fa-bed','Stay'),('/menu','fa-utensils','Dining'),('/facilities','fa-spa','Spa
+    &
+    wellness'),('/events/banquets','fa-calendar-days','Events'),('/concierge/request','fa-bell-concierge','Concierge'),('/services/request','fa-shirt','Services')]),
+    ('You', ['guest','member','vip','user'], [('/my-bookings','fa-key','My
+    bookings'),('/crm/loyalty','fa-gift','Loyalty'),('/support','fa-circle-question','Support'),('/account','fa-user','Account')]),
+    ] %}
+    {% set PORTAL = {'super_admin':'Super admin','admin':'Administration','manager':'Management','front_desk':'Front
+    desk','housekeeping':'Housekeeping','laundry':'Laundry','room_service':'Room
+    service','kitchen':'Kitchen','chef':'Kitchen','waiter':'Dining','maintenance':'Engineering','security':'Security','concierge':'Concierge','accountant':'Accounts','guest':'Guest','user':'Guest','member':'Guest
+    · Member','vip':'Guest · VIP'} %}
+    {# longest matching href wins, so /admin does not light up on /admin/staff #}
+    {% set ns = namespace(best='') %}
+    {% for title, roles, items in NAV if role in roles %}{% for href, icon, label in items %}
+    {% if (request.path == href or request.path.startswith(href ~ '/')) and href|length > ns.best|length %}{% set
+    ns.best = href %}{% endif %}
+    {% endfor %}{% endfor %}
+    {% set uname = session.get('user_name') or session.get('user_email', 'User') %}
 
-            <!-- Role-Filtered Navigation (Server-Side Filtered with Independent Scroll) -->
-            <ul class="nav nav-pills flex-column flex-nowrap gap-1 w-100" id="shellNav" style="display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; flex: 1 1 0% !important; min-height: 0 !important; width: 100% !important; overflow-y: auto !important; overflow-x: hidden !important; padding-right: 4px; overscroll-behavior: contain;">
-                {% set role = session.get('user_role', 'guest') %}
-                
-                {% if role == 'super_admin' %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Super Admin</li>
-                    <li class="nav-item"><a href="/super-admin/settings" class="nav-link text-white"><i class="fas fa-sliders-h me-2 text-warning"></i><span class="nav-label">Global Settings</span></a></li>
-                    <li class="nav-item"><a href="/super-admin/audit-log" class="nav-link text-white"><i class="fas fa-history me-2 text-warning"></i><span class="nav-label">Audit Log</span></a></li>
-                    <li class="nav-item"><a href="/super-admin/admins" class="nav-link text-white"><i class="fas fa-user-shield me-2 text-warning"></i><span class="nav-label">Admins List</span></a></li>
-                    <li class="nav-item"><a href="/super-admin/properties" class="nav-link text-white"><i class="fas fa-city me-2 text-warning"></i><span class="nav-label">Properties</span></a></li>
-                    <li class="nav-item"><a href="/super-admin/impersonate" class="nav-link text-white"><i class="fas fa-user-secret me-2 text-warning"></i><span class="nav-label">Impersonate</span></a></li>
-                    <li class="nav-item"><a href="/admin" class="nav-link text-white"><i class="fas fa-tachometer-alt me-2 text-warning"></i><span class="nav-label">Admin Overview</span></a></li>
-                {% endif %}
-
-                {% if role in ['admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Platform Management</li>
-                    <li class="nav-item"><a href="/admin/staff" class="nav-link text-white"><i class="fas fa-users me-2"></i><span class="nav-label">Staff Roster</span></a></li>
-                    <li class="nav-item"><a href="/admin/rooms" class="nav-link text-white"><i class="fas fa-door-open me-2"></i><span class="nav-label">Rooms Inventory</span></a></li>
-                    <li class="nav-item"><a href="/admin/revenue" class="nav-link text-white"><i class="fas fa-chart-line me-2"></i><span class="nav-label">Revenue & BI</span></a></li>
-                    <li class="nav-item"><a href="/admin/refunds" class="nav-link text-white"><i class="fas fa-undo-alt me-2"></i><span class="nav-label">Refunds Queue</span></a></li>
-                    <li class="nav-item"><a href="/admin/bookings" class="nav-link text-white"><i class="fas fa-calendar-alt me-2"></i><span class="nav-label">Master Bookings</span></a></li>
-                    <li class="nav-item"><a href="/admin/incidents" class="nav-link text-white"><i class="fas fa-shield-alt me-2"></i><span class="nav-label">Incident Rollup</span></a></li>
-                    <li class="nav-item"><a href="/admin/promo-codes" class="nav-link text-white"><i class="fas fa-ticket-alt me-2"></i><span class="nav-label">Promo Codes</span></a></li>
-                    <li class="nav-item"><a href="/admin/newsletter" class="nav-link text-white"><i class="fas fa-envelope-open-text me-2"></i><span class="nav-label">Campaigns</span></a></li>
-                {% endif %}
-
-                {% if role in ['manager', 'admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Operations Management</li>
-                    <li class="nav-item"><a href="/manager" class="nav-link text-white"><i class="fas fa-chart-pie me-2"></i><span class="nav-label">Operations Console</span></a></li>
-                    <li class="nav-item"><a href="/manager/announcements" class="nav-link text-white"><i class="fas fa-bullhorn me-2 text-warning"></i><span class="nav-label">Broadcasts</span></a></li>
-                    <li class="nav-item"><a href="/manager/tasks/assign" class="nav-link text-white"><i class="fas fa-user-check me-2"></i><span class="nav-label">Task Assignment</span></a></li>
-                    <li class="nav-item"><a href="/manager/shifts" class="nav-link text-white"><i class="fas fa-clock me-2"></i><span class="nav-label">Staff Shifts</span></a></li>
-                    <li class="nav-item"><a href="/manager/expenses" class="nav-link text-white"><i class="fas fa-receipt me-2"></i><span class="nav-label">Expense Approvals</span></a></li>
-                    <li class="nav-item"><a href="/manager/reports" class="nav-link text-white"><i class="fas fa-file-csv me-2"></i><span class="nav-label">Audit Reports</span></a></li>
-                {% endif %}
-
-                {% if role in ['front_desk', 'admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Front Desk</li>
-                    <li class="nav-item"><a href="/staff/front-desk" class="nav-link text-white"><i class="fas fa-concierge-bell me-2"></i><span class="nav-label">Arrivals & Departures</span></a></li>
-                    <li class="nav-item"><a href="/staff/front-desk/rooms" class="nav-link text-white"><i class="fas fa-th-large me-2"></i><span class="nav-label">Room Board</span></a></li>
-                    <li class="nav-item"><a href="/frontdesk/checkin" class="nav-link text-white"><i class="fas fa-key me-2 text-success"></i><span class="nav-label">Guest Check-In</span></a></li>
-                    <li class="nav-item"><a href="/frontdesk/checkout" class="nav-link text-white"><i class="fas fa-sign-out-alt me-2 text-danger"></i><span class="nav-label">Check-Out & Folio</span></a></li>
-                    <li class="nav-item"><a href="/frontdesk/walkin" class="nav-link text-white"><i class="fas fa-user-plus me-2 text-info"></i><span class="nav-label">Walk-In Intake</span></a></li>
-                    <li class="nav-item"><a href="/frontdesk/guests" class="nav-link text-white"><i class="fas fa-address-book me-2"></i><span class="nav-label">Guest Profiles</span></a></li>
-                    <li class="nav-item"><a href="/frontdesk/tape-chart" class="nav-link text-white"><i class="fas fa-calendar-alt me-2"></i><span class="nav-label">Tape Chart</span></a></li>
-                    <li class="nav-item"><a href="/frontdesk/night-audit" class="nav-link text-white"><i class="fas fa-moon me-2 text-warning"></i><span class="nav-label">Night Audit (EOD)</span></a></li>
-                {% endif %}
-
-                {% if role in ['housekeeping', 'admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Housekeeping</li>
-                    <li class="nav-item"><a href="/staff/housekeeping" class="nav-link text-white"><i class="fas fa-broom me-2"></i><span class="nav-label">Task Board</span></a></li>
-                    <li class="nav-item"><a href="/services/room-status" class="nav-link text-white"><i class="fas fa-door-closed me-2"></i><span class="nav-label">Room Status</span></a></li>
-                    <li class="nav-item"><a href="/services/deep-cleaning" class="nav-link text-white"><i class="fas fa-spray-can me-2"></i><span class="nav-label">Deep Cleaning</span></a></li>
-                    <li class="nav-item"><a href="/services/lost-found" class="nav-link text-white"><i class="fas fa-search-location me-2"></i><span class="nav-label">Lost & Found</span></a></li>
-                    <li class="nav-item"><a href="/services/linen" class="nav-link text-white"><i class="fas fa-layer-group me-2"></i><span class="nav-label">Linen Tracker</span></a></li>
-                {% endif %}
-
-                {% if role in ['laundry', 'admin', 'super_admin'] %}
-                    <li class="nav-item"><a href="/staff/laundry" class="nav-link text-white"><i class="fas fa-tshirt me-2"></i><span class="nav-label">Laundry Board</span></a></li>
-                {% endif %}
-
-                {% if role in ['room_service', 'kitchen', 'chef', 'waiter', 'admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Kitchen & Dining</li>
-                    <li class="nav-item"><a href="/staff/room-service" class="nav-link text-white"><i class="fas fa-utensils me-2"></i><span class="nav-label">Room Service</span></a></li>
-                    <li class="nav-item"><a href="/staff/kitchen" class="nav-link text-white"><i class="fas fa-fire me-2"></i><span class="nav-label">Kitchen KDS</span></a></li>
-                    <li class="nav-item"><a href="/dining/tables" class="nav-link text-white"><i class="fas fa-chair me-2"></i><span class="nav-label">Dining Tables</span></a></li>
-                    <li class="nav-item"><a href="/staff/kitchen/menu" class="nav-link text-white"><i class="fas fa-toggle-on me-2"></i><span class="nav-label">86 Menu List</span></a></li>
-                    <li class="nav-item"><a href="/dining/inventory" class="nav-link text-white"><i class="fas fa-boxes me-2"></i><span class="nav-label">Food Inventory</span></a></li>
-                {% endif %}
-
-                {% if role in ['maintenance', 'admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Engineering</li>
-                    <li class="nav-item"><a href="/staff/maintenance" class="nav-link text-white"><i class="fas fa-tools me-2"></i><span class="nav-label">Maintenance</span></a></li>
-                    <li class="nav-item"><a href="/maintenance/preventive" class="nav-link text-white"><i class="fas fa-calendar-check me-2"></i><span class="nav-label">Preventive Schedule</span></a></li>
-                    <li class="nav-item"><a href="/maintenance/assets" class="nav-link text-white"><i class="fas fa-server me-2"></i><span class="nav-label">Asset Register</span></a></li>
-                {% endif %}
-
-                {% if role in ['security', 'admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Security & Safety</li>
-                    <li class="nav-item"><a href="/staff/security" class="nav-link text-white"><i class="fas fa-shield-alt me-2"></i><span class="nav-label">Security Log</span></a></li>
-                    <li class="nav-item"><a href="/staff/security/flags" class="nav-link text-white"><i class="fas fa-id-card me-2"></i><span class="nav-label">ID Flags</span></a></li>
-                    <li class="nav-item"><a href="/security/visitors" class="nav-link text-white"><i class="fas fa-user-friends me-2"></i><span class="nav-label">Visitor Log</span></a></li>
-                    <li class="nav-item"><a href="/security/parking" class="nav-link text-white"><i class="fas fa-parking me-2"></i><span class="nav-label">Parking Slots</span></a></li>
-                {% endif %}
-
-                {% if role in ['concierge', 'admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Concierge</li>
-                    <li class="nav-item"><a href="/staff/concierge" class="nav-link text-white"><i class="fas fa-bell me-2"></i><span class="nav-label">Requests Queue</span></a></li>
-                    <li class="nav-item"><a href="/concierge/transfers" class="nav-link text-white"><i class="fas fa-plane-arrival me-2"></i><span class="nav-label">Transfers Board</span></a></li>
-                {% endif %}
-
-                {% if role in ['accountant', 'admin', 'super_admin'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">Finance</li>
-                    <li class="nav-item"><a href="/accounts/ledger" class="nav-link text-white"><i class="fas fa-book me-2"></i><span class="nav-label">General Ledger</span></a></li>
-                    <li class="nav-item"><a href="/accounts/qr-verify" class="nav-link text-white"><i class="fas fa-qrcode me-2"></i><span class="nav-label">QR Verify</span></a></li>
-                    <li class="nav-item"><a href="/accounts/settlement" class="nav-link text-white"><i class="fas fa-balance-scale me-2"></i><span class="nav-label">Daily Settlement</span></a></li>
-                {% endif %}
-
-                <!-- Guest, VIP Member & Public Users Portal -->
-                {% if role in ['guest', 'member', 'vip', 'user'] %}
-                    <li class="nav-section-header small text-uppercase text-secondary fw-bold px-2 pt-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">
-                        {% if role in ['member', 'vip'] %}<i class="fas fa-crown text-warning me-1"></i> VIP Guest Portal{% else %}Guest Portal{% endif %}
-                    </li>
-                    <li class="nav-item"><a href="/rooms" class="nav-link text-white"><i class="fas fa-bed me-2 text-warning"></i><span class="nav-label">Explore Rooms</span></a></li>
-                    <li class="nav-item"><a href="/facilities" class="nav-link text-white"><i class="fas fa-spa me-2 text-warning"></i><span class="nav-label">Spa & Facilities</span></a></li>
-                    <li class="nav-item"><a href="/menu" class="nav-link text-white"><i class="fas fa-utensils me-2 text-warning"></i><span class="nav-label">Dining Menu</span></a></li>
-                    <li class="nav-item"><a href="/my-bookings" class="nav-link text-white"><i class="fas fa-suitcase me-2 text-warning"></i><span class="nav-label">My Bookings</span></a></li>
-                    {% if role in ['member', 'vip'] %}
-                    <li class="nav-item"><a href="/crm/loyalty" class="nav-link text-warning fw-bold"><i class="fas fa-crown me-2"></i><span class="nav-label">VIP Rewards & Perks</span></a></li>
-                    {% else %}
-                    <li class="nav-item"><a href="/crm/loyalty" class="nav-link text-white"><i class="fas fa-award me-2"></i><span class="nav-label">Loyalty Club</span></a></li>
-                    {% endif %}
-                    <li class="nav-item"><a href="/support" class="nav-link text-white"><i class="fas fa-headset me-2 text-warning"></i><span class="nav-label">Concierge AI</span></a></li>
-                    <li class="nav-item"><a href="/account" class="nav-link text-white"><i class="fas fa-user me-2 text-warning"></i><span class="nav-label">My Account</span></a></li>
-                {% endif %}
-            </ul>
-
-            <hr class="border-secondary my-2 flex-shrink-0">
-
-            <!-- Bottom: User avatar + name + role badge, logout (Section M spec) -->
-            <div class="user-profile-widget d-flex align-items-center justify-content-between flex-shrink-0 pt-2 border-top border-secondary">
-                <div class="d-flex align-items-center gap-2 overflow-hidden">
-                    <div class="rounded-circle {% if role in ['member', 'vip'] %}bg-warning text-dark border border-light{% else %}bg-warning text-dark{% endif %} fw-bold d-flex align-items-center justify-content-center flex-shrink-0" style="width: 34px; height: 34px; font-size: 13px;">
-                        {% if role in ['member', 'vip'] %}<i class="fas fa-crown" style="font-size: 14px;"></i>{% else %}{{ session.get('user_email', 'U')[0]|upper }}{% endif %}
-                    </div>
-                    <div class="user-meta text-truncate">
-                        <div class="text-white small fw-bold text-truncate">{{ session.get('user_name') or session.get('user_email', 'Staff User') }}</div>
-                        <span class="badge {% if role in ['member', 'vip'] %}bg-warning text-dark fw-bold{% else %}bg-secondary text-light{% endif %} py-0 px-2 rounded-pill" style="font-size: 0.68rem; letter-spacing: 0.5px;">
-                            {% if role in ['member', 'vip'] %}VIP MEMBER{% else %}{{ role|upper }}{% endif %}
-                        </span>
-                    </div>
+    <div class="q-app">
+        <aside class="q-side" id="appSidebar">
+            <a href="/" class="q-brand">{{ mark() }}<b>Nur-e-Haya</b></a>
+            <div class="q-portal">
+                <span class="q-av teal" style="width:30px;height:30px">{{ (PORTAL.get(role,'G'))[0] }}</span>
+                <div class="grow flex-grow-1">
+                    <div class="t">{{ PORTAL.get(role, role|title) }}</div>
+                    <div class="s">{% if role in ['member','vip'] %}VIP privileges active{% else %}Heritage Wing{% endif
+                        %}</div>
                 </div>
-                <a href="/logout" class="btn btn-sm btn-outline-danger p-1 rounded-circle" title="Sign Out">
-                    <i class="fas fa-sign-out-alt" style="font-size: 11px;"></i>
-                </a>
+                <i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-3)"></i>
+            </div>
+            <nav class="q-nav" id="shellNav" aria-label="Primary">
+                {% for title, roles, items in NAV if role in roles %}
+                <div class="q-nav-g">
+                    {% if title %}<div class="q-nav-t">{{ title }}</div>{% endif %}
+                    {% for href, icon, label in items %}
+                    <a href="{{ href }}" class="{% if href == ns.best %}on{% endif %}" {% if href==ns.best
+                        %}aria-current="page" {% endif %}><i class="fas {{ icon }}"></i><span>{{ label }}</span></a>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </nav>
+            <div class="q-side-foot">
+                <a href="{{ '/account' if role in ['guest','member','vip','user'] else '#' }}" class="q-av clay"
+                    style="text-decoration:none">{{ uname[0]|upper }}</a>
+                <div class="grow flex-grow-1" style="min-width:0">
+                    <div class="text-truncate" style="font-size:13px;font-weight:500">{{ uname }}</div>
+                    <div style="font-size:11.5px;color:var(--text-2)">{{ role|replace('_',' ')|capitalize }}</div>
+                </div>
+                <a href="/logout" class="q-ib" style="width:32px;height:32px;background:transparent" title="Sign out"
+                    aria-label="Sign out"><i class="fas fa-arrow-right-from-bracket"></i></a>
             </div>
         </aside>
 
-        <!-- Main Wrapper with Topbar & Content Area (Independently scrollable) -->
-        <div class="app-main d-flex flex-column flex-grow-1" style="height: 100vh; overflow-y: auto; overflow-x: hidden; min-width: 0;">
-            <!-- Topbar (Section M spec) -->
-            <header class="app-topbar luxury-topbar px-4 py-2 d-flex align-items-center justify-content-between sticky-top flex-shrink-0" style="z-index: 1020;">
-                <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-sm btn-outline-warning border d-md-none" onclick="toggleMobileSidebar()">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                    <!-- Context-aware search -->
-                    <div class="input-group input-group-sm" style="max-width: 320px;">
-                        <span class="input-group-text bg-transparent border-end-0 text-warning" style="border-color: rgba(212, 175, 55, 0.3);"><i class="fas fa-search"></i></span>
-                        <input type="text" class="form-control border-start-0 topbar-search-input" placeholder="Search rooms, guests, tasks..." id="topbarSearch" style="border-color: rgba(212, 175, 55, 0.3); background: rgba(22, 34, 54, 0.7) !important;">
-                    </div>
-                </div>
-
-                <div class="d-flex align-items-center gap-3">
-                    <!-- Shift Clock-In/Out Widget (Staff roles only, per Section M spec) -->
-                    {% if role not in ['guest', 'member', 'vip', 'user'] %}
-                    <div class="shift-widget d-flex align-items-center gap-2 px-3 py-1 rounded-pill" style="background: rgba(22, 34, 54, 0.85); border: 1px solid rgba(212, 175, 55, 0.3);">
-                        <span class="badge rounded-circle bg-success p-1 d-inline-block" style="width: 8px; height: 8px; box-shadow: 0 0 8px #008670;"></span>
-                        <span class="small fw-semibold text-warning" id="shiftStatusLabel">On Duty</span>
-                        <button class="btn btn-sm btn-outline-warning py-0 px-2 rounded-pill" style="font-size: 0.75rem;" onclick="toggleShift()">
-                            Clock Out
-                        </button>
-                    </div>
-                    {% endif %}
-
-                    <!-- Live Announcements & Notification Bell with Dropdown -->
-                    <div class="dropdown">
-                        <button class="btn btn-dark-glass rounded-circle p-2 position-relative border" data-bs-toggle="dropdown" style="background: rgba(22, 34, 54, 0.85); border-color: rgba(212, 175, 55, 0.3) !important;" title="Announcements & Alerts">
-                            <i class="fas fa-bell text-warning"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-dark d-none" id="notificationBadge" style="font-size: 10px;">
-                                0
-                            </span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 p-2" style="width: 320px; max-height: 420px; overflow-y: auto; background: #162236; border-color: rgba(212, 175, 55, 0.3) !important; color: #fff9e6;">
-                            <li class="dropdown-header d-flex justify-content-between align-items-center fw-bold text-warning" style="font-family: 'Cinzel', serif; letter-spacing: 0.5px;">
-                                <span>Announcements</span>
-                                <span class="badge bg-warning text-dark rounded-pill" style="font-size: 10px;">Live Broadcasts</span>
-                            </li>
-                            <li><hr class="dropdown-divider" style="border-color: rgba(212, 175, 55, 0.2);"></li>
-                            <div id="notificationsList">
-                                <li class="px-2 py-2 small text-secondary text-center">Loading announcements...</li>
-                            </div>
-                        </ul>
+        <div class="q-main app-main">
+            <header class="q-top">
+                <button class="q-ib d-md-none" type="button" data-toggle-sidebar aria-label="Menu"><i
+                        class="fas fa-bars"></i></button>
+                <label class="q-search mb-0" for="topbarSearch"><i class="fas fa-magnifying-glass"
+                        style="font-size:13px"></i><input type="text" id="topbarSearch"
+                        placeholder="Search rooms, guests, tasks" autocomplete="off"><kbd>⌘K</kbd></label>
+                <div class="flex-grow-1"></div>
+                {% if role in STAFF %}
+                <div class="q-shift d-none d-lg-flex"><i class="d" id="shiftDot"></i><span id="shiftStatusLabel">On
+                        duty</span><button class="btn btn-sm" type="button" onclick="toggleShift(this)">Clock
+                        out</button></div>
+                {% endif %}
+                {{ theme_toggle() }}
+                <div class="dropdown">
+                    <button class="q-ib" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                        aria-label="Notifications"><i class="fas fa-bell"></i><i class="dot d-none"
+                            id="notificationBadge"></i></button>
+                    <div class="dropdown-menu dropdown-menu-end q-notif">
+                        <div class="d-flex justify-content-between align-items-center px-2 pb-2"><strong
+                                style="font-size:14px">Announcements</strong><span class="q-pill ok">Live</span></div>
+                        <div id="notificationsList">
+                            <div class="px-2 py-3 text-center" style="color:var(--text-3);font-size:13px">Loading…</div>
+                        </div>
                     </div>
                 </div>
             </header>
 
-            <!-- Role-Specific Screen Content Area -->
-            <main class="app-content-area flex-grow-1 p-3">
-                <!-- Live Urgent Broadcast Alert Banner -->
-                <div id="urgentBroadcastBanner" class="alert alert-warning d-none align-items-center justify-content-between mb-3 shadow" style="background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.5); color: #fff9e6; border-radius: 8px;">
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="fas fa-bullhorn text-warning fs-5"></i>
-                        <div>
-                            <strong id="urgentBroadcastTitle" class="text-warning">Broadcast Notice:</strong>
-                            <span id="urgentBroadcastMessage" class="ms-1"></span>
-                        </div>
+            <main class="q-content app-content-area">
+                <div id="urgentBroadcastBanner"
+                    class="alert alert-warning d-none align-items-center justify-content-between mb-3" role="alert">
+                    <div class="d-flex align-items-center gap-2"><i class="fas fa-bullhorn"></i>
+                        <div><strong id="urgentBroadcastTitle">Broadcast notice</strong> <span
+                                id="urgentBroadcastMessage" class="ms-1"></span></div>
                     </div>
-                    <button type="button" class="btn-close btn-close-white" aria-label="Dismiss" onclick="document.getElementById('urgentBroadcastBanner').classList.add('d-none')"></button>
+                    <button type="button" class="btn-close" aria-label="Dismiss"
+                        onclick="document.getElementById('urgentBroadcastBanner').classList.add('d-none')"></button>
                 </div>
-
                 {% block content %}{% endblock %}
             </main>
         </div>
     </div>
 
-    <style>
-    .app-shell {
-        height: 100vh;
-        overflow: hidden;
-    }
-    .luxury-topbar {
-        background: rgba(15, 26, 42, 0.95) !important;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-        backdrop-filter: blur(15px);
-        color: var(--text-primary);
-    }
-    .topbar-search-input:focus {
-        border-color: #d4af37 !important;
-        box-shadow: 0 0 10px rgba(212, 175, 55, 0.3) !important;
-    }
-    .app-sidebar {
-        width: 260px;
-        height: 100vh !important;
-        max-height: 100vh !important;
-        background: #0f1a2a;
-        transition: width 0.25s ease;
-        display: flex !important;
-        flex-direction: column !important;
-        overflow: hidden !important;
-    }
-    .app-sidebar .nav-link {
-        font-size: 0.88rem;
-        border-radius: 8px;
-        padding: 8px 12px;
-        transition: all 0.2s;
-        display: flex !important;
-        align-items: center !important;
-        width: 100% !important;
-        white-space: nowrap !important;
-    }
-    .app-sidebar .nav-link:hover {
-        background: rgba(212, 175, 55, 0.15);
-        color: #d4af37 !important;
-    }
-    #shellNav, .sidebar-nav {
-        display: flex !important;
-        flex-direction: column !important;
-        flex-wrap: nowrap !important;
-        flex: 1 1 0% !important;
-        min-height: 0 !important;
-        width: 100% !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-        overscroll-behavior: contain !important;
-        scrollbar-width: thin !important;
-        scrollbar-color: rgba(212, 175, 55, 0.4) transparent !important;
-    }
-    #shellNav .nav-item, 
-    .sidebar-nav .nav-item, 
-    #shellNav .nav-section-header, 
-    .sidebar-nav .nav-section-title {
-        width: 100% !important;
-        max-width: 100% !important;
-        flex-shrink: 0 !important;
-        display: block !important;
-    }
-    #shellNav::-webkit-scrollbar, .sidebar-nav::-webkit-scrollbar {
-        width: 6px !important;
-    }
-    #shellNav::-webkit-scrollbar-track, .sidebar-nav::-webkit-scrollbar-track {
-        background: rgba(0, 0, 0, 0.15) !important;
-        border-radius: 4px !important;
-    }
-    #shellNav::-webkit-scrollbar-thumb, .sidebar-nav::-webkit-scrollbar-thumb {
-        background: rgba(212, 175, 55, 0.4) !important;
-        border-radius: 4px !important;
-    }
-    #shellNav::-webkit-scrollbar-thumb:hover, .sidebar-nav::-webkit-scrollbar-thumb:hover {
-        background: rgba(212, 175, 55, 0.8) !important;
-    }
-    /* Responsive rules per Section M & 8 */
-    @media (max-width: 1024px) and (min-width: 769px) {
-        .app-sidebar {
-            width: 72px;
-            padding: 12px 8px !important;
-        }
-        .app-sidebar .brand-text,
-        .app-sidebar .nav-label,
-        .app-sidebar .nav-section-header,
-        .app-sidebar .user-meta {
-            display: none !important;
-        }
-        .app-sidebar .nav-link {
-            text-align: center;
-            padding: 10px 0;
-        }
-        .app-sidebar .nav-link i {
-            margin: 0 !important;
-            font-size: 1.1rem;
-        }
-    }
-    @media (max-width: 768px) {
-        .app-sidebar {
-            position: fixed;
-            left: -280px;
-            top: 0;
-            bottom: 0;
-            z-index: 1050;
-            transition: left 0.3s ease;
-        }
-        .app-sidebar.show-mobile {
-            left: 0;
-        }
-    }
-    </style>
-
     <script>
-    function toggleMobileSidebar() {
-        document.getElementById('appSidebar').classList.toggle('show-mobile');
-    }
-
-    // Forward wheel scrolling anywhere over the sidebar directly to navigation container
-    document.addEventListener('DOMContentLoaded', () => {
-        const sidebar = document.getElementById('appSidebar');
-        const shellNav = document.getElementById('shellNav');
-        if (sidebar && shellNav) {
-            sidebar.addEventListener('wheel', (e) => {
-                if (e.target !== shellNav && !shellNav.contains(e.target)) {
-                    shellNav.scrollTop += e.deltaY;
+        function toggleMobileSidebar() { document.getElementById('appSidebar').classList.toggle('show'); }
+        let onDuty = true;
+        function toggleShift(btn) {
+            onDuty = !onDuty;
+            document.getElementById('shiftStatusLabel').textContent = onDuty ? 'On duty' : 'Off duty';
+            document.getElementById('shiftDot').style.background = onDuty ? 'var(--teal)' : 'var(--text-3)';
+            btn.textContent = onDuty ? 'Clock out' : 'Clock in';
+            if (window.AppConventions && AppConventions.Toast) (onDuty ? AppConventions.Toast.success('Clocked in to active shift') : AppConventions.Toast.info('Shift ended & logged'));
+        }
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        async function loadLiveAnnouncements() {
+            try {
+                const res = await fetch('/api/announcements/active');
+                if (!res.ok) return;
+                const payload = await res.json();
+                const items = (payload && payload.data) ? payload.data : [];
+                const list = document.getElementById('notificationsList'), badge = document.getElementById('notificationBadge');
+                if (!list) return;
+                if (!items.length) { list.innerHTML = '<div class="px-2 py-3 text-center" style="color:var(--text-3);font-size:13px">Nothing new</div>'; if (badge) badge.classList.add('d-none'); return; }
+                if (badge) badge.classList.remove('d-none');
+                list.innerHTML = items.map(a => `
+                <div class="it">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <strong style="font-size:13px">${esc(a.title || 'Announcement')}</strong>
+                        <span class="d-flex align-items-center gap-2"><span class="q-pill ${a.priority === 'urgent' ? 'bad' : ''}">${esc(a.priority || 'info')}</span>
+                        <button type="button" class="btn btn-link p-0" style="font-size:16px;line-height:1;text-decoration:none" onclick="dismissAnnouncement('${esc(a.id)}')" aria-label="Dismiss">&times;</button></span>
+                    </div>
+                    <div style="font-size:12.5px;color:var(--text-2);margin-top:4px">${esc(a.message || '')}</div>
+                    <div style="font-size:11.5px;color:var(--text-3);margin-top:6px">${esc(a.posted_by || 'Management')} · ${esc((a.created_at || '').slice(0, 10))}</div>
+                </div>`).join('');
+                const urgent = items.find(x => x.priority === 'urgent'), banner = document.getElementById('urgentBroadcastBanner');
+                if (urgent && banner) {
+                    document.getElementById('urgentBroadcastTitle').textContent = 'Urgent: ' + (urgent.title || '');
+                    document.getElementById('urgentBroadcastMessage').textContent = urgent.message || '';
+                    banner.classList.remove('d-none'); banner.classList.add('d-flex');
                 }
-            }, { passive: true });
+            } catch (e) { console.warn('Failed to load live announcements', e); }
         }
-    });
-
-    let onDuty = true;
-    function toggleShift() {
-        onDuty = !onDuty;
-        const lbl = document.getElementById('shiftStatusLabel');
-        const btn = event.target;
-        if (onDuty) {
-            lbl.textContent = 'On Duty';
-            btn.textContent = 'Clock Out';
-            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.success('Clocked in to active shift');
-        } else {
-            lbl.textContent = 'Off Duty';
-            btn.textContent = 'Clock In';
-            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.info('Shift ended & logged');
-        }
-    }
-
-    // Dynamic Live Announcements Poller across all screens
-    async function loadLiveAnnouncements() {
-        try {
-            const res = await fetch('/api/announcements/active');
-            if (!res.ok) return;
-            const payload = await res.json();
-            const items = (payload && payload.data) ? payload.data : [];
-            const notifList = document.getElementById('notificationsList');
-            const badge = document.getElementById('notificationBadge');
-            if (!notifList) return;
-
-            if (items.length === 0) {
-                notifList.innerHTML = '<li class="px-2 py-2 small text-secondary text-center"><i class="fas fa-check-circle text-success me-1"></i> No broadcasts active</li>';
-                if (badge) badge.classList.add('d-none');
-                return;
-            }
-
-            if (badge) {
-                badge.textContent = items.length;
-                badge.classList.remove('d-none');
-            }
-
-            notifList.innerHTML = items.map(a => `
-                <li class="px-2 py-2 mb-2 rounded position-relative" style="background: rgba(255,255,255,0.04); border-left: 3px solid ${a.priority === 'urgent' ? '#c70039' : '#d4af37'};">
-                    <div class="d-flex justify-content-between align-items-start mb-1">
-                        <strong style="color: #fff9e6; font-size: 12.5px;">${a.title || 'Announcement'}</strong>
-                        <div class="d-flex align-items-center gap-1">
-                            <span class="badge ${a.priority === 'urgent' ? 'bg-danger' : 'bg-secondary'}" style="font-size: 8.5px; text-transform: uppercase;">${a.priority || 'info'}</span>
-                            <button type="button" class="btn btn-link p-0 text-secondary" style="font-size: 11px; text-decoration: none;" onclick="dismissAnnouncement('${a.id}')" title="Dismiss">&times;</button>
-                        </div>
-                    </div>
-                    <div class="small text-secondary" style="font-size: 11.5px; line-height: 1.35;">${a.message || ''}</div>
-                    <div class="d-flex justify-content-between text-muted mt-1" style="font-size: 10px;">
-                        <span><i class="fas fa-bullhorn me-1 text-warning"></i>${a.posted_by || 'Management'}</span>
-                        <span>${(a.created_at || '').slice(0, 10)}</span>
-                    </div>
-                </li>
-            `).join('');
-
-            // Check if top announcement is urgent
-            const latestUrgent = items.find(x => x.priority === 'urgent');
-            const banner = document.getElementById('urgentBroadcastBanner');
-            if (latestUrgent && banner) {
-                document.getElementById('urgentBroadcastTitle').textContent = `Urgent Broadcast: ${latestUrgent.title}`;
-                document.getElementById('urgentBroadcastMessage').textContent = latestUrgent.message || '';
-                banner.classList.remove('d-none');
-                banner.classList.add('d-flex');
-            }
-        } catch(e) {
-            console.warn('Failed to load live announcements', e);
-        }
-    }
-
-    async function dismissAnnouncement(announcementId) {
-        try {
-            await fetch(`/api/announcements/${announcementId}/read`, { method: 'POST' });
-            loadLiveAnnouncements();
-        } catch (e) {
-            console.warn('Failed to mark announcement as read', e);
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        loadLiveAnnouncements();
-        setInterval(loadLiveAnnouncements, 30000);
-    });
+        async function dismissAnnouncement(id) { try { await fetch(`/api/announcements/${id}/read`, { method: 'POST' }); loadLiveAnnouncements(); } catch (e) { } }
+        document.addEventListener('DOMContentLoaded', () => { loadLiveAnnouncements(); setInterval(loadLiveAnnouncements, 30000); });
     </script>
     {% else %}
-    <!-- Unauthenticated Navigation & Public Layout -->
-    <nav class="navbar navbar-expand-lg border-bottom" style="background: rgba(15, 26, 42, 0.95); backdrop-filter: blur(10px); padding: 12px 24px; position: sticky; top: 0; z-index: 1000; border-color: rgba(212, 175, 55, 0.2) !important;">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a href="/" class="d-flex align-items-center text-decoration-none text-white gap-2">
-                <i class="fas fa-hotel text-warning fs-4"></i>
-                <span class="fs-5 fw-bold" style="font-family: 'Cinzel', serif; letter-spacing: 1px; color: #d4af37;">Nur-E-Haya</span>
-            </a>
-            <div class="d-flex align-items-center gap-2">
-                <a href="/rooms" class="btn btn-sm btn-outline-warning rounded-pill px-3"><i class="fas fa-bed me-1"></i> Rooms</a>
-                <a href="/facilities" class="btn btn-sm btn-outline-warning rounded-pill px-3"><i class="fas fa-spa me-1"></i> Facilities</a>
-                <a href="/menu" class="btn btn-sm btn-outline-warning rounded-pill px-3"><i class="fas fa-utensils me-1"></i> Dining</a>
-                <a href="/login" class="btn btn-sm btn-warning text-dark fw-bold rounded-pill px-3 ms-2"><i class="fas fa-sign-in-alt me-1"></i> Sign In</a>
-            </div>
+    <nav class="q-pnav" aria-label="Main">
+        <a href="/" class="q-brand" style="padding:0">{{ mark() }}<b>Nur-e-Haya</b></a>
+        <div class="lk">
+            <a href="/rooms" class="{% if request.path.startswith('/rooms') %}on{% endif %}">Stay</a>
+            <a href="/menu" class="{% if request.path.startswith('/menu') %}on{% endif %}">Dining</a>
+            <a href="/facilities" class="{% if request.path.startswith('/facilities') %}on{% endif %}">Spa &amp;
+                wellness</a>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            {{ theme_toggle() }}
+            <a href="/login" class="btn btn-sm btn-link">Sign in</a>
+            <a href="/rooms" class="btn btn-sm btn-primary">Reserve</a>
         </div>
     </nav>
-    <main class="public-main-content py-4">
+    <main class="public-main-content">
         {{ self.content() }}
     </main>
     {% endif %}
 
-    
-    <!-- Google Sign-In & Bootstrap Bundle -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/quiet.js') }}"></script>
     <script src="{{ url_for('static', filename='js/conventions.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script src="{{ url_for('static', filename='js/sync.js') }}"></script>
-    
     {% block extra_js %}{% endblock %}
 </body>
+
 </html>

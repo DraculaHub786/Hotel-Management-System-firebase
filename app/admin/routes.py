@@ -21,8 +21,9 @@ admin_bp = Blueprint('admin', __name__)
 @role_required('admin', 'super_admin')
 def dashboard():
     total_users = len(list(users_col().stream()))
-    total_rooms = len(list(rooms_col().stream()))
-    occupied = len(list(rooms_col().where('status', '==', 'occupied').stream()))
+    rooms = [d.to_dict() or {} for d in rooms_col().stream()]
+    total_rooms = len(rooms)
+    occupied = sum(1 for r in rooms if r.get('status') == 'occupied')
     total_rev = sum(float(d.to_dict().get('amount', 0)) for d in transactions_col().stream())
 
     stats = {
@@ -47,8 +48,9 @@ def revenue_analytics():
 def api_revenue():
     txns = [d.to_dict() for d in transactions_col().stream()]
     total = sum(float(d.get('amount', 0)) for d in txns)
-    total_rooms = len(list(rooms_col().stream())) or 1
-    occupied = len(list(rooms_col().where('status', '==', 'occupied').stream()))
+    rooms = [d.to_dict() or {} for d in rooms_col().stream()]
+    total_rooms = len(rooms) or 1
+    occupied = sum(1 for r in rooms if r.get('status') == 'occupied')
     b_count = len(list(bookings_col().stream())) or 1
 
     return api_success({

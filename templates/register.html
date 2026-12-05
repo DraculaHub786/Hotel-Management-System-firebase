@@ -103,8 +103,8 @@
     max-width: 450px;
     background: rgba(18, 18, 23, 0.85);
     border-radius: 20px;
-    border: 1px solid rgba(212, 175, 55, 0.15);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.1);
+    border: 1px solid color-mix(in srgb, var(--teal) 15%, transparent);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px color-mix(in srgb, var(--teal) 10%, transparent);
     padding: 50px;
     backdrop-filter: blur(30px);
     position: relative;
@@ -114,8 +114,8 @@
 }
 
 .auth-card:hover {
-    border-color: rgba(212, 175, 55, 0.25);
-    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.6), 0 0 40px rgba(212, 175, 55, 0.15);
+    border-color: color-mix(in srgb, var(--teal) 25%, transparent);
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.6), 0 0 40px color-mix(in srgb, var(--teal) 15%, transparent);
 }
 
 .auth-card::before {
@@ -256,7 +256,7 @@
 }
 
 .auth-footer a:hover {
-    color: #fff;
+    color: var(--text);
     text-shadow: 0 0 10px var(--primary-glow);
 }
 
@@ -299,7 +299,7 @@
     width: 100%;
     padding: 16px 20px;
     background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(212, 175, 55, 0.15);
+    border: 1px solid color-mix(in srgb, var(--teal) 15%, transparent);
     border-radius: 8px;
     font-size: 15px;
     transition: all 0.3s ease;
@@ -312,12 +312,12 @@
 .form-control:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 20%, transparent), 0 5px 15px rgba(0, 0, 0, 0.2);
     background: rgba(0, 0, 0, 0.3);
 }
 
 .form-control::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: color-mix(in srgb, var(--text) 30%, transparent);
 }
 
 .btn-primary {
@@ -331,7 +331,7 @@
     z-index: 1;
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
     color: var(--dark-bg);
-    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3), 0 0 0 1px rgba(212, 175, 55, 0.4);
+    box-shadow: 0 5px 20px color-mix(in srgb, var(--teal) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--teal) 40%, transparent);
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     font-family: 'Cinzel', serif;
     cursor: pointer;
@@ -345,7 +345,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 20%, transparent), transparent);
     transform: translateX(-100%);
     transition: all 0.6s ease;
 }
@@ -355,13 +355,13 @@
 }
 
 .btn-primary:hover {
-    box-shadow: 0 7px 25px rgba(212, 175, 55, 0.4), 0 0 0 1px rgba(212, 175, 55, 0.5);
+    box-shadow: 0 7px 25px color-mix(in srgb, var(--teal) 40%, transparent), 0 0 0 1px color-mix(in srgb, var(--teal) 50%, transparent);
     transform: translateY(-2px);
 }
 
 .btn-primary:active {
     transform: translateY(1px);
-    box-shadow: 0 3px 15px rgba(212, 175, 55, 0.3), 0 0 0 1px rgba(212, 175, 55, 0.4);
+    box-shadow: 0 3px 15px color-mix(in srgb, var(--teal) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--teal) 40%, transparent);
 }
 
 .alert {
@@ -369,7 +369,7 @@
     border: none;
     border-left: 3px solid var(--danger-color);
     padding: 16px 20px;
-    box-shadow: 0 0 15px rgba(199, 0, 57, 0.2);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--bad) 20%, transparent);
     border-radius: 6px;
     margin-bottom: 25px;
     color: #f8d7da;
@@ -422,22 +422,22 @@
     <div class="auth-card">
         <div class="corner corner-top-left">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-                <path d="M1 1V16M1 1H16" stroke="rgba(212, 175, 55, 0.7)" stroke-width="2"/>
+                <path d="M1 1V16M1 1H16" stroke="color-mix(in srgb, var(--teal) 70%, transparent)" stroke-width="2"/>
             </svg>
         </div>
         <div class="corner corner-top-right">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-                <path d="M1 1V16M1 1H16" stroke="rgba(212, 175, 55, 0.7)" stroke-width="2"/>
+                <path d="M1 1V16M1 1H16" stroke="color-mix(in srgb, var(--teal) 70%, transparent)" stroke-width="2"/>
             </svg>
         </div>
         <div class="corner corner-bottom-left">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-                <path d="M1 1V16M1 1H16" stroke="rgba(212, 175, 55, 0.7)" stroke-width="2"/>
+                <path d="M1 1V16M1 1H16" stroke="color-mix(in srgb, var(--teal) 70%, transparent)" stroke-width="2"/>
             </svg>
         </div>
         <div class="corner corner-bottom-right">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-                <path d="M1 1V16M1 1H16" stroke="rgba(212, 175, 55, 0.7)" stroke-width="2"/>
+                <path d="M1 1V16M1 1H16" stroke="color-mix(in srgb, var(--teal) 70%, transparent)" stroke-width="2"/>
             </svg>
         </div>
 

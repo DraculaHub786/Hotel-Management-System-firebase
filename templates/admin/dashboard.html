@@ -1,168 +1,68 @@
 {% extends "base.html" %}
-
-{% block title %}Admin Control Center — Nur-e-Haya Luxury Hotel{% endblock %}
+{% from "components/q.html" import head, strip, pill, row_link %}
+{% block title %}Overview — Nur-e-Haya Admin{% endblock %}
 
 {% block content %}
-<div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
-    <!-- Topbar per Section A.2 / K.1 -->
-    <div class="screen-topbar">
-        <div class="topbar-title">
-            <i class="fas fa-crown text-warning"></i>
-            <span>Executive Command Center</span>
-            <span class="badge bg-success text-white rounded-pill ms-2" style="font-size: 11px; font-family: 'Raleway', sans-serif;">All Systems Operational</span>
-        </div>
-        <div class="topbar-actions">
-            <a href="/admin/revenue" class="btn btn-secondary-glass" style="font-size: 13px; padding: 8px 16px;">
-                <i class="fas fa-chart-line text-success me-1"></i> Revenue Hub
-            </a>
-            <a href="/admin/staff/invite" class="btn btn-gold" style="font-size: 13px; padding: 8px 16px;">
-                <i class="fas fa-user-plus me-1"></i> Invite Staff
-            </a>
-        </div>
+{% call head('Command center', 'All systems operational.') %}
+<a href="/admin/revenue" class="btn"><i class="fas fa-chart-line"></i> Revenue</a>
+<a href="/admin/staff/invite" class="btn btn-primary"><i class="fas fa-user-plus"></i> Invite staff</a>
+{% endcall %}
+
+{# NOTE: these four figures are static placeholders in the original template too; wire them to your stats service when ready. #}
+{{ strip([('Revenue this month','₹8,12,400','+14.2% vs last month','up'),('Occupancy','78.4%','24 of 30 rooms booked',''),('Pending refunds','2','Review the queue','dn'),('Staff on duty','18','Across 6 departments','')]) }}
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="q-card h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="m-0" style="font-size:17px">Bookings this week</h3><a href="/admin/bookings" class="btn btn-sm">All
+          bookings</a>
+      </div>
+      <svg viewBox="0 0 600 220" width="100%" preserveAspectRatio="none" role="img"
+        aria-label="Bookings per day this week">
+        {% set vals = [22,28,24,35,41,38,29] %}{% set days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}
+        {% for v in vals %}{% set h = (v / 46 * 170)|round(1) %}
+        <rect x="{{ loop.index0 * 85.7 + 18 }}" y="{{ 190 - h }}" width="48" height="{{ h }}" rx="8"
+          fill="{{ 'var(--teal)' if loop.index0 == 4 else 'var(--sand)' }}" />
+        <text x="{{ loop.index0 * 85.7 + 42 }}" y="212" text-anchor="middle"
+          style="font-size:12px;fill:var(--text-3)">{{ days[loop.index0] }}</text>
+        {% endfor %}
+      </svg>
     </div>
-
-    <!-- KPI Cards Row -->
-    <div class="stats-grid mb-4">
-        <div class="stat-card">
-            <div class="stat-icon-wrapper stat-icon-green"><i class="fas fa-rupee-sign"></i></div>
-            <div class="stat-label">Monthly Revenue</div>
-            <div class="stat-value">₹8,12,400</div>
-            <div class="stat-trend trend-positive"><i class="fas fa-arrow-up"></i> +14.2% vs last month</div>
+  </div>
+  <div class="col-lg-4">
+    <div class="q-card h-100">
+      <h3 style="font-size:17px;margin-bottom:18px">Departments</h3>
+      <div class="q-list">
+        {% for d, n, p in [('Front desk',4,90),('Housekeeping',8,72),('Kitchen',6,64),('Security',3,100)] %}
+        <div style="display:block">
+          <div class="d-flex justify-content-between"><b style="font-weight:500">{{ d }}</b><span
+              class="text-secondary small">{{ n }} on duty</span></div>
+          <div class="q-bar mt-2"><i data-w="{{ p }}"></i></div>
         </div>
-        <div class="stat-card">
-            <div class="stat-icon-wrapper stat-icon-blue"><i class="fas fa-bed"></i></div>
-            <div class="stat-label">Occupancy Rate</div>
-            <div class="stat-value">78.4%</div>
-            <div class="stat-trend trend-neutral"><i class="fas fa-door-open"></i> 24 of 30 Rooms Booked</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon-wrapper stat-icon-yellow"><i class="fas fa-undo-alt"></i></div>
-            <div class="stat-label">Pending Refunds</div>
-            <div class="stat-value">2 Requests</div>
-            <div class="stat-trend trend-negative"><a href="/admin/refunds" style="color: inherit; text-decoration: none;"><i class="fas fa-arrow-right"></i> Review Queue</a></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon-wrapper stat-icon-purple"><i class="fas fa-users-cog"></i></div>
-            <div class="stat-label">Active Staff</div>
-            <div class="stat-value">18 On Duty</div>
-            <div class="stat-trend trend-positive"><i class="fas fa-id-badge"></i> Across 6 depts</div>
-        </div>
+        {% endfor %}
+      </div>
     </div>
-
-    <!-- Management Modules Grid -->
-    <h5 class="fw-bold mb-3" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-        <i class="fas fa-th-large text-warning me-2"></i> Operational Management Consoles
-    </h5>
-    <div class="row g-3 mb-4">
-        <!-- Staff Management -->
-        <div class="col-12 col-md-4">
-            <div class="console-card">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="console-icon-wrapper">
-                        <i class="fas fa-user-shield"></i>
-                    </div>
-                    <div>
-                        <h5 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--text-bright); font-size: 16px;">Staff & Roles</h5>
-                        <p class="small mb-0" style="color: var(--text-secondary); font-size: 12px;">Roster, schedules, token invites</p>
-                    </div>
-                </div>
-                <div class="d-flex gap-2 mt-auto pt-2">
-                    <a href="/admin/staff" class="btn btn-secondary-glass btn-sm flex-grow-1" style="font-size: 12px;">Staff Roster</a>
-                    <a href="/admin/staff/invite" class="btn btn-gold btn-sm" style="font-size: 12px; padding: 6px 14px;">+ Invite</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Room Inventory -->
-        <div class="col-12 col-md-4">
-            <div class="console-card">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="console-icon-wrapper" style="background: rgba(0,134,112,0.15); color: #2ee59d; border-color: rgba(0,134,112,0.3);">
-                        <i class="fas fa-door-open"></i>
-                    </div>
-                    <div>
-                        <h5 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--text-bright); font-size: 16px;">Room Inventory</h5>
-                        <p class="small mb-0" style="color: var(--text-secondary); font-size: 12px;">Rates, amenities, capacity</p>
-                    </div>
-                </div>
-                <div class="d-flex gap-2 mt-auto pt-2">
-                    <a href="/admin/rooms" class="btn btn-secondary-glass btn-sm flex-grow-1" style="font-size: 12px;">Rooms Catalog</a>
-                    <a href="/admin/rooms/new" class="btn btn-gold btn-sm" style="font-size: 12px; padding: 6px 14px;">+ Add Room</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Revenue Dashboard -->
-        <div class="col-12 col-md-4">
-            <div class="console-card">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="console-icon-wrapper" style="background: rgba(16,78,139,0.2); color: #4da3ff; border-color: rgba(16,78,139,0.35);">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div>
-                        <h5 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--text-bright); font-size: 16px;">Revenue Analytics</h5>
-                        <p class="small mb-0" style="color: var(--text-secondary); font-size: 12px;">KPI breakdown, top menu items</p>
-                    </div>
-                </div>
-                <div class="d-flex gap-2 mt-auto pt-2">
-                    <a href="/admin/revenue" class="btn btn-gold btn-sm w-100" style="font-size: 12px;">Open Analytics</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bookings Oversight -->
-        <div class="col-12 col-md-4">
-            <div class="console-card">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="console-icon-wrapper" style="background: rgba(255,140,0,0.15); color: var(--warning-color); border-color: rgba(255,140,0,0.3);">
-                        <i class="fas fa-calendar-check"></i>
-                    </div>
-                    <div>
-                        <h5 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--text-bright); font-size: 16px;">Bookings Oversight</h5>
-                        <p class="small mb-0" style="color: var(--text-secondary); font-size: 12px;">Audit check-ins, guest stays</p>
-                    </div>
-                </div>
-                <div class="d-flex gap-2 mt-auto pt-2">
-                    <a href="/admin/bookings" class="btn btn-secondary-glass btn-sm w-100" style="font-size: 12px;">Master Bookings</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Incident Rollup -->
-        <div class="col-12 col-md-4">
-            <div class="console-card">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="console-icon-wrapper" style="background: rgba(199,0,57,0.15); color: #ff6b6b; border-color: rgba(199,0,57,0.3);">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <div>
-                        <h5 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--text-bright); font-size: 16px;">Incident Rollup</h5>
-                        <p class="small mb-0" style="color: var(--text-secondary); font-size: 12px;">Security & maintenance alerts</p>
-                    </div>
-                </div>
-                <div class="d-flex gap-2 mt-auto pt-2">
-                    <a href="/admin/incidents" class="btn btn-secondary-glass btn-sm w-100" style="font-size: 12px;">View Rollup</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Refunds Approval Queue -->
-        <div class="col-12 col-md-4">
-            <div class="console-card">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="console-icon-wrapper">
-                        <i class="fas fa-undo-alt"></i>
-                    </div>
-                    <div>
-                        <h5 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--text-bright); font-size: 16px;">Refund Queue</h5>
-                        <p class="small mb-0" style="color: var(--text-secondary); font-size: 12px;">Dispute review & ledger audit</p>
-                    </div>
-                </div>
-                <div class="d-flex gap-2 mt-auto pt-2">
-                    <a href="/admin/refunds" class="btn btn-gold btn-sm w-100" style="font-size: 12px;">Review Refunds (2)</a>
-                </div>
-            </div>
-        </div>
-    </div>
+  </div>
 </div>
+
+<div class="q-card">
+  <h3 style="font-size:17px;margin-bottom:6px">Manage</h3>
+  <div class="q-links">
+    {{ row_link('/admin/staff','fa-users','Staff & roles','Roster, schedules, invitations') }}
+    {{ row_link('/admin/rooms','fa-bed','Room inventory','Rates, amenities, capacity') }}
+    {{ row_link('/admin/revenue','fa-chart-line','Revenue analytics','KPIs and top menu items') }}
+    {{ row_link('/admin/bookings','fa-calendar-check','Bookings','Audit stays and check-ins') }}
+    {{ row_link('/admin/incidents','fa-shield-halved','Incidents','Security and maintenance alerts') }}
+    {{ row_link('/admin/refunds','fa-rotate-left','Refund queue','Dispute review and ledger audit', pill('2 pending','warn')) }}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.q-bar > i[data-w]').forEach(el => {
+  el.style.width = el.dataset.w + '%';
+});
+</script>
 {% endblock %}

@@ -8,12 +8,12 @@
         display: flex;
         gap: 12px;
         margin-bottom: 24px;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
         padding-bottom: 12px;
     }
     .activity-tab-btn {
-        background: rgba(22, 34, 54, 0.6);
-        border: 1px solid rgba(212, 175, 55, 0.2);
+        background: color-mix(in srgb, var(--surface) 60%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
         color: var(--text-secondary);
         padding: 10px 22px;
         border-radius: 8px;
@@ -27,13 +27,13 @@
         gap: 8px;
     }
     .activity-tab-btn.active {
-        background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.08));
+        background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 25%, transparent), color-mix(in srgb, var(--teal) 8%, transparent));
         border-color: var(--primary-color);
         color: var(--primary-color);
-        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+        box-shadow: 0 4px 15px color-mix(in srgb, var(--teal) 15%, transparent);
     }
     .activity-tab-btn .tab-count {
-        background: rgba(212, 175, 55, 0.2);
+        background: color-mix(in srgb, var(--teal) 20%, transparent);
         color: var(--primary-color);
         padding: 2px 7px;
         border-radius: 10px;
@@ -46,7 +46,7 @@
 <div class="container py-4" style="max-width: 1280px;">
     <!-- Topbar -->
     <div class="screen-topbar d-flex justify-content-between align-items-center mb-4">
-        <div class="topbar-title d-flex align-items-center gap-2" style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: #fff9e6;">
+        <div class="topbar-title d-flex align-items-center gap-2" style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--text);">
             <i class="fas fa-history text-warning"></i> My Bookings &amp; Activity
         </div>
         <div class="topbar-actions d-flex gap-2">
@@ -106,7 +106,7 @@
                     </thead>
                     <tbody>
                         {% for b in bookings %}
-                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <tr style="border-bottom: 1px solid color-mix(in srgb, var(--text) 5%, transparent);">
                             <td style="padding: 14px 18px;">
                                 <strong style="color: var(--primary-color); font-family: monospace; font-size: 14px;">{{ b.booking_no or b.confirmation_code or b.id }}</strong>
                             </td>
@@ -230,10 +230,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const canCancel = isConfirmed && ((checkInDate - new Date()) > 86400000);
 
             let statusBadge = '';
-            if (b.status === 'confirmed') statusBadge = '<span style="background: rgba(0,134,112,0.2); color: #2ee59d; border: 1px solid #008670; padding: 3px 10px; border-radius: 12px; font-size: 11px;">Confirmed</span>';
-            else if (b.status === 'checked_in') statusBadge = '<span style="background: rgba(16,78,139,0.2); color: #4da3ff; border: 1px solid #104e8b; padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked In</span>';
-            else if (b.status === 'checked_out') statusBadge = '<span style="background: rgba(255,255,255,0.1); color: #ccc; border: 1px solid #555; padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked Out</span>';
-            else statusBadge = '<span style="background: rgba(199,0,57,0.2); color: #ff7b92; border: 1px solid #c70039; padding: 3px 10px; border-radius: 12px; font-size: 11px;">Cancelled</span>';
+            if (b.status === 'confirmed') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Confirmed</span>';
+            else if (b.status === 'checked_in') statusBadge = '<span style="background: color-mix(in srgb, var(--clay) 20%, transparent); color: #4da3ff; border: 1px solid var(--clay); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked In</span>';
+            else if (b.status === 'checked_out') statusBadge = '<span style="background: color-mix(in srgb, var(--text) 10%, transparent); color: #ccc; border: 1px solid #555; padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked Out</span>';
+            else statusBadge = '<span style="background: color-mix(in srgb, var(--bad) 20%, transparent); color: #ff7b92; border: 1px solid var(--bad); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Cancelled</span>';
 
             const totalAmt = b.total_price || b.total_paid || b.total || 0;
             const refCode = b.booking_no || b.confirmation_code || b.id;
@@ -304,11 +304,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         const rows = orders.map(o => {
             let statusBadge = '';
             const st = (o.status || 'received').toLowerCase();
-            if (st === 'received') statusBadge = '<span style="background: rgba(212,175,55,0.15); color: #d4af37; border: 1px solid rgba(212,175,55,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-receipt me-1"></i> Received by Kitchen</span>';
-            else if (st === 'preparing') statusBadge = '<span style="background: rgba(255,152,0,0.15); color: #ff9800; border: 1px solid rgba(255,152,0,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-fire me-1"></i> Cooking</span>';
-            else if (st === 'ready') statusBadge = '<span style="background: rgba(33,150,243,0.15); color: #2196f3; border: 1px solid rgba(33,150,243,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-bell me-1"></i> Plated & Ready</span>';
+            if (st === 'received') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-receipt me-1"></i> Received by Kitchen</span>';
+            else if (st === 'preparing') statusBadge = '<span style="background: rgba(255,152,0,0.15); color: var(--warn); border: 1px solid rgba(255,152,0,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-fire me-1"></i> Cooking</span>';
+            else if (st === 'ready') statusBadge = '<span style="background: rgba(33,150,243,0.15); color: var(--clay); border: 1px solid rgba(33,150,243,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-bell me-1"></i> Plated & Ready</span>';
             else if (st === 'delivering') statusBadge = '<span style="background: rgba(156,39,176,0.15); color: #ba68c8; border: 1px solid rgba(156,39,176,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-walking me-1"></i> On the Way</span>';
-            else if (st === 'delivered' || st === 'paid') statusBadge = '<span style="background: rgba(0,134,112,0.2); color: #2ee59d; border: 1px solid #008670; padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-check-circle me-1"></i> Delivered & Served</span>';
+            else if (st === 'delivered' || st === 'paid') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-check-circle me-1"></i> Delivered & Served</span>';
             else statusBadge = `<span class="badge bg-secondary">${st.toUpperCase()}</span>`;
 
             const itemsSummary = (o.items || []).map(it => `${it.qty}x ${it.name}`).join(', ') || 'Gourmet Course';
@@ -385,15 +385,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <div style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-tag me-1"></i>${category}</div>
                     </td>
                     <td>
-                        <div style="font-weight: 600; color: #fff; font-size: 14px;">${title}</div>
+                        <div style="font-weight: 600; color: var(--text); font-size: 14px;">${title}</div>
                         <div style="font-size: 12px; color: var(--text-secondary);"><i class="fas fa-user-md me-1 text-warning"></i>${practitioner}</div>
                     </td>
                     <td>
                         <div style="font-size: 13px; color: #e2e8f0;"><i class="far fa-calendar-alt me-1 text-warning"></i>${dateStr}</div>
-                        <div style="font-size: 12px; color: #ffd700; font-weight: 500;"><i class="far fa-clock me-1"></i>${slotStr}</div>
+                        <div style="font-size: 12px; color: var(--warn); font-weight: 500;"><i class="far fa-clock me-1"></i>${slotStr}</div>
                     </td>
                     <td>
-                        <span style="background: rgba(46, 229, 157, 0.15); color: #2ee59d; border: 1px solid rgba(46, 229, 157, 0.4); border-radius: 12px; padding: 3px 10px; font-size: 11px;">
+                        <span style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); border-radius: 12px; padding: 3px 10px; font-size: 11px;">
                             <i class="fas fa-check-circle me-1"></i> Confirmed Slot
                         </span>
                     </td>

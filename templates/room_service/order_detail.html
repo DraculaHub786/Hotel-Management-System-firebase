@@ -2,192 +2,36 @@
 
 {% block title %}Order #{{ order_id }} — Room Service — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block content %}
-<div class="container py-4" style="max-width: 900px; padding-top: 30px;">
-    <!-- Top Nav -->
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <a href="/staff/room-service" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
-            <i class="fas fa-arrow-left me-1"></i> Back to Orders Queue
-        </a>
-        <span class="badge rounded-pill px-3 py-2" style="background: rgba(212,175,55,0.15); color: var(--primary-color); border: 1px solid rgba(212,175,55,0.3);">
-            Order Ref: <strong>{{ order_id }}</strong>
-        </span>
-    </div>
-
-    <!-- Stepper Card -->
-    <div class="card p-4 mb-4" style="background: rgba(22, 34, 54, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px;">
-        <h5 class="fw-bold mb-4" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-            <i class="fas fa-route text-warning me-2"></i> Order Fulfillment Stepper
-        </h5>
-        
-        <!-- Interactive Visual Stepper -->
-        <div class="stepper-wrapper mb-4">
-            <div class="stepper-item" id="step-received">
-                <div class="step-counter"><i class="fas fa-receipt"></i></div>
-                <div class="step-name">Received</div>
-            </div>
-            <div class="stepper-item" id="step-preparing">
-                <div class="step-counter"><i class="fas fa-fire"></i></div>
-                <div class="step-name">Preparing</div>
-            </div>
-            <div class="stepper-item" id="step-ready">
-                <div class="step-counter"><i class="fas fa-bell"></i></div>
-                <div class="step-name">Ready</div>
-            </div>
-            <div class="stepper-item" id="step-delivering">
-                <div class="step-counter"><i class="fas fa-walking"></i></div>
-                <div class="step-name">Delivering</div>
-            </div>
-            <div class="stepper-item" id="step-delivered">
-                <div class="step-counter"><i class="fas fa-check"></i></div>
-                <div class="step-name">Delivered</div>
-            </div>
-        </div>
-
-        <div class="d-flex flex-wrap gap-2 justify-content-center pt-2">
-            <button class="btn btn-sm btn-secondary" onclick="advanceStatus('received')">Mark Received</button>
-            <button class="btn btn-sm btn-secondary" onclick="advanceStatus('preparing')">Mark Preparing</button>
-            <button class="btn btn-sm btn-secondary" onclick="advanceStatus('ready')">Mark Ready</button>
-            <button class="btn btn-sm btn-secondary" onclick="advanceStatus('delivering')">Mark Delivering</button>
-            <button class="btn btn-sm btn-primary" onclick="promptDelivered()">Fulfill & Deliver</button>
-        </div>
-    </div>
-
-    <!-- Order Items & Details -->
-    <div class="card p-0 overflow-hidden mb-4" style="background: rgba(22, 34, 54, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px;">
-        <div class="p-4 border-bottom" style="border-color: rgba(212, 175, 55, 0.2) !important; background: rgba(15, 26, 42, 0.8);">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <div>
-                    <span class="badge bg-warning text-dark fw-bold fs-6 px-3 py-1 rounded mb-2">Room {{ order.room_number if order and order.room_number else '204' }}</span>
-                    <h4 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-                        {{ order.guest_name if order and order.guest_name else 'Eleanor Vance' }}
-                    </h4>
-                </div>
-                <div class="d-flex align-items-center gap-2">
-                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-primary); font-size: 13px;">
-                        <input type="checkbox" id="otpToggle" {% if order and order.require_otp %}checked{% endif %} onchange="toggleOtpRequirement(this.checked)">
-                        <span><i class="fas fa-shield-alt text-danger me-1"></i> Require OTP at delivery</span>
-                    </label>
-                </div>
-            </div>
-        </div>
-
-        <div class="p-4">
-            <h6 class="fw-bold mb-3" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-                <i class="fas fa-utensils text-warning me-2"></i> Ordered Items
-            </h6>
-            <div class="table-responsive mb-4" style="border: 1px solid rgba(212,175,55,0.2); border-radius: 8px; overflow: hidden;">
-                <table class="app-table mb-0">
-                    <thead>
-                        <tr>
-                            <th>Item</th>
-                            <th class="text-center" style="width: 100px;">Qty</th>
-                            <th class="text-end" style="width: 140px;">Line Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% if order and order.items %}
-                            {% for item in order.items %}
-                            <tr>
-                                <td>{{ item.name }}</td>
-                                <td class="text-center fw-bold">{{ item.qty }}</td>
-                                <td class="text-end fw-bold" style="color: var(--primary-color);">₹{{ item.price * item.qty }}</td>
-                            </tr>
-                            {% endfor %}
-                        {% else %}
-                            <tr>
-                                <td>Royal Dum Biryani Bowl</td>
-                                <td class="text-center fw-bold">2</td>
-                                <td class="text-end fw-bold" style="color: var(--primary-color);">₹900</td>
-                            </tr>
-                            <tr>
-                                <td>Cold Brew Specialty Coffee</td>
-                                <td class="text-center fw-bold">2</td>
-                                <td class="text-end fw-bold" style="color: var(--primary-color);">₹360</td>
-                            </tr>
-                        {% endif %}
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="row g-3">
-                <div class="col-md-7">
-                    <div class="p-3 rounded-3" style="background: rgba(15,26,42,0.8); border: 1px solid rgba(212,175,55,0.2);">
-                        <span class="small fw-bold text-warning d-block mb-1"><i class="fas fa-comment-dots me-1"></i> Delivery & Dietary Instructions:</span>
-                        <div style="color: var(--text-primary); font-size: 13px;">
-                            {{ order.delivery_notes if order and order.delivery_notes else 'Please deliver with extra butter and cutlery. Ring doorbell softly.' }}
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-5">
-                    <div class="p-3 rounded-3" style="background: rgba(15,26,42,0.8); border: 1px solid rgba(212,175,55,0.2);">
-                        <div class="d-flex justify-content-between mb-1" style="color: var(--text-secondary); font-size: 12px;">
-                            <span>Subtotal:</span>
-                            <span>₹{{ order.total if order and order.total else 1260 }}</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-1" style="color: var(--text-secondary); font-size: 12px;">
-                            <span>Taxes & Service:</span>
-                            <span>Included</span>
-                        </div>
-                        <div class="d-flex justify-content-between pt-2 border-top fw-bold" style="color: var(--primary-color); font-size: 16px; border-color: rgba(212,175,55,0.2) !important;">
-                            <span>Total Bill:</span>
-                            <span>₹{{ order.total if order and order.total else 1260 }}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- OTP Entry Modal (Section G.2/G.3 Spec) -->
-<div class="app-modal-overlay" id="otpModal">
-    <div class="app-modal-card" style="max-width: 440px; text-align: center;">
-        <div style="font-size: 44px; color: var(--warning-color); margin-bottom: 12px;">
-            <i class="fas fa-key"></i>
-        </div>
-        <h4 class="fw-bold mb-2" style="font-family: 'Cinzel', serif; color: var(--text-bright);">Delivery OTP Verification</h4>
-        <p class="small mb-3" style="color: var(--text-secondary);">
-            Ask the guest for the 6-digit confirmation code on their screen or phone receipt.
-        </p>
-        <div class="form-group mb-3">
-            <input type="text" id="deliveryOtpInput" class="form-control text-center fw-bold fs-4" placeholder="••••••" maxlength="6" style="letter-spacing: 6px;">
-        </div>
-        <div class="d-flex gap-2 justify-content-center">
-            <button type="button" class="btn btn-secondary" onclick="closeOtpModal()">Cancel</button>
-            <button type="button" class="btn btn-primary" id="btnVerifyOtp" onclick="submitOtpAndDeliver()">
-                Confirm & Deliver
-            </button>
-        </div>
-    </div>
-</div>
-
+{% block extra_css %}
 <style>
-.stepper-wrapper {
+  .stepper-wrapper {
     display: flex;
     justify-content: space-between;
     position: relative;
     margin-bottom: 20px;
-}
-.stepper-wrapper::before {
+  }
+
+  .stepper-wrapper::before {
     position: absolute;
     top: 24px;
     left: 40px;
     right: 40px;
     height: 3px;
     content: '';
-    background: rgba(212, 175, 55, 0.2);
+    background: color-mix(in srgb, var(--teal) 20%, transparent);
     z-index: 1;
-}
-.stepper-item {
+  }
+
+  .stepper-item {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     flex: 1;
     z-index: 2;
-}
-.stepper-item .step-counter {
+  }
+
+  .stepper-item .step-counter {
     position: relative;
     z-index: 5;
     display: flex;
@@ -196,99 +40,281 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: #162236;
-    border: 2px solid rgba(212, 175, 55, 0.3);
+    background: var(--surface);
+    border: 2px solid color-mix(in srgb, var(--teal) 30%, transparent);
     color: var(--text-secondary);
     font-size: 18px;
     transition: all 0.3s;
-}
-.stepper-item .step-name {
+  }
+
+  .stepper-item .step-name {
     margin-top: 10px;
     font-size: 12px;
     font-weight: 600;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-}
-.stepper-item.active .step-counter {
+  }
+
+  .stepper-item.active .step-counter {
     border-color: var(--primary-color);
     background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    color: #0f1a2a;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
-}
-.stepper-item.active .step-name {
+    color: var(--surface);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--teal) 60%, transparent);
+  }
+
+  .stepper-item.active .step-name {
     color: var(--primary-color);
-}
-.stepper-item.completed .step-counter {
+  }
+
+  .stepper-item.completed .step-counter {
     border-color: var(--success-color);
     background: var(--success-color);
-    color: #ffffff;
-}
-.stepper-item.completed .step-name {
-    color: #2ee59d;
-}
+    color: var(--text);
+  }
+
+  .stepper-item.completed .step-name {
+    color: var(--teal);
+  }
 </style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 900px; padding-top: 30px;">
+  <!-- Top Nav -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <a href="/staff/room-service" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
+      <i class="fas fa-arrow-left me-1"></i> Back to Orders Queue
+    </a>
+    <span class="badge rounded-pill px-3 py-2"
+      style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);">
+      Order Ref: <strong>{{ order_id }}</strong>
+    </span>
+  </div>
+
+  <!-- Stepper Card -->
+  <div class="card p-4 mb-4"
+    style="background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px;">
+    <h5 class="fw-bold mb-4" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+      <i class="fas fa-route text-warning me-2"></i> Order Fulfillment Stepper
+    </h5>
+
+    <!-- Interactive Visual Stepper -->
+    <div class="stepper-wrapper mb-4">
+      <div class="stepper-item" id="step-received">
+        <div class="step-counter"><i class="fas fa-receipt"></i></div>
+        <div class="step-name">Received</div>
+      </div>
+      <div class="stepper-item" id="step-preparing">
+        <div class="step-counter"><i class="fas fa-fire"></i></div>
+        <div class="step-name">Preparing</div>
+      </div>
+      <div class="stepper-item" id="step-ready">
+        <div class="step-counter"><i class="fas fa-bell"></i></div>
+        <div class="step-name">Ready</div>
+      </div>
+      <div class="stepper-item" id="step-delivering">
+        <div class="step-counter"><i class="fas fa-walking"></i></div>
+        <div class="step-name">Delivering</div>
+      </div>
+      <div class="stepper-item" id="step-delivered">
+        <div class="step-counter"><i class="fas fa-check"></i></div>
+        <div class="step-name">Delivered</div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center pt-2">
+      <button class="btn btn-sm btn-secondary" onclick="advanceStatus('received')">Mark Received</button>
+      <button class="btn btn-sm btn-secondary" onclick="advanceStatus('preparing')">Mark Preparing</button>
+      <button class="btn btn-sm btn-secondary" onclick="advanceStatus('ready')">Mark Ready</button>
+      <button class="btn btn-sm btn-secondary" onclick="advanceStatus('delivering')">Mark Delivering</button>
+      <button class="btn btn-sm btn-primary" onclick="promptDelivered()">Fulfill & Deliver</button>
+    </div>
+  </div>
+
+  <!-- Order Items & Details -->
+  <div class="card p-0 overflow-hidden mb-4"
+    style="background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px;">
+    <div class="p-4 border-bottom"
+      style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important; background: color-mix(in srgb, var(--surface) 80%, transparent);">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <span class="badge bg-warning text-dark fw-bold fs-6 px-3 py-1 rounded mb-2">Room {{ order.room_number if
+            order and order.room_number else '204' }}</span>
+          <h4 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+            {{ order.guest_name if order and order.guest_name else 'Eleanor Vance' }}
+          </h4>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <label
+            style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-primary); font-size: 13px;">
+            <input type="checkbox" id="otpToggle" {% if order and order.require_otp %}checked{% endif %}
+              onchange="toggleOtpRequirement(this.checked)">
+            <span><i class="fas fa-shield-alt text-danger me-1"></i> Require OTP at delivery</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4">
+      <h6 class="fw-bold mb-3" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+        <i class="fas fa-utensils text-warning me-2"></i> Ordered Items
+      </h6>
+      <div class="table-responsive mb-4"
+        style="border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); border-radius: 8px; overflow: hidden;">
+        <table class="app-table mb-0">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="text-center" style="width: 100px;">Qty</th>
+              <th class="text-end" style="width: 140px;">Line Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if order and order.items %}
+            {% for item in order.items %}
+            <tr>
+              <td>{{ item.name }}</td>
+              <td class="text-center fw-bold">{{ item.qty }}</td>
+              <td class="text-end fw-bold" style="color: var(--primary-color);">₹{{ item.price * item.qty }}</td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+              <td>Royal Dum Biryani Bowl</td>
+              <td class="text-center fw-bold">2</td>
+              <td class="text-end fw-bold" style="color: var(--primary-color);">₹900</td>
+            </tr>
+            <tr>
+              <td>Cold Brew Specialty Coffee</td>
+              <td class="text-center fw-bold">2</td>
+              <td class="text-end fw-bold" style="color: var(--primary-color);">₹360</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-7">
+          <div class="p-3 rounded-3"
+            style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);">
+            <span class="small fw-bold text-warning d-block mb-1"><i class="fas fa-comment-dots me-1"></i> Delivery &
+              Dietary Instructions:</span>
+            <div style="color: var(--text-primary); font-size: 13px;">
+              {{ order.delivery_notes if order and order.delivery_notes else 'Please deliver with extra butter and
+              cutlery. Ring doorbell softly.' }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <div class="p-3 rounded-3"
+            style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);">
+            <div class="d-flex justify-content-between mb-1" style="color: var(--text-secondary); font-size: 12px;">
+              <span>Subtotal:</span>
+              <span>₹{{ order.total if order and order.total else 1260 }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-1" style="color: var(--text-secondary); font-size: 12px;">
+              <span>Taxes & Service:</span>
+              <span>Included</span>
+            </div>
+            <div class="d-flex justify-content-between pt-2 border-top fw-bold"
+              style="color: var(--primary-color); font-size: 16px; border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
+              <span>Total Bill:</span>
+              <span>₹{{ order.total if order and order.total else 1260 }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OTP Entry Modal (Section G.2/G.3 Spec) -->
+<div class="app-modal-overlay" id="otpModal">
+  <div class="app-modal-card" style="max-width: 440px; text-align: center;">
+    <div style="font-size: 44px; color: var(--warning-color); margin-bottom: 12px;">
+      <i class="fas fa-key"></i>
+    </div>
+    <h4 class="fw-bold mb-2" style="font-family: 'Cinzel', serif; color: var(--text-bright);">Delivery OTP Verification
+    </h4>
+    <p class="small mb-3" style="color: var(--text-secondary);">
+      Ask the guest for the 6-digit confirmation code on their screen or phone receipt.
+    </p>
+    <div class="form-group mb-3">
+      <input type="text" id="deliveryOtpInput" class="form-control text-center fw-bold fs-4" placeholder="••••••"
+        maxlength="6" style="letter-spacing: 6px;">
+    </div>
+    <div class="d-flex gap-2 justify-content-center">
+      <button type="button" class="btn btn-secondary" onclick="closeOtpModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" id="btnVerifyOtp" onclick="submitOtpAndDeliver()">
+        Confirm & Deliver
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
 
 {% block extra_js %}
 <script>
-const orderId = "{{ order_id }}";
-let currentStatus = "{{ (order.status if order and order.status else 'delivering') }}";
-let isOtpRequired = '{{ "true" if order and order.require_otp else "false" }}' === 'true';
+  const orderId = "{{ order_id }}";
+  let currentStatus = "{{ (order.status if order and order.status else 'delivering') }}";
+  let isOtpRequired = '{{ "true" if order and order.require_otp else "false" }}' === 'true';
 
-const stages = ['received', 'preparing', 'ready', 'delivering', 'delivered'];
+  const stages = ['received', 'preparing', 'ready', 'delivering', 'delivered'];
 
-function updateStepperUI(status) {
+  function updateStepperUI(status) {
     const idx = stages.indexOf(status);
     stages.forEach((st, i) => {
-        const el = document.getElementById(`step-${st}`);
-        if (!el) return;
-        el.classList.remove('active', 'completed');
-        if (i < idx) el.classList.add('completed');
-        else if (i === idx) el.classList.add('active');
+      const el = document.getElementById(`step-${st}`);
+      if (!el) return;
+      el.classList.remove('active', 'completed');
+      if (i < idx) el.classList.add('completed');
+      else if (i === idx) el.classList.add('active');
     });
-}
+  }
 
-async function advanceStatus(newStatus) {
+  async function advanceStatus(newStatus) {
     try {
-        const res = await fetch(`/api/orders/${orderId}/status`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: newStatus })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            currentStatus = newStatus;
-            updateStepperUI(currentStatus);
-            if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Order marked as ${newStatus}`);
-            }
-        } else {
-            const errMsg = json.message || 'Status transition failed';
-            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+      const res = await fetch(`/api/orders/${orderId}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus })
+      });
+      const json = await res.json();
+      if (json.ok) {
+        currentStatus = newStatus;
+        updateStepperUI(currentStatus);
+        if (window.AppConventions && AppConventions.Toast) {
+          AppConventions.Toast.success(`Order marked as ${newStatus}`);
         }
+      } else {
+        const errMsg = json.message || 'Status transition failed';
+        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+      }
     } catch (e) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error');
+      if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error');
     }
-}
+  }
 
-function promptDelivered() {
+  function promptDelivered() {
     if (isOtpRequired) {
-        document.getElementById('otpModal').classList.add('active');
-        document.getElementById('deliveryOtpInput').focus();
+      document.getElementById('otpModal').classList.add('active');
+      document.getElementById('deliveryOtpInput').focus();
     } else {
-        advanceStatus('delivered');
+      advanceStatus('delivered');
     }
-}
+  }
 
-function closeOtpModal() {
+  function closeOtpModal() {
     document.getElementById('otpModal').classList.remove('active');
-}
+  }
 
-async function submitOtpAndDeliver() {
+  async function submitOtpAndDeliver() {
     const otp = document.getElementById('deliveryOtpInput').value.trim();
     if (!otp) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Please enter the 6-digit OTP.');
-        return;
+      if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Please enter the 6-digit OTP.');
+      return;
     }
 
     const btn = document.getElementById('btnVerifyOtp');
@@ -296,44 +322,43 @@ async function submitOtpAndDeliver() {
     btn.innerHTML = '<span class="btn-spinner"></span> Verifying...';
 
     try {
-        const res = await fetch(`/api/orders/${orderId}/status`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                status: 'delivered',
-                otp: otp
-            })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            closeOtpModal();
-            currentStatus = 'delivered';
-            updateStepperUI('delivered');
-            if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success('Order delivered & OTP confirmed!');
-            }
-        } else {
-            const errMsg = json.message || 'Incorrect OTP code. Please check with guest.';
-            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+      const res = await fetch(`/api/orders/${orderId}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: 'delivered',
+          otp: otp
+        })
+      });
+      const json = await res.json();
+      if (json.ok) {
+        closeOtpModal();
+        currentStatus = 'delivered';
+        updateStepperUI('delivered');
+        if (window.AppConventions && AppConventions.Toast) {
+          AppConventions.Toast.success('Order delivered & OTP confirmed!');
         }
+      } else {
+        const errMsg = json.message || 'Incorrect OTP code. Please check with guest.';
+        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+      }
     } catch (e) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Verification error');
+      if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Verification error');
     } finally {
-        btn.disabled = false;
-        btn.innerHTML = 'Confirm & Deliver';
+      btn.disabled = false;
+      btn.innerHTML = 'Confirm & Deliver';
     }
-}
+  }
 
-function toggleOtpRequirement(checked) {
+  function toggleOtpRequirement(checked) {
     isOtpRequired = checked;
     if (window.AppConventions && AppConventions.Toast) {
-        AppConventions.Toast.info(`Delivery OTP ${checked ? 'enabled' : 'disabled'}`);
+      AppConventions.Toast.info(`Delivery OTP ${checked ? 'enabled' : 'disabled'}`);
     }
-}
+  }
 
-document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     updateStepperUI(currentStatus);
-});
+  });
 </script>
-{% endblock %}
 {% endblock %}

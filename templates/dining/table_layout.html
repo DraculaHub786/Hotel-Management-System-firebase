@@ -2,6 +2,53 @@
 
 {% block title %}Restaurant Table Layout & Seating — Waiter & Steward Desk{% endblock %}
 
+{% block extra_css %}
+<style>
+    .table-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent);
+        border-radius: 12px;
+        padding: 16px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        transition: all 0.2s ease;
+    }
+
+    .table-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+
+    .table-card.available {
+        border-left: 5px solid var(--teal);
+    }
+
+    .table-card.occupied {
+        border-left: 5px solid var(--clay);
+    }
+
+    .table-card.bill_pending {
+        border-left: 5px solid var(--warn);
+    }
+
+    .table-card.busing {
+        border-left: 5px solid var(--bad);
+        background: rgba(35, 20, 28, 0.85);
+    }
+
+    .zone-btn.active {
+        background: var(--primary-color) !important;
+        color: var(--surface) !important;
+        font-weight: bold;
+        border-color: var(--primary-color) !important;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / G.1 -->
@@ -9,10 +56,12 @@
         <div class="topbar-title">
             <i class="fas fa-chair text-warning"></i>
             <span>Dining Room Layout & Table Turnover</span>
-            <span class="badge bg-warning text-dark rounded-pill ms-2" id="tableStatsBadge" style="font-size: 12px; font-family: 'Raleway', sans-serif;">26 Tables</span>
+            <span class="badge bg-warning text-dark rounded-pill ms-2" id="tableStatsBadge"
+                style="font-size: 12px; font-family: 'Raleway', sans-serif;">26 Tables</span>
         </div>
         <div class="topbar-actions d-flex gap-2">
-            <button type="button" class="btn btn-secondary-glass" onclick="fetchTables()" style="font-size: 13px; padding: 8px 16px;">
+            <button type="button" class="btn btn-secondary-glass" onclick="fetchTables()"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-sync-alt me-1"></i> Refresh Layout
             </button>
             <a href="/staff/kitchen" class="btn btn-secondary-glass" style="font-size: 13px; padding: 8px 16px;">
@@ -29,30 +78,40 @@
         <div class="filter-pills" id="tableFilterPills">
             <button type="button" class="filter-pill active" data-filter="all">All Zones</button>
             <button type="button" class="filter-pill" data-filter="available">
-                <i class="fas fa-circle text-success me-1" style="font-size: 9px;"></i> Available (<span id="countAvail">0</span>)
+                <i class="fas fa-circle text-success me-1" style="font-size: 9px;"></i> Available (<span
+                    id="countAvail">0</span>)
             </button>
             <button type="button" class="filter-pill" data-filter="occupied">
-                <i class="fas fa-circle text-primary me-1" style="font-size: 9px;"></i> Occupied (<span id="countOccupied">0</span>)
+                <i class="fas fa-circle text-primary me-1" style="font-size: 9px;"></i> Occupied (<span
+                    id="countOccupied">0</span>)
             </button>
             <button type="button" class="filter-pill" data-filter="bill_pending">
-                <i class="fas fa-circle text-warning me-1" style="font-size: 9px;"></i> Bill Pending (<span id="countBill">0</span>)
+                <i class="fas fa-circle text-warning me-1" style="font-size: 9px;"></i> Bill Pending (<span
+                    id="countBill">0</span>)
             </button>
             <button type="button" class="filter-pill" data-filter="busing">
-                <i class="fas fa-circle text-danger me-1" style="font-size: 9px;"></i> Needs Cleaning (<span id="countBusing">0</span>)
+                <i class="fas fa-circle text-danger me-1" style="font-size: 9px;"></i> Needs Cleaning (<span
+                    id="countBusing">0</span>)
             </button>
         </div>
         <div class="small text-secondary">
-            <i class="fas fa-info-circle text-warning me-1"></i> <strong>Turnover Flow:</strong> Available &rarr; Occupied &rarr; Bill Pending &rarr; Busing (Clean) &rarr; Available
+            <i class="fas fa-info-circle text-warning me-1"></i> <strong>Turnover Flow:</strong> Available &rarr;
+            Occupied &rarr; Bill Pending &rarr; Busing (Clean) &rarr; Available
         </div>
     </div>
 
     <!-- Zone Filter Pills -->
     <div class="d-flex gap-2 mt-2 mb-3 overflow-auto pb-1">
-        <button type="button" class="btn btn-sm btn-outline-secondary active zone-btn" data-zone="all">All Zones</button>
-        <button type="button" class="btn btn-sm btn-outline-secondary zone-btn" data-zone="Zone A: Royal Courtyard">Zone A: Royal Courtyard</button>
-        <button type="button" class="btn btn-sm btn-outline-secondary zone-btn" data-zone="Zone B: Heritage Dining Hall">Zone B: Heritage Dining Hall</button>
-        <button type="button" class="btn btn-sm btn-outline-secondary zone-btn" data-zone="Zone C: Skyline Terrace">Zone C: Skyline Terrace</button>
-        <button type="button" class="btn btn-sm btn-outline-secondary zone-btn" data-zone="Zone D: Private Alcove">Zone D: Private Alcove</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary active zone-btn" data-zone="all">All
+            Zones</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary zone-btn" data-zone="Zone A: Royal Courtyard">Zone
+            A: Royal Courtyard</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary zone-btn"
+            data-zone="Zone B: Heritage Dining Hall">Zone B: Heritage Dining Hall</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary zone-btn" data-zone="Zone C: Skyline Terrace">Zone
+            C: Skyline Terrace</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary zone-btn" data-zone="Zone D: Private Alcove">Zone
+            D: Private Alcove</button>
     </div>
 
     <!-- Live Kitchen Ready Orders Alert for Waiters -->
@@ -67,10 +126,13 @@
 <!-- Table Action Modal -->
 <div class="modal fade" id="tableActionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="background: #162236; border: 1px solid var(--primary-color); color: #fff; border-radius: 12px;">
-            <div class="modal-header" style="border-bottom: 1px solid rgba(212,175,55,0.2);">
-                <h5 class="modal-title" id="tableModalTitle" style="color: var(--primary-color); font-family: 'Cinzel', serif;">Table Action</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        <div class="modal-content"
+            style="background: var(--surface); border: 1px solid var(--primary-color); color: var(--text); border-radius: 12px;">
+            <div class="modal-header"
+                style="border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);">
+                <h5 class="modal-title" id="tableModalTitle"
+                    style="color: var(--primary-color); font-family: 'Cinzel', serif;">Table Action</h5>
+                <button type="button" class="btn-close " data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4" id="tableModalBody">
                 <!-- Injected via JS -->
@@ -78,103 +140,64 @@
         </div>
     </div>
 </div>
-
-<style>
-.table-card {
-    background: rgba(22, 34, 54, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.22);
-    border-radius: 12px;
-    padding: 16px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
-    transition: all 0.2s ease;
-}
-.table-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
-}
-.table-card.available {
-    border-left: 5px solid #008670;
-}
-.table-card.occupied {
-    border-left: 5px solid #104e8b;
-}
-.table-card.bill_pending {
-    border-left: 5px solid #ff8c00;
-}
-.table-card.busing {
-    border-left: 5px solid #c70039;
-    background: rgba(35, 20, 28, 0.85);
-}
-.zone-btn.active {
-    background: var(--primary-color) !important;
-    color: #0f1a2a !important;
-    font-weight: bold;
-    border-color: var(--primary-color) !important;
-}
-</style>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-let allTables = [];
-let readyOrders = [];
-let statusFilter = 'all';
-let zoneFilter = 'all';
+    let allTables = [];
+    let readyOrders = [];
+    let statusFilter = 'all';
+    let zoneFilter = 'all';
 
-async function fetchTables() {
-    const container = document.getElementById('tablesContainer');
-    if (window.AppStates && allTables.length === 0) {
-        AppStates.renderLoading(container, { type: 'card', count: 8 });
-    }
-
-    try {
-        const [tablesRes, ordersRes] = await Promise.all([
-            fetch('/api/dining/tables'),
-            fetch('/api/orders')
-        ]);
-        const tablesJson = await tablesRes.json();
-        const ordersJson = await ordersRes.json();
-
-        if (tablesJson.ok && Array.isArray(tablesJson.data)) {
-            allTables = tablesJson.data;
+    async function fetchTables() {
+        const container = document.getElementById('tablesContainer');
+        if (window.AppStates && allTables.length === 0) {
+            AppStates.renderLoading(container, { type: 'card', count: 8 });
         }
 
-        if (ordersJson.ok && Array.isArray(ordersJson.data)) {
-            readyOrders = ordersJson.data.filter(o => o.status === 'ready' && o.table_number);
-        } else {
-            readyOrders = [];
+        try {
+            const [tablesRes, ordersRes] = await Promise.all([
+                fetch('/api/dining/tables'),
+                fetch('/api/orders')
+            ]);
+            const tablesJson = await tablesRes.json();
+            const ordersJson = await ordersRes.json();
+
+            if (tablesJson.ok && Array.isArray(tablesJson.data)) {
+                allTables = tablesJson.data;
+            }
+
+            if (ordersJson.ok && Array.isArray(ordersJson.data)) {
+                readyOrders = ordersJson.data.filter(o => o.status === 'ready' && o.table_number);
+            } else {
+                readyOrders = [];
+            }
+        } catch (e) {
+            console.error('Table/order fetch error:', e);
         }
-    } catch (e) {
-        console.error('Table/order fetch error:', e);
-    }
-    renderReadyAlerts();
-    updateTableCounts();
-    renderTables();
-}
-
-function renderReadyAlerts() {
-    const alertSec = document.getElementById('waiterReadyAlertSection');
-    if (!alertSec) return;
-
-    if (readyOrders.length === 0) {
-        alertSec.innerHTML = '';
-        return;
+        renderReadyAlerts();
+        updateTableCounts();
+        renderTables();
     }
 
-    alertSec.innerHTML = readyOrders.map(o => `
-        <div class="p-3 rounded-3 mb-2 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: linear-gradient(135deg, rgba(0,134,112,0.35), rgba(22,34,54,0.95)); border: 2px solid #008670; box-shadow: 0 0 25px rgba(0,134,112,0.35);">
+    function renderReadyAlerts() {
+        const alertSec = document.getElementById('waiterReadyAlertSection');
+        if (!alertSec) return;
+
+        if (readyOrders.length === 0) {
+            alertSec.innerHTML = '';
+            return;
+        }
+
+        alertSec.innerHTML = readyOrders.map(o => `
+        <div class="p-3 rounded-3 mb-2 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 35%, transparent), color-mix(in srgb, var(--surface) 95%, transparent)); border: 2px solid var(--teal); box-shadow: 0 0 25px color-mix(in srgb, var(--teal) 35%, transparent);">
             <div class="d-flex align-items-center gap-3">
                 <div class="spinner-grow text-success" role="status" style="width: 24px; height: 24px;"></div>
                 <div>
-                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #2ee59d; font-weight: 700;">
+                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--teal); font-weight: 700;">
                         <i class="fas fa-concierge-bell me-1"></i> Order Cooked &amp; Ready for Waiter Pickup!
                     </div>
-                    <h4 style="margin: 2px 0 0 0; color: #ffffff; font-size: 16px; font-weight: 700;">
+                    <h4 style="margin: 2px 0 0 0; color: var(--text); font-size: 16px; font-weight: 700;">
                         Order #${o.order_no} for <strong>Table ${o.table_number}</strong> (Guest: ${o.guest_name || 'Guest'}) is ready!
                     </h4>
                     <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
@@ -187,99 +210,99 @@ function renderReadyAlerts() {
             </button>
         </div>
     `).join('');
-}
-
-function updateTableCounts() {
-    const cAvail = allTables.filter(t => t.status === 'available').length;
-    const cOccupied = allTables.filter(t => t.status === 'occupied').length;
-    const cBill = allTables.filter(t => t.status === 'bill_pending').length;
-    const cBusing = allTables.filter(t => t.status === 'busing').length;
-
-    document.getElementById('tableStatsBadge').textContent = `${allTables.length} Tables`;
-    document.getElementById('countAvail').textContent = cAvail;
-    document.getElementById('countOccupied').textContent = cOccupied;
-    document.getElementById('countBill').textContent = cBill;
-    document.getElementById('countBusing').textContent = cBusing;
-}
-
-function renderTables() {
-    const container = document.getElementById('tablesContainer');
-    let list = allTables;
-
-    if (statusFilter !== 'all') {
-        list = list.filter(t => t.status === statusFilter);
     }
 
-    if (zoneFilter !== 'all') {
-        list = list.filter(t => (t.zone || '').toLowerCase().includes(zoneFilter.toLowerCase().split(':')[0]));
+    function updateTableCounts() {
+        const cAvail = allTables.filter(t => t.status === 'available').length;
+        const cOccupied = allTables.filter(t => t.status === 'occupied').length;
+        const cBill = allTables.filter(t => t.status === 'bill_pending').length;
+        const cBusing = allTables.filter(t => t.status === 'busing').length;
+
+        document.getElementById('tableStatsBadge').textContent = `${allTables.length} Tables`;
+        document.getElementById('countAvail').textContent = cAvail;
+        document.getElementById('countOccupied').textContent = cOccupied;
+        document.getElementById('countBill').textContent = cBill;
+        document.getElementById('countBusing').textContent = cBusing;
     }
 
-    if (list.length === 0) {
-        container.innerHTML = `
+    function renderTables() {
+        const container = document.getElementById('tablesContainer');
+        let list = allTables;
+
+        if (statusFilter !== 'all') {
+            list = list.filter(t => t.status === statusFilter);
+        }
+
+        if (zoneFilter !== 'all') {
+            list = list.filter(t => (t.zone || '').toLowerCase().includes(zoneFilter.toLowerCase().split(':')[0]));
+        }
+
+        if (list.length === 0) {
+            container.innerHTML = `
             <div class="col-12 py-5 text-center">
                 <div style="font-size: 3rem; color: var(--primary-color); opacity: 0.5;"><i class="fas fa-chair"></i></div>
                 <h4 class="mt-3 text-light">No Tables Match Filter</h4>
                 <p class="text-secondary small">No tables in this status or zone right now.</p>
             </div>
         `;
-        return;
-    }
+            return;
+        }
 
-    container.innerHTML = list.map(tbl => {
-        const status = tbl.status || 'available';
-        const tblNo = String(tbl.table_no);
-        const hasReadyOrder = readyOrders.find(o => String(o.table_number) === tblNo);
+        container.innerHTML = list.map(tbl => {
+            const status = tbl.status || 'available';
+            const tblNo = String(tbl.table_no);
+            const hasReadyOrder = readyOrders.find(o => String(o.table_number) === tblNo);
 
-        let statusBadge = '';
-        let actionBtn = '';
+            let statusBadge = '';
+            let actionBtn = '';
 
-        if (status === 'available') {
-            statusBadge = '<span class="badge rounded-pill bg-success text-white" style="font-size: 11px; padding: 4px 10px;">Available</span>';
-            actionBtn = `
+            if (status === 'available') {
+                statusBadge = '<span class="badge rounded-pill bg-success text-white" style="font-size: 11px; padding: 4px 10px;">Available</span>';
+                actionBtn = `
                 <button class="btn btn-gold w-100 fw-bold" onclick="seatWalkin('${tbl.id}', '${tbl.table_no}')" style="font-size: 12px; padding: 7px 12px;">
                     <i class="fas fa-user-plus me-1"></i> Seat Guests
                 </button>
             `;
-        } else if (status === 'occupied') {
-            statusBadge = hasReadyOrder 
-                ? '<span class="badge rounded-pill bg-success text-white" style="font-size: 11px; padding: 4px 10px;"><i class="fas fa-bell me-1"></i>Food Cooked!</span>' 
-                : '<span class="badge rounded-pill bg-primary text-white" style="font-size: 11px; padding: 4px 10px;">Dining In-Progress</span>';
-            
-            actionBtn = `
+            } else if (status === 'occupied') {
+                statusBadge = hasReadyOrder
+                    ? '<span class="badge rounded-pill bg-success text-white" style="font-size: 11px; padding: 4px 10px;"><i class="fas fa-bell me-1"></i>Food Cooked!</span>'
+                    : '<span class="badge rounded-pill bg-primary text-white" style="font-size: 11px; padding: 4px 10px;">Dining In-Progress</span>';
+
+                actionBtn = `
                 ${hasReadyOrder ? `
                     <button class="btn btn-gold w-100 fw-bold mb-2" onclick="deliverOrder('${hasReadyOrder.id || hasReadyOrder.order_no}', '${tbl.table_no}')" style="font-size: 12px; padding: 7px 12px;">
                         <i class="fas fa-concierge-bell me-1"></i> Give to Table ${tbl.table_no} (Served)
                     </button>
                 ` : `
-                    <button class="btn btn-secondary-glass w-100 mb-2" onclick="setTableStatus('${tbl.id}', 'bill_pending', 'Bill Requested')" style="font-size: 12px; padding: 6px 12px; border-color: #fbbc05; color: #fbbc05;">
+                    <button class="btn btn-secondary-glass w-100 mb-2" onclick="setTableStatus('${tbl.id}', 'bill_pending', 'Bill Requested')" style="font-size: 12px; padding: 6px 12px; border-color: var(--warn); color: var(--warn);">
                         <i class="fas fa-file-invoice-dollar me-1"></i> Request Bill
                     </button>
                 `}
-                <button class="btn btn-secondary-glass w-100" onclick="triggerTableTurnover('${tbl.id}', '${tbl.table_no}', '${tbl.guest_name || 'Guest'}')" style="font-size: 12px; padding: 6px 12px; border-color: rgba(234,67,53,0.4); color: #ff6b6b;">
+                <button class="btn btn-secondary-glass w-100" onclick="triggerTableTurnover('${tbl.id}', '${tbl.table_no}', '${tbl.guest_name || 'Guest'}')" style="font-size: 12px; padding: 6px 12px; border-color: rgba(234,67,53,0.4); color: var(--bad);">
                     <i class="fas fa-sign-out-alt me-1"></i> Guest Leaving &rarr; Clean Table
                 </button>
             `;
-        } else if (status === 'bill_pending') {
-            statusBadge = '<span class="badge rounded-pill bg-warning text-dark fw-bold" style="font-size: 11px; padding: 4px 10px;">Bill Pending</span>';
-            actionBtn = `
+            } else if (status === 'bill_pending') {
+                statusBadge = '<span class="badge rounded-pill bg-warning text-dark fw-bold" style="font-size: 11px; padding: 4px 10px;">Bill Pending</span>';
+                actionBtn = `
                 <button class="btn btn-gold w-100 fw-bold mb-2" onclick="triggerTableTurnover('${tbl.id}', '${tbl.table_no}', '${tbl.guest_name || 'Guest'}')" style="font-size: 12px; padding: 7px 12px;">
                     <i class="fas fa-receipt me-1"></i> Settle &amp; Clean Table
                 </button>
-                <button class="btn btn-secondary-glass w-100" onclick="triggerTableTurnover('${tbl.id}', '${tbl.table_no}', '${tbl.guest_name || 'Guest'}')" style="font-size: 12px; padding: 6px 12px; border-color: rgba(234,67,53,0.4); color: #ff6b6b;">
+                <button class="btn btn-secondary-glass w-100" onclick="triggerTableTurnover('${tbl.id}', '${tbl.table_no}', '${tbl.guest_name || 'Guest'}')" style="font-size: 12px; padding: 6px 12px; border-color: rgba(234,67,53,0.4); color: var(--bad);">
                     <i class="fas fa-sign-out-alt me-1"></i> Guest Leaving &rarr; Clean Table
                 </button>
             `;
-        } else if (status === 'busing') {
-            statusBadge = '<span class="badge rounded-pill bg-danger text-white" style="font-size: 11px; padding: 4px 10px;"><i class="fas fa-broom me-1"></i>Cleaning Notified</span>';
-            actionBtn = `
+            } else if (status === 'busing') {
+                statusBadge = '<span class="badge rounded-pill bg-danger text-white" style="font-size: 11px; padding: 4px 10px;"><i class="fas fa-broom me-1"></i>Cleaning Notified</span>';
+                actionBtn = `
                 <div class="small text-secondary mb-2 text-center"><i class="fas fa-clock me-1 text-warning"></i> Cleaning in progress...</div>
                 <button class="btn btn-gold w-100 fw-bold" onclick="setTableStatus('${tbl.id}', 'available', 'Cleaned & Reset')" style="font-size: 12px; padding: 7px 12px;">
                     <i class="fas fa-check-circle me-1"></i> Mark Clean &amp; Ready
                 </button>
             `;
-        }
+            }
 
-        return `
+            return `
             <div class="col-12 col-sm-6 col-md-4 col-xl-3">
                 <div class="table-card ${status} ${hasReadyOrder ? 'border-success' : ''}">
                     <div>
@@ -296,7 +319,7 @@ function renderTables() {
                             <i class="fas fa-users me-1 text-warning"></i> Capacity: <strong>${tbl.seats || 4} Guests</strong>
                         </div>
                         ${tbl.guest_name ? `
-                            <div class="p-2 mb-3 rounded" style="background: rgba(15,26,42,0.8); border: 1px dashed rgba(212,175,55,0.25); font-size: 12px;">
+                            <div class="p-2 mb-3 rounded" style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px dashed color-mix(in srgb, var(--teal) 25%, transparent); font-size: 12px;">
                                 <div class="text-secondary small">Seated Guest:</div>
                                 <div class="fw-bold text-light">${tbl.guest_name}</div>
                                 ${tbl.order_id ? `<div class="text-warning small mt-1">Order #${tbl.order_id}</div>` : ''}
@@ -304,140 +327,140 @@ function renderTables() {
                             </div>
                         ` : ''}
                     </div>
-                    <div class="pt-2 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+                    <div class="pt-2 border-top" style="border-color: color-mix(in srgb, var(--text) 8%, transparent) !important;">
                         ${actionBtn}
                     </div>
                 </div>
             </div>
         `;
-    }).join('');
-}
-
-async function deliverOrder(orderId, tableNo) {
-    if (!orderId) {
-        if (window.Toast) Toast.error('Order identifier not found');
-        return;
+        }).join('');
     }
-    try {
-        const res = await fetch(`/api/orders/${orderId}/status`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: 'delivered' })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            if (window.Toast) Toast.success(`Order delivered to Table ${tableNo}!`);
-            readyOrders = readyOrders.filter(o => o.id !== orderId && o.order_no !== orderId);
-            fetchTables();
-        } else {
-            if (window.Toast) Toast.error(json.message || 'Could not update delivery status');
+
+    async function deliverOrder(orderId, tableNo) {
+        if (!orderId) {
+            if (window.Toast) Toast.error('Order identifier not found');
+            return;
         }
-    } catch (e) {
-        console.error('Delivery update error:', e);
-        if (window.Toast) Toast.error('Network error during delivery update');
-    }
-}
-
-async function triggerTableTurnover(tableId, tableNo, guestName) {
-    if (!confirm(`Guest is leaving Table ${tableNo}? This will alert the cleaning staff to sanitize and reset the table.`)) {
-        return;
-    }
-
-    try {
-        const res = await fetch(`/api/dining/tables/${tableId}/status`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: 'busing', guest_name: guestName })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            if (window.Toast) {
-                Toast.success(`Table ${tableNo} marked for turnover! Cleaning staff alerted to clean.`);
+        try {
+            const res = await fetch(`/api/orders/${orderId}/status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'delivered' })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                if (window.Toast) Toast.success(`Order delivered to Table ${tableNo}!`);
+                readyOrders = readyOrders.filter(o => o.id !== orderId && o.order_no !== orderId);
+                fetchTables();
+            } else {
+                if (window.Toast) Toast.error(json.message || 'Could not update delivery status');
             }
-            fetchTables();
-        } else {
-            if (window.Toast) Toast.error(json.message || 'Failed to update table');
+        } catch (e) {
+            console.error('Delivery update error:', e);
+            if (window.Toast) Toast.error('Network error during delivery update');
         }
-    } catch (e) {
-        console.error('Turnover error:', e);
     }
-}
 
-async function setTableStatus(tableId, newStatus, actionName) {
-    try {
-        const res = await fetch(`/api/dining/tables/${tableId}/status`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: newStatus })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            const tbl = allTables.find(t => t.id === tableId || t.table_no === tableId);
-            if (tbl) {
-                tbl.status = newStatus;
-                if (newStatus === 'available') {
-                    tbl.guest_name = '';
-                    tbl.order_id = '';
+    async function triggerTableTurnover(tableId, tableNo, guestName) {
+        if (!confirm(`Guest is leaving Table ${tableNo}? This will alert the cleaning staff to sanitize and reset the table.`)) {
+            return;
+        }
+
+        try {
+            const res = await fetch(`/api/dining/tables/${tableId}/status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'busing', guest_name: guestName })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                if (window.Toast) {
+                    Toast.success(`Table ${tableNo} marked for turnover! Cleaning staff alerted to clean.`);
                 }
+                fetchTables();
+            } else {
+                if (window.Toast) Toast.error(json.message || 'Failed to update table');
             }
-            updateTableCounts();
-            renderTables();
-            if (window.Toast) Toast.success(`Table updated: ${actionName}`);
-        } else {
-            if (window.Toast) Toast.error(json.message || 'Failed to update table status');
+        } catch (e) {
+            console.error('Turnover error:', e);
         }
-    } catch (e) {
-        console.error(e);
-        if (window.Toast) Toast.error('Network error updating table status');
     }
-}
 
-function seatWalkin(tableId, tableNo) {
-    const guestName = prompt(`Enter Guest Name for Table ${tableNo}:`, 'Walk-in Guest');
-    if (!guestName) return;
-
-    fetch(`/api/dining/tables/${tableId}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: 'occupied', guest_name: guestName })
-    }).then(res => res.json()).then(json => {
-        if (json.ok) {
-            const tbl = allTables.find(t => t.id === tableId || t.table_no === tableId);
-            if (tbl) {
-                tbl.status = 'occupied';
-                tbl.guest_name = guestName;
+    async function setTableStatus(tableId, newStatus, actionName) {
+        try {
+            const res = await fetch(`/api/dining/tables/${tableId}/status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                const tbl = allTables.find(t => t.id === tableId || t.table_no === tableId);
+                if (tbl) {
+                    tbl.status = newStatus;
+                    if (newStatus === 'available') {
+                        tbl.guest_name = '';
+                        tbl.order_id = '';
+                    }
+                }
+                updateTableCounts();
+                renderTables();
+                if (window.Toast) Toast.success(`Table updated: ${actionName}`);
+            } else {
+                if (window.Toast) Toast.error(json.message || 'Failed to update table status');
             }
-            updateTableCounts();
-            renderTables();
+        } catch (e) {
+            console.error(e);
+            if (window.Toast) Toast.error('Network error updating table status');
         }
-    });
-}
+    }
 
-document.addEventListener('DOMContentLoaded', () => {
-    fetchTables();
+    function seatWalkin(tableId, tableNo) {
+        const guestName = prompt(`Enter Guest Name for Table ${tableNo}:`, 'Walk-in Guest');
+        if (!guestName) return;
 
-    // Auto-refresh every 10 seconds for live kitchen ready updates
-    setInterval(fetchTables, 10000);
+        fetch(`/api/dining/tables/${tableId}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'occupied', guest_name: guestName })
+        }).then(res => res.json()).then(json => {
+            if (json.ok) {
+                const tbl = allTables.find(t => t.id === tableId || t.table_no === tableId);
+                if (tbl) {
+                    tbl.status = 'occupied';
+                    tbl.guest_name = guestName;
+                }
+                updateTableCounts();
+                renderTables();
+            }
+        });
+    }
 
-    // Status filter pills
-    document.querySelectorAll('#tableFilterPills .filter-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-            document.querySelectorAll('#tableFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
-            pill.classList.add('active');
-            statusFilter = pill.dataset.filter;
-            renderTables();
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchTables();
+
+        // Auto-refresh every 10 seconds for live kitchen ready updates
+        setInterval(fetchTables, 10000);
+
+        // Status filter pills
+        document.querySelectorAll('#tableFilterPills .filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('#tableFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                statusFilter = pill.dataset.filter;
+                renderTables();
+            });
+        });
+
+        // Zone filter buttons
+        document.querySelectorAll('.zone-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                zoneFilter = btn.dataset.zone;
+                renderTables();
+            });
         });
     });
-
-    // Zone filter buttons
-    document.querySelectorAll('.zone-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            zoneFilter = btn.dataset.zone;
-            renderTables();
-        });
-    });
-});
 </script>
 {% endblock %}

@@ -45,15 +45,15 @@
     }
 
     .step-pill.active {
-        background: rgba(212, 175, 55, 0.2);
-        color: var(--primary-color, #d4af37);
-        border: 1px solid rgba(212, 175, 55, 0.4);
+        background: color-mix(in srgb, var(--teal) 20%, transparent);
+        color: var(--primary-color, var(--teal));
+        border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
     }
 
     .step-pill.upcoming {
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text-secondary, #94a3b8);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+        color: var(--text-secondary, var(--text-2));
+        border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
     }
 
     .otp-input-field {
@@ -61,23 +61,23 @@
         letter-spacing: 14px;
         text-align: center;
         font-weight: 700;
-        color: var(--primary-color, #d4af37);
+        color: var(--primary-color, var(--teal));
         font-family: monospace;
         padding: 12px 16px;
         background: rgba(10, 18, 32, 0.8);
-        border: 1px solid rgba(212, 175, 55, 0.35);
+        border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
         border-radius: 10px;
     }
 
     .otp-input-field:focus {
-        border-color: var(--primary-color, #d4af37);
-        box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        border-color: var(--primary-color, var(--teal));
+        box-shadow: 0 0 15px color-mix(in srgb, var(--teal) 30%, transparent);
         outline: none;
     }
 
     .demo-helper-box {
-        background: rgba(212, 175, 55, 0.1);
-        border: 1px dashed rgba(212, 175, 55, 0.4);
+        background: color-mix(in srgb, var(--teal) 10%, transparent);
+        border: 1px dashed color-mix(in srgb, var(--teal) 40%, transparent);
         border-radius: 10px;
         padding: 12px 16px;
         margin-bottom: 20px;
@@ -96,15 +96,20 @@
     </div>
 
     <div class="otp-card nh-card">
-        <div style="width: 58px; height: 58px; border-radius: 50%; background: rgba(212, 175, 55, 0.15); border: 2px solid var(--primary-color, #d4af37); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">
-            <i class="fas fa-mobile-screen-button" style="font-size: 24px; color: var(--primary-color, #d4af37);"></i>
+        <div
+            style="width: 58px; height: 58px; border-radius: 50%; background: color-mix(in srgb, var(--teal) 15%, transparent); border: 2px solid var(--primary-color, var(--teal)); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 4px 15px color-mix(in srgb, var(--teal) 30%, transparent);">
+            <i class="fas fa-mobile-screen-button"
+                style="font-size: 24px; color: var(--primary-color, var(--teal));"></i>
         </div>
 
-        <h2 style="font-size: 22px; color: var(--text-bright, #ffffff); margin-bottom: 6px; font-family: 'Cinzel', serif;">Phone Verification</h2>
-        <p style="font-size: 13px; color: var(--text-secondary, #94a3b8); line-height: 1.5; margin-bottom: 18px;">
+        <h2
+            style="font-size: 22px; color: var(--text-bright, #ffffff); margin-bottom: 6px; font-family: 'Cinzel', serif;">
+            Phone Verification</h2>
+        <p style="font-size: 13px; color: var(--text-secondary, var(--text-2)); line-height: 1.5; margin-bottom: 18px;">
             Please verify your mobile number before proceeding to payment.
             <br>
-            <span class="badge bg-secondary-subtle text-light mt-2 py-1 px-3" style="font-size: 12px; font-weight: 500;">
+            <span class="badge bg-secondary-subtle text-light mt-2 py-1 px-3"
+                style="font-size: 12px; font-weight: 500;">
                 <i class="fas fa-phone me-1 text-warning"></i> +91 {{ phone or '9876543210' }}
             </span>
         </p>
@@ -113,15 +118,20 @@
         <div class="demo-helper-box">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="badge bg-warning text-dark me-1" style="font-size: 10px; font-weight: 700;">DEMO MODE</span>
-                    <span style="font-size: 12px; color: var(--text-bright);">Code: <strong style="letter-spacing: 2px; color: #ffd700;" id="demoCodeDisplay">{{ otp_code or '482913' }}</strong></span>
+                    <span class="badge bg-warning text-dark me-1" style="font-size: 10px; font-weight: 700;">DEMO
+                        MODE</span>
+                    <span style="font-size: 12px; color: var(--text-bright);">Code: <strong
+                            style="letter-spacing: 2px; color: var(--warn);" id="demoCodeDisplay">{{ otp_code or
+                            '482913' }}</strong></span>
                 </div>
-                <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" style="font-size: 11px;" id="autoFillBtn">
+                <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" style="font-size: 11px;"
+                    id="autoFillBtn">
                     <i class="fas fa-magic me-1"></i> Auto-fill
                 </button>
             </div>
             <div class="small text-secondary mt-1" style="font-size: 11px;">
-                <i class="fas fa-terminal me-1 text-warning"></i> Code logged in server console. Press auto-fill for instant test.
+                <i class="fas fa-terminal me-1 text-warning"></i> Code logged in server console. Press auto-fill for
+                instant test.
             </div>
         </div>
 
@@ -129,28 +139,24 @@
             <input type="hidden" name="txn_id" value="{{ txn_id }}">
 
             <div class="form-group mb-3">
-                <label for="otpInput" class="form-label small text-secondary mb-1">Enter 6-Digit Verification Code</label>
-                <input 
-                    type="text" 
-                    id="otpInput" 
-                    name="otp" 
-                    class="form-control otp-input-field" 
-                    placeholder="••••••" 
-                    maxlength="6" 
-                    required 
-                    autofocus
-                    autocomplete="off"
-                >
-                <div class="form-field-error text-danger small mt-1" data-for="otp" style="justify-content: center;"></div>
+                <label for="otpInput" class="form-label small text-secondary mb-1">Enter 6-Digit Verification
+                    Code</label>
+                <input type="text" id="otpInput" name="otp" class="form-control otp-input-field" placeholder="••••••"
+                    maxlength="6" required autofocus autocomplete="off">
+                <div class="form-field-error text-danger small mt-1" data-for="otp" style="justify-content: center;">
+                </div>
             </div>
 
-            <button type="submit" class="btn btn-gold w-100 py-3" id="btnVerifyOtp" style="font-weight: 700; letter-spacing: 0.8px;">
+            <button type="submit" class="btn btn-gold w-100 py-3" id="btnVerifyOtp"
+                style="font-weight: 700; letter-spacing: 0.8px;">
                 VERIFY &amp; PROCEED TO PAYMENT <i class="fas fa-arrow-right ms-2"></i>
             </button>
 
-            <div class="d-flex justify-content-between align-items-center mt-3" style="font-size: 12px; color: var(--text-secondary);">
+            <div class="d-flex justify-content-between align-items-center mt-3"
+                style="font-size: 12px; color: var(--text-secondary);">
                 <span>Amount: <strong style="color: var(--primary-color);">₹{{ amount or 8815 }}</strong></span>
-                <a href="javascript:void(0)" id="resendOtpBtn" style="color: var(--primary-color); text-decoration: underline;">
+                <a href="javascript:void(0)" id="resendOtpBtn"
+                    style="color: var(--primary-color); text-decoration: underline;">
                     Resend Code
                 </a>
             </div>
@@ -161,70 +167,70 @@
 
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('otpForm');
-    const otpInput = document.getElementById('otpInput');
-    const autoFillBtn = document.getElementById('autoFillBtn');
-    const resendBtn = document.getElementById('resendOtpBtn');
-    const demoCode = '{{ otp_code or "482913" }}';
-    
-    // Auto-fill convenience button for demo
-    if (autoFillBtn) {
-        autoFillBtn.addEventListener('click', () => {
-            otpInput.value = demoCode;
-            otpInput.focus();
-            if (typeof Toast !== 'undefined') {
-                Toast.info('Demo code auto-filled: ' + demoCode);
-            }
-        });
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('otpForm');
+        const otpInput = document.getElementById('otpInput');
+        const autoFillBtn = document.getElementById('autoFillBtn');
+        const resendBtn = document.getElementById('resendOtpBtn');
+        const demoCode = '{{ otp_code or "482913" }}';
 
-    AppForm.bind(form, {
-        onSubmit: async (data, formEl) => {
-            const submitBtn = document.getElementById('btnVerifyOtp');
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = `<span class="btn-spinner"></span> Verifying Phone...`;
-            }
+        // Auto-fill convenience button for demo
+        if (autoFillBtn) {
+            autoFillBtn.addEventListener('click', () => {
+                otpInput.value = demoCode;
+                otpInput.focus();
+                if (typeof Toast !== 'undefined') {
+                    Toast.info('Demo code auto-filled: ' + demoCode);
+                }
+            });
+        }
 
-            try {
-                const result = await AppAPI.post('/api/otp/verify', {
-                    txn_id: data.txn_id,
-                    otp: data.otp
-                });
-
-                Toast.success('Mobile number verified! Proceeding to QR payment...');
-                setTimeout(() => {
-                    window.location.href = result.next_url || `/pay/${data.txn_id}`;
-                }, 600);
-            } catch (err) {
+        AppForm.bind(form, {
+            onSubmit: async (data, formEl) => {
+                const submitBtn = document.getElementById('btnVerifyOtp');
                 if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = `VERIFY & PROCEED TO PAYMENT <i class="fas fa-arrow-right ms-1"></i>`;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `<span class="btn-spinner"></span> Verifying Phone...`;
+                }
+
+                try {
+                    const result = await AppAPI.post('/api/otp/verify', {
+                        txn_id: data.txn_id,
+                        otp: data.otp
+                    });
+
+                    Toast.success('Mobile number verified! Proceeding to QR payment...');
+                    setTimeout(() => {
+                        window.location.href = result.next_url || `/pay/${data.txn_id}`;
+                    }, 600);
+                } catch (err) {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = `VERIFY & PROCEED TO PAYMENT <i class="fas fa-arrow-right ms-1"></i>`;
+                    }
                 }
             }
+        });
+
+        if (resendBtn) {
+            resendBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                resendBtn.style.pointerEvents = 'none';
+                resendBtn.innerText = 'Generating...';
+                try {
+                    const res = await AppAPI.post('/api/auth/resend-otp', {
+                        txn_id: '{{ txn_id }}'
+                    });
+                    Toast.success('New OTP generated! Check server logs.');
+                    resendBtn.innerText = 'Resend Code';
+                    resendBtn.style.pointerEvents = 'auto';
+                } catch (err) {
+                    Toast.error('Failed to generate new OTP');
+                    resendBtn.innerText = 'Resend Code';
+                    resendBtn.style.pointerEvents = 'auto';
+                }
+            });
         }
     });
-
-    if (resendBtn) {
-        resendBtn.addEventListener('click', async (e) => {
-            e.preventDefault();
-            resendBtn.style.pointerEvents = 'none';
-            resendBtn.innerText = 'Generating...';
-            try {
-                const res = await AppAPI.post('/api/auth/resend-otp', {
-                    txn_id: '{{ txn_id }}'
-                });
-                Toast.success('New OTP generated! Check server logs.');
-                resendBtn.innerText = 'Resend Code';
-                resendBtn.style.pointerEvents = 'auto';
-            } catch (err) {
-                Toast.error('Failed to generate new OTP');
-                resendBtn.innerText = 'Resend Code';
-                resendBtn.style.pointerEvents = 'auto';
-            }
-        });
-    }
-});
 </script>
 {% endblock %}

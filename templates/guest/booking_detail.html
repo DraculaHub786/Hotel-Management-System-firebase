@@ -40,7 +40,7 @@
     <div class="booking-layout-grid">
         <!-- Left: Details -->
         <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid rgba(212,175,55,0.2); padding-bottom: 14px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); padding-bottom: 14px; margin-bottom: 20px;">
                 <div>
                     <span style="font-size: 11px; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 1px;">Reservation Overview</span>
                     <h2 style="font-size: 22px; color: var(--text-bright); margin-top: 4px;">
@@ -49,11 +49,11 @@
                 </div>
                 <div>
                     {% if booking and booking.status == 'confirmed' %}
-                        <span style="background: rgba(0,134,112,0.2); color: #2ee59d; border: 1px solid #008670; padding: 4px 12px; border-radius: 12px; font-size: 12px;">Confirmed</span>
+                        <span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 4px 12px; border-radius: 12px; font-size: 12px;">Confirmed</span>
                     {% elif booking and booking.status == 'cancelled' %}
-                        <span style="background: rgba(199,0,57,0.2); color: #ff7b92; border: 1px solid #c70039; padding: 4px 12px; border-radius: 12px; font-size: 12px;">Cancelled</span>
+                        <span style="background: color-mix(in srgb, var(--bad) 20%, transparent); color: #ff7b92; border: 1px solid var(--bad); padding: 4px 12px; border-radius: 12px; font-size: 12px;">Cancelled</span>
                     {% else %}
-                        <span style="background: rgba(0,134,112,0.2); color: #2ee59d; border: 1px solid #008670; padding: 4px 12px; border-radius: 12px; font-size: 12px;">Confirmed</span>
+                        <span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 4px 12px; border-radius: 12px; font-size: 12px;">Confirmed</span>
                     {% endif %}
                 </div>
             </div>
@@ -81,13 +81,13 @@
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px;">
                 {% if items or (booking and booking.get('items')) %}
                     {% for item in (items or booking.get('items')) %}
-                    <div style="display: flex; justify-content: space-between; padding: 10px 14px; background: rgba(255,255,255,0.03); border-radius: 6px; font-size: 13px;">
+                    <div style="display: flex; justify-content: space-between; padding: 10px 14px; background: color-mix(in srgb, var(--text) 3%, transparent); border-radius: 6px; font-size: 13px;">
                         <span style="color: var(--text-bright);">{{ item.name }} ({{ item.qty or 1 }}x)</span>
                         <strong style="color: var(--primary-color);">₹{{ item.line_total or item.unit_price }}</strong>
                     </div>
                     {% endfor %}
                 {% else %}
-                    <div style="display: flex; justify-content: space-between; padding: 10px 14px; background: rgba(255,255,255,0.03); border-radius: 6px; font-size: 13px;">
+                    <div style="display: flex; justify-content: space-between; padding: 10px 14px; background: color-mix(in srgb, var(--text) 3%, transparent); border-radius: 6px; font-size: 13px;">
                         <span style="color: var(--text-bright);">Deluxe Room 204 (2 Nights)</span>
                         <strong style="color: var(--primary-color);">₹8,200</strong>
                     </div>
@@ -96,7 +96,7 @@
 
             <!-- In-House Guest Needs & Room Service -->
             {% if booking and booking.status == 'checked_in' %}
-            <div style="border-top: 1px solid rgba(212,175,55,0.2); padding-top: 20px; margin-top: 20px;">
+            <div style="border-top: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); padding-top: 20px; margin-top: 20px;">
                 <h4 style="font-size: 16px; color: var(--primary-color); margin-bottom: 12px; font-family: 'Cinzel', serif;">
                     <i class="fas fa-bell me-2"></i> In-House Guest Services & Room Needs
                 </h4>
@@ -131,7 +131,7 @@
                 </div>
 
                 <!-- Express Checkout / Leaving Button -->
-                <div class="p-3 rounded mb-3" style="background: rgba(199, 0, 57, 0.15); border: 1px solid rgba(199,0,57,0.3);">
+                <div class="p-3 rounded mb-3" style="background: color-mix(in srgb, var(--bad) 15%, transparent); border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent);">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <strong class="text-danger" style="font-size: 13px;">Departing Hotel / Leaving Room</strong>
@@ -149,7 +149,7 @@
 
             <!-- Cancellation Action (Section C.9: only visible if status: confirmed and check-in > 24h away) -->
             {% if not booking or booking.status == 'confirmed' %}
-            <div style="border-top: 1px solid rgba(212,175,55,0.15); padding-top: 18px;">
+            <div style="border-top: 1px solid color-mix(in srgb, var(--teal) 15%, transparent); padding-top: 18px;">
                 <button type="button" class="btn btn-danger" id="btnCancelBooking" style="font-size: 13px; padding: 10px 18px;">
                     <i class="fas fa-times-circle" style="margin-right: 6px;"></i> Cancel This Reservation
                 </button>
@@ -165,7 +165,7 @@
             </div>
 
             <div style="padding: 16px; background: #ffffff; border-radius: 10px; width: 180px; height: 180px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center;">
-                <i class="fas fa-qrcode" style="font-size: 120px; color: #162236;"></i>
+                <i class="fas fa-qrcode" style="font-size: 120px; color: var(--surface);"></i>
             </div>
             <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.4;">
                 Present this QR code or booking reference upon arrival at front desk for seamless check-in.

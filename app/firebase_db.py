@@ -13,7 +13,217 @@ logger = logging.getLogger(__name__)
 import time
 import random
 import copy
+import threading
 from datetime import datetime
+
+
+def _freeze_cache_key(val):
+    if hasattr(val, 'field_path') and hasattr(val, 'op_string'):
+        return ('filter', str(val.field_path), str(val.op_string), _freeze_cache_key(getattr(val, 'value', None)))
+    if isinstance(val, (list, tuple)):
+        return tuple(_freeze_cache_key(v) for v in val)
+    if isinstance(val, dict):
+        return tuple(sorted((str(k), _freeze_cache_key(v)) for k, v in val.items()))
+    return val
+
+
+class CachedDocumentSnapshot:
+    """Thread-safe in-memory snapshot backed by a cached dict copy."""
+    def __init__(self, doc_id, data, exists, reference):
+        self.id = str(doc_id)
+        self._data = copy.deepcopy(data) if (exists and data is not None) else None
+        self.exists = bool(exists)
+        self.reference = reference
+
+    def to_dict(self):
+        return copy.deepcopy(self._data) if self.exists and self._data is not None else None
+
+    def get(self, field_path):
+        if not self.exists or self._data is None:
+            return None
+        cur = self._data
+        for part in str(field_path).split('.'):
+            if isinstance(cur, dict) and part in cur:
+                cur = cur[part]
+            else:
+                return None
+        return copy.deepcopy(cur)
+
+
+class CachedDocumentReference:
+    """Wraps Firestore DocumentReference with collection-level invalidation on writes."""
+    def __init__(self, collection_wrapper, raw_ref, doc_id):
+        self._col = collection_wrapper
+        self._raw_ref = raw_ref
+        self.id = str(doc_id)
+
+    def get(self, *args, **kwargs):
+        if args or kwargs:
+            snap = self._raw_ref.get(*args, **kwargs)
+            return CachedDocumentSnapshot(snap.id, snap.to_dict(), snap.exists, self)
+        cached = self._col._client._get_cached_doc(self._col.name, self.id, self)
+        if cached is not None:
+            return cached
+        snap = self._raw_ref.get()
+        wrapped = CachedDocumentSnapshot(snap.id, snap.to_dict(), snap.exists, self)
+        self._col._client._store_cached_doc(self._col.name, self.id, wrapped)
+        return wrapped
+
+    def set(self, data, merge=False):
+        res = self._raw_ref.set(data, merge=merge)
+        self._col.invalidate()
+        return res
+
+    def update(self, data):
+        res = self._raw_ref.update(data)
+        self._col.invalidate()
+        return res
+
+    def delete(self):
+        res = self._raw_ref.delete()
+        self._col.invalidate()
+        return res
+
+    def __getattr__(self, name):
+        return getattr(self._raw_ref, name)
+
+
+class CachedQuery:
+    """Wraps Firestore Query / CollectionReference to serve repeated reads from cache."""
+    def __init__(self, collection_wrapper, raw_query, signature=()):
+        self._col = collection_wrapper
+        self._raw_query = raw_query
+        self._signature = signature
+
+    def where(self, *args, **kwargs):
+        raw_next = self._raw_query.where(*args, **kwargs)
+        sig_part = ('where', _freeze_cache_key(args), _freeze_cache_key(kwargs))
+        return CachedQuery(self._col, raw_next, self._signature + (sig_part,))
+
+    def limit(self, n):
+        raw_next = self._raw_query.limit(n)
+        return CachedQuery(self._col, raw_next, self._signature + (('limit', n),))
+
+    def order_by(self, *args, **kwargs):
+        raw_next = self._raw_query.order_by(*args, **kwargs)
+        return CachedQuery(self._col, raw_next, self._signature + (('order_by', _freeze_cache_key(args), _freeze_cache_key(kwargs)),))
+
+    def stream(self, *args, **kwargs):
+        if args or kwargs:
+            snaps = []
+            for s in self._raw_query.stream(*args, **kwargs):
+                ref = CachedDocumentReference(self._col, s.reference, s.id)
+                snaps.append(CachedDocumentSnapshot(s.id, s.to_dict(), s.exists, ref))
+            return iter(snaps)
+
+        cached = self._col._client._get_cached_query(self._col.name, self._signature, self._col)
+        if cached is not None:
+            return iter(cached)
+
+        snaps = []
+        for s in self._raw_query.stream():
+            ref = CachedDocumentReference(self._col, s.reference, s.id)
+            snaps.append(CachedDocumentSnapshot(s.id, s.to_dict(), s.exists, ref))
+        self._col._client._store_cached_query(self._col.name, self._signature, snaps)
+        return iter(snaps)
+
+    def get(self, *args, **kwargs):
+        return list(self.stream(*args, **kwargs))
+
+    def __getattr__(self, name):
+        return getattr(self._raw_query, name)
+
+
+class CachedCollectionReference(CachedQuery):
+    """Wraps Firestore CollectionReference with short-TTL read cache & write invalidation."""
+    def __init__(self, client, raw_col, name):
+        self._client = client
+        self.name = name
+        super().__init__(self, raw_col, ())
+
+    def document(self, doc_id=None):
+        raw_ref = self._raw_query.document() if doc_id is None else self._raw_query.document(str(doc_id))
+        return CachedDocumentReference(self, raw_ref, raw_ref.id)
+
+    def add(self, data):
+        ts, raw_ref = self._raw_query.add(data)
+        self.invalidate()
+        return (ts, CachedDocumentReference(self, raw_ref, raw_ref.id))
+
+    def invalidate(self):
+        self._client.invalidate_collection(self.name)
+
+
+class CachedFirestoreClient:
+    """Short-TTL read cache over Google Cloud Firestore with immediate write invalidation."""
+    def __init__(self, raw_client, ttl_seconds=None):
+        self._raw = raw_client
+        self._ttl = float(ttl_seconds if ttl_seconds is not None else os.getenv('FIRESTORE_CACHE_TTL', '60'))
+        self._lock = threading.RLock()
+        self._versions = {}
+        self._query_cache = {}
+        self._doc_cache = {}
+        self._full_scans = {}
+
+    def collection(self, name):
+        return CachedCollectionReference(self, self._raw.collection(name), str(name))
+
+    def invalidate_collection(self, name):
+        with self._lock:
+            self._versions[name] = self._versions.get(name, 0) + 1
+            self._full_scans.pop(name, None)
+
+    def _ver(self, col_name):
+        return self._versions.get(col_name, 0)
+
+    def _get_cached_query(self, col_name, signature, col_wrapper):
+        now = time.monotonic()
+        with self._lock:
+            ver = self._ver(col_name)
+            entry = self._query_cache.get((col_name, signature))
+            if entry and entry[0] == ver and now < entry[1]:
+                return [
+                    CachedDocumentSnapshot(d_id, data, exists, CachedDocumentReference(col_wrapper, raw_ref, d_id))
+                    for d_id, data, exists, raw_ref in entry[2]
+                ]
+        return None
+
+    def _store_cached_query(self, col_name, signature, snaps):
+        expires = time.monotonic() + self._ttl
+        with self._lock:
+            ver = self._ver(col_name)
+            records = [(s.id, copy.deepcopy(s._data), s.exists, s.reference._raw_ref) for s in snaps]
+            self._query_cache[(col_name, signature)] = (ver, expires, records)
+            if signature == ():
+                self._full_scans[col_name] = (
+                    ver,
+                    expires,
+                    {d_id: (data, exists, raw_ref) for d_id, data, exists, raw_ref in records}
+                )
+
+    def _get_cached_doc(self, col_name, doc_id, doc_ref):
+        now = time.monotonic()
+        with self._lock:
+            ver = self._ver(col_name)
+            full = self._full_scans.get(col_name)
+            if full and full[0] == ver and now < full[1]:
+                hit = full[2].get(doc_id)
+                if hit is not None:
+                    return CachedDocumentSnapshot(doc_id, hit[0], hit[1], doc_ref)
+                return CachedDocumentSnapshot(doc_id, None, False, doc_ref)
+            entry = self._doc_cache.get((col_name, doc_id))
+            if entry and entry[0] == ver and now < entry[1]:
+                return CachedDocumentSnapshot(doc_id, entry[2], entry[3], doc_ref)
+        return None
+
+    def _store_cached_doc(self, col_name, doc_id, snap):
+        expires = time.monotonic() + self._ttl
+        with self._lock:
+            ver = self._ver(col_name)
+            self._doc_cache[(col_name, doc_id)] = (ver, expires, copy.deepcopy(snap._data), snap.exists)
+
+    def __getattr__(self, name):
+        return getattr(self._raw, name)
 
 class MockDocumentSnapshot:
     def __init__(self, doc_id, data, exists, reference):
@@ -222,7 +432,8 @@ def get_db():
         if not firebase_admin._apps:
             firebase_admin.initialize_app(cred)
             
-        _db = firestore.client()
+        _raw_db = firestore.client()
+        _db = CachedFirestoreClient(_raw_db)
         logger.info("✅ Firebase Firestore initialized successfully via app/firebase_db.py")
     except Exception as e:
         if os.getenv('FLASK_ENV') == 'production':

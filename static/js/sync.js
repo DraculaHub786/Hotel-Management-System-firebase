@@ -174,4 +174,10 @@
   document.addEventListener('DOMContentLoaded', () => {
     initSync();
   });
+  window.addEventListener('beforeunload', () => {
+    if (eventSource) {
+      eventSource.close();
+      eventSource = null;
+    }
+  });
 })();

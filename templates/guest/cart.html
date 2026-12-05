@@ -5,7 +5,7 @@
 {% block content %}
 <div class="container py-4" style="max-width: 1280px;">
     <div class="screen-topbar d-flex justify-content-between align-items-center mb-4">
-        <div class="topbar-title d-flex align-items-center gap-2" style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: #fff9e6;">
+        <div class="topbar-title d-flex align-items-center gap-2" style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--text);">
             <i class="fas fa-shopping-cart text-warning"></i> Your Reservation Cart
         </div>
         <div class="topbar-actions d-flex gap-2">
@@ -54,13 +54,13 @@ document.addEventListener('DOMContentLoaded', () => {
             let details = '';
             let typeBadge = '';
             if (item.type === 'room') {
-                typeBadge = '<span style="background: rgba(212,175,55,0.15); color: var(--primary-color); border: 1px solid rgba(212,175,55,0.3); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Room</span>';
+                typeBadge = '<span style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Room</span>';
                 details = `Dates: ${item.check_in || 'N/A'} to ${item.check_out || 'N/A'}`;
             } else if (item.type === 'facility') {
-                typeBadge = '<span style="background: rgba(66,133,244,0.18); color: #8ab4f8; border: 1px solid rgba(66,133,244,0.3); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Facility</span>';
+                typeBadge = '<span style="background: color-mix(in srgb, var(--clay) 18%, transparent); color: var(--clay); border: 1px solid color-mix(in srgb, var(--clay) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Facility</span>';
                 details = `Date: ${item.date || 'Today'} | Slot: ${item.slot || 'Standard'}`;
             } else if (item.type === 'menu') {
-                typeBadge = '<span style="background: rgba(46,229,157,0.18); color: #2ee59d; border: 1px solid rgba(46,229,157,0.3); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Dining</span>';
+                typeBadge = '<span style="background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Dining</span>';
                 details = `Qty: ${qty}`;
             }
 
@@ -79,9 +79,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     </td>
                     <td style="color: var(--text-secondary); font-size: 13px; padding: 16px 20px;">
                         ${item.type === 'menu' ? `
-                            <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(11,19,32,0.6); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(212,175,55,0.2);">
+                            <div style="display: inline-flex; align-items: center; gap: 8px; background: color-mix(in srgb, var(--surface) 60%, transparent); padding: 4px 10px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);">
                                 <button type="button" class="filter-pill" onclick="adjustCartQty(${idx}, -1)" style="padding: 2px 8px; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px;">-</button>
-                                <strong style="color: #fff9e6;">${qty}</strong>
+                                <strong style="color: var(--text);">${qty}</strong>
                                 <button type="button" class="filter-pill" onclick="adjustCartQty(${idx}, 1)" style="padding: 2px 8px; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px;">+</button>
                             </div>
                         ` : `<span>1</span>`}
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="screen-content nh-card" style="background: var(--card-gradient); border: 1px solid var(--border); border-top: 1px solid var(--border-strong); border-radius: 18px; box-shadow: var(--card-shadow); overflow: hidden;">
                     <table class="app-table w-100" style="margin: 0;">
                         <thead>
-                            <tr style="border-bottom: 1px solid var(--border-subtle); background: rgba(11,19,32,0.4);">
+                            <tr style="border-bottom: 1px solid var(--border-subtle); background: color-mix(in srgb, var(--surface) 40%, transparent);">
                                 <th style="padding: 14px 20px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary);">Item & Details</th>
                                 <th style="padding: 14px 20px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary);">Qty / Duration</th>
                                 <th style="padding: 14px 20px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary);">Unit Price</th>

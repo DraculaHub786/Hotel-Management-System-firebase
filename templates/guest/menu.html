@@ -3,92 +3,70 @@
 {% block title %}Royal Fine Dining & In-Room Menu — Nur-e-Haya Luxury Hotel{% endblock %}
 
 {% block content %}
-<div class="container" style="padding-top: 90px; padding-bottom: 70px;">
-    <!-- Screen Header -->
-    <div class="screen-topbar">
+<div class="q-page-pub">
+    <div class="q-pub-head d-flex justify-content-between align-items-end flex-wrap gap-3">
         <div>
-            <span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--primary-color); font-weight: bold;">
-                Nur-e-Haya Imperial Gastronomy
-            </span>
-            <h1 class="h3 fw-bold mb-0" style="color: var(--text-bright); font-family: 'Cinzel', serif;">
-                <i class="fas fa-utensils text-warning me-2"></i> Fine Dining & In-Room Service Menu
-            </h1>
+            <h1>Dining.</h1>
+            <p>Order to your room or reserve a table. Prepared fresh, tracked live.</p>
         </div>
-        <div class="topbar-actions d-flex gap-2 align-items-center">
-            <button type="button" class="btn btn-secondary" onclick="openOrderModal()" style="font-size: 13px; padding: 8px 16px;">
-                <i class="fas fa-concierge-bell me-1 text-warning"></i> Express Order
-            </button>
-            <a href="/cart" class="btn btn-primary" style="font-size: 13px; padding: 8px 18px;">
-                <i class="fas fa-shopping-cart me-1"></i> Cart 
-                <span id="menuCartBadge" style="background: #0f1a2a; color: var(--primary-color); padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; margin-left: 4px;">0</span>
-            </a>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn" onclick="openOrderModal()"><i class="fas fa-bell-concierge"></i> Express
+                order</button>
+            <a href="/cart" class="btn btn-primary"><i class="fas fa-bag-shopping"></i> Cart <span id="menuCartBadge"
+                    class="q-count" style="background:var(--teal-ink);color:var(--teal)">0</span></a>
         </div>
     </div>
 
-    <!-- Search & Dietary Bar -->
-    <div class="row g-3 align-items-center mt-3 p-3 rounded" style="background: rgba(22, 34, 54, 0.7); border: 1px solid rgba(212, 175, 55, 0.2);">
-        <div class="col-12 col-md-5">
-            <div class="input-group">
-                <span class="input-group-text" style="background: rgba(15,26,42,0.9); border-color: rgba(212,175,55,0.3); color: var(--primary-color);">
-                    <i class="fas fa-search"></i>
-                </span>
-                <input type="text" id="menuSearchInput" class="form-control" placeholder="Search delicacies, ingredients, spice..." style="background: rgba(15,26,42,0.9); border-color: rgba(212,175,55,0.3); color: #fff;">
+    <div class="q-toolbar">
+        <label class="q-search mb-0" style="width:340px"><i class="fas fa-magnifying-glass"
+                style="font-size:13px"></i><input type="text" id="menuSearchInput"
+                placeholder="Search dishes and ingredients"></label>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <div class="q-seg">
+                <button type="button" class="diet-btn active" data-diet="all">All</button>
+                <button type="button" class="diet-btn" data-diet="veg">Veg</button>
+                <button type="button" class="diet-btn" data-diet="non-veg">Non-veg</button>
             </div>
-        </div>
-        <div class="col-12 col-md-4">
-            <div class="d-flex gap-2">
-                <button type="button" class="diet-btn active" data-diet="all">All Diets</button>
-                <button type="button" class="diet-btn" data-diet="veg"><i class="fas fa-leaf text-success me-1"></i>Pure Veg</button>
-                <button type="button" class="diet-btn" data-diet="non-veg"><i class="fas fa-drumstick-bite text-danger me-1"></i>Non-Veg</button>
-            </div>
-        </div>
-        <div class="col-12 col-md-3 text-md-end">
-            <span id="menuCountBadge" class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold">150+ Artisanal Offerings</span>
+            <span id="menuCountBadge" class="q-pill nd">150+ dishes</span>
         </div>
     </div>
 
-    <!-- Category Filter Tabs -->
-    <div class="screen-filterbar mt-3" style="overflow-x: auto; white-space: nowrap; padding-bottom: 8px;">
-        <div class="filter-pills" id="categoryFilterPills">
-            <button type="button" class="filter-pill active" data-cat="all">
-                <i class="fas fa-th-large me-1"></i> All Categories (<span id="countAll">151</span>)
-            </button>
-            <button type="button" class="filter-pill" data-cat="starters">
-                <i class="fas fa-fire me-1 text-warning"></i> Starters & Appetizers (<span id="countStarters">30</span>)
-            </button>
-            <button type="button" class="filter-pill" data-cat="mains">
-                <i class="fas fa-crown me-1 text-warning"></i> Royal Main Courses (<span id="countMains">31</span>)
-            </button>
-            <button type="button" class="filter-pill" data-cat="desserts">
-                <i class="fas fa-cookie-bite me-1 text-warning"></i> Decadent Desserts (<span id="countDesserts">30</span>)
-            </button>
-            <button type="button" class="filter-pill" data-cat="beverages">
-                <i class="fas fa-glass-martini-alt me-1 text-warning"></i> Beverages & Teas (<span id="countBeverages">30</span>)
-            </button>
-            <button type="button" class="filter-pill" data-cat="snacks">
-                <i class="fas fa-hamburger me-1 text-warning"></i> Gourmet Snacks (<span id="countSnacks">30</span>)
-            </button>
+    <div style="overflow-x:auto;padding-bottom:8px;margin-bottom:26px">
+        <div class="q-seg" id="categoryFilterPills" style="flex-wrap:nowrap;white-space:nowrap">
+            <button type="button" class="filter-pill active" data-cat="all">All <span class="q-n"
+                    id="countAll">151</span></button>
+            <button type="button" class="filter-pill" data-cat="starters">Starters <span class="q-n"
+                    id="countStarters">30</span></button>
+            <button type="button" class="filter-pill" data-cat="mains">Mains <span class="q-n"
+                    id="countMains">31</span></button>
+            <button type="button" class="filter-pill" data-cat="desserts">Desserts <span class="q-n"
+                    id="countDesserts">30</span></button>
+            <button type="button" class="filter-pill" data-cat="beverages">Drinks <span class="q-n"
+                    id="countBeverages">30</span></button>
+            <button type="button" class="filter-pill" data-cat="snacks">Snacks <span class="q-n"
+                    id="countSnacks">30</span></button>
         </div>
     </div>
 
-    <!-- Live Food Menu Grid -->
-    <div id="menuGrid" class="row g-4 mt-2">
-        <!-- Rendered dynamically -->
-    </div>
+    <div id="menuGrid" class="q-grid3"><!-- Rendered dynamically --></div>
 </div>
 
 <!-- Quick In-Room / Dining Table Ordering Modal -->
 <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="background: #162236; border: 1px solid var(--primary-color); color: #fff; border-radius: 14px;">
-            <div class="modal-header" style="border-bottom: 1px solid rgba(212,175,55,0.2);">
+        <div class="modal-content"
+            style="background: var(--surface); border: 1px solid var(--primary-color); color: var(--text); border-radius: 14px;">
+            <div class="modal-header"
+                style="border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);">
                 <h5 class="modal-title" style="font-family: 'Cinzel', serif; color: var(--primary-color);">
                     <i class="fas fa-concierge-bell me-2"></i> Order Placement & Live Dispatch
                 </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close " data-bs-dismiss="modal"
+                    aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
-                <div id="modalOrderSummary" class="mb-3 p-3 rounded" style="background: rgba(15,26,42,0.8); border: 1px dashed rgba(212,175,55,0.3);">
+                <div id="modalOrderSummary" class="mb-3 p-3 rounded"
+                    style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px dashed color-mix(in srgb, var(--teal) 30%, transparent);">
                     <div class="fw-bold mb-1" id="modalItemName">Selected Item</div>
                     <div class="d-flex justify-content-between text-secondary" style="font-size: 13px;">
                         <span>Price per item: <strong class="text-warning" id="modalItemPrice">₹0</strong></span>
@@ -99,10 +77,12 @@
                 <div class="mb-3">
                     <label class="form-label small text-secondary">Delivery Destination</label>
                     <div class="d-flex gap-2 mb-2">
-                        <button type="button" class="btn btn-sm btn-outline-warning active flex-fill" id="optRoomDelivery" onclick="toggleDeliveryType('room')">
+                        <button type="button" class="btn btn-sm btn-outline-warning active flex-fill"
+                            id="optRoomDelivery" onclick="toggleDeliveryType('room')">
                             <i class="fas fa-bed me-1"></i> In-Room Dining
                         </button>
-                        <button type="button" class="btn btn-sm btn-outline-warning flex-fill" id="optTableDelivery" onclick="toggleDeliveryType('table')">
+                        <button type="button" class="btn btn-sm btn-outline-warning flex-fill" id="optTableDelivery"
+                            onclick="toggleDeliveryType('table')">
                             <i class="fas fa-chair me-1"></i> Restaurant Table
                         </button>
                     </div>
@@ -110,7 +90,8 @@
 
                 <div class="mb-3" id="roomSelectGroup">
                     <label class="form-label small text-secondary">Room & Flat Number</label>
-                    <select class="form-select" id="orderRoomNumber" style="background: #0f1a2a; border-color: rgba(212,175,55,0.3); color: #fff;">
+                    <select class="form-select" id="orderRoomNumber"
+                        style="background: var(--surface); border-color: color-mix(in srgb, var(--teal) 30%, transparent); color: var(--text);">
                         <option value="HW-101">Heritage Wing - Flat HW-101 (Floor 1)</option>
                         <option value="HW-102">Heritage Wing - Flat HW-102 (Floor 1)</option>
                         <option value="RW-301">Royal Wing - Flat RW-301 (Floor 3)</option>
@@ -123,7 +104,8 @@
 
                 <div class="mb-3 d-none" id="tableSelectGroup">
                     <label class="form-label small text-secondary">Restaurant Table</label>
-                    <select class="form-select" id="orderTableNumber" style="background: #0f1a2a; border-color: rgba(212,175,55,0.3); color: #fff;">
+                    <select class="form-select" id="orderTableNumber"
+                        style="background: var(--surface); border-color: color-mix(in srgb, var(--teal) 30%, transparent); color: var(--text);">
                         <option value="T-01">Courtyard Table T-01 (4 Seats)</option>
                         <option value="T-02">Courtyard Table T-02 (4 Seats)</option>
                         <option value="T-04">Courtyard Table T-04 (6 Seats)</option>
@@ -135,12 +117,15 @@
 
                 <div class="mb-3">
                     <label class="form-label small text-secondary">Special Notes for Chef (Spice, Allergies)</label>
-                    <textarea class="form-control" id="orderSpecialNotes" rows="2" placeholder="e.g. Mild spice, extra napkins, serve piping hot" style="background: #0f1a2a; border-color: rgba(212,175,55,0.3); color: #fff; font-size: 13px;"></textarea>
+                    <textarea class="form-control" id="orderSpecialNotes" rows="2"
+                        placeholder="e.g. Mild spice, extra napkins, serve piping hot"
+                        style="background: var(--surface); border-color: color-mix(in srgb, var(--teal) 30%, transparent); color: var(--text); font-size: 13px;"></textarea>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label small text-secondary">Payment Mode</label>
-                    <select class="form-select" id="orderPaymentMode" style="background: #0f1a2a; border-color: rgba(212,175,55,0.3); color: #fff;">
+                    <select class="form-select" id="orderPaymentMode"
+                        style="background: var(--surface); border-color: color-mix(in srgb, var(--teal) 30%, transparent); color: var(--text);">
                         <option value="room_charge">Charge to Room Folio (On Checkout)</option>
                         <option value="upi">UPI / Instant Online Pay</option>
                         <option value="card">Credit / Debit Card</option>
@@ -148,13 +133,17 @@
                     </select>
                 </div>
 
-                <div class="alert alert-info py-2" style="background: rgba(16, 78, 139, 0.25); border: 1px solid #104e8b; color: #a0c8f0; font-size: 12px;">
-                    <i class="fas fa-info-circle me-1"></i> <strong>Live Operational Flow:</strong> Placing your order alerts Cook KDS in the Kitchen. When marked ready, Waiter / Room Service will be alerted to collect and serve to your selected table or room.
+                <div class="alert alert-info py-2"
+                    style="background: color-mix(in srgb, var(--clay) 25%, transparent); border: 1px solid var(--clay); color: #a0c8f0; font-size: 12px;">
+                    <i class="fas fa-info-circle me-1"></i> <strong>Live Operational Flow:</strong> Placing your order
+                    alerts Cook KDS in the Kitchen. When marked ready, Waiter / Room Service will be alerted to collect
+                    and serve to your selected table or room.
                 </div>
             </div>
-            <div class="modal-footer" style="border-top: 1px solid rgba(212,175,55,0.2);">
+            <div class="modal-footer" style="border-top: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary fw-bold" id="btnConfirmPlaceOrder" onclick="submitLiveOrder()">
+                <button type="button" class="btn btn-primary fw-bold" id="btnConfirmPlaceOrder"
+                    onclick="submitLiveOrder()">
                     <i class="fas fa-check-circle me-1"></i> Place Order Now
                 </button>
             </div>
@@ -162,373 +151,287 @@
     </div>
 </div>
 
-<style>
-.diet-btn {
-    background: rgba(15,26,42,0.8);
-    border: 1px solid rgba(255,255,255,0.15);
-    color: var(--text-secondary);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    transition: all 0.2s ease;
-}
-.diet-btn.active, .diet-btn:hover {
-    background: var(--primary-color);
-    color: #0f1a2a;
-    font-weight: bold;
-    border-color: var(--primary-color);
-}
-.food-card {
-    background: rgba(22, 34, 54, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.22);
-    border-radius: 14px;
-    overflow: hidden;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.food-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--primary-color);
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
-}
-.food-img-wrapper {
-    height: 190px;
-    background-size: cover;
-    background-position: center;
-    position: relative;
-}
-.diet-indicator {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-    border: 1.5px solid;
-    font-size: 8px;
-}
-.diet-veg {
-    border-color: #2ee59d;
-    color: #2ee59d;
-}
-.diet-nonveg {
-    border-color: #ff5e7e;
-    color: #ff5e7e;
-}
-</style>
+
+
+{% endblock %}
 
 {% block extra_js %}
 <script>
-let allMenuItems = [];
-let activeCategory = 'all';
-let activeDiet = 'all';
-let deliveryType = 'room';
-let pendingOrderPayload = null;
+    let allMenuItems = [];
+    let activeCategory = 'all';
+    let activeDiet = 'all';
+    let deliveryType = 'room';
+    let pendingOrderPayload = null;
 
-async function fetchMenu() {
-    const grid = document.getElementById('menuGrid');
-    if (window.AppStates) {
-        AppStates.renderLoading(grid, { type: 'card', count: 6 });
-    }
-
-    try {
-        const res = await fetch('/api/menu-items');
-        const json = await res.json();
-        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
-            allMenuItems = json.data;
-        } else {
-            allMenuItems = [];
+    async function fetchMenu() {
+        const grid = document.getElementById('menuGrid');
+        if (window.AppStates) {
+            AppStates.renderLoading(grid, { type: 'card', count: 6 });
         }
-    } catch (e) {
-        console.error('Menu load error:', e);
-    }
-    updateCategoryCounts();
-    renderFilteredMenu();
-}
 
-function updateCategoryCounts() {
-    const cAll = allMenuItems.length;
-    const cStarters = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'starters').length;
-    const cMains = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'mains').length;
-    const cDesserts = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'desserts').length;
-    const cBev = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'beverages').length;
-    const cSnacks = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'snacks').length;
-
-    if (document.getElementById('countAll')) document.getElementById('countAll').textContent = cAll;
-    if (document.getElementById('countStarters')) document.getElementById('countStarters').textContent = cStarters;
-    if (document.getElementById('countMains')) document.getElementById('countMains').textContent = cMains;
-    if (document.getElementById('countDesserts')) document.getElementById('countDesserts').textContent = cDesserts;
-    if (document.getElementById('countBeverages')) document.getElementById('countBeverages').textContent = cBev;
-    if (document.getElementById('countSnacks')) document.getElementById('countSnacks').textContent = cSnacks;
-}
-
-function renderFilteredMenu() {
-    const grid = document.getElementById('menuGrid');
-    const term = (document.getElementById('menuSearchInput').value || '').toLowerCase().trim();
-
-    let list = allMenuItems;
-
-    if (activeCategory !== 'all') {
-        list = list.filter(i => (i.category || '').toLowerCase() === activeCategory.toLowerCase());
+        try {
+            const res = await fetch('/api/menu-items');
+            const json = await res.json();
+            if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+                allMenuItems = json.data;
+            } else {
+                allMenuItems = [];
+            }
+        } catch (e) {
+            console.error('Menu load error:', e);
+        }
+        updateCategoryCounts();
+        renderFilteredMenu();
     }
 
-    if (activeDiet !== 'all') {
-        list = list.filter(i => (i.diet || '').toLowerCase() === activeDiet.toLowerCase());
+    function updateCategoryCounts() {
+        const cAll = allMenuItems.length;
+        const cStarters = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'starters').length;
+        const cMains = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'mains').length;
+        const cDesserts = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'desserts').length;
+        const cBev = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'beverages').length;
+        const cSnacks = allMenuItems.filter(i => (i.category || '').toLowerCase() === 'snacks').length;
+
+        if (document.getElementById('countAll')) document.getElementById('countAll').textContent = cAll;
+        if (document.getElementById('countStarters')) document.getElementById('countStarters').textContent = cStarters;
+        if (document.getElementById('countMains')) document.getElementById('countMains').textContent = cMains;
+        if (document.getElementById('countDesserts')) document.getElementById('countDesserts').textContent = cDesserts;
+        if (document.getElementById('countBeverages')) document.getElementById('countBeverages').textContent = cBev;
+        if (document.getElementById('countSnacks')) document.getElementById('countSnacks').textContent = cSnacks;
     }
 
-    if (term) {
-        list = list.filter(i => 
-            (i.name || '').toLowerCase().includes(term) ||
-            (i.description || '').toLowerCase().includes(term)
-        );
-    }
+    function renderFilteredMenu() {
+        const grid = document.getElementById('menuGrid');
+        const term = (document.getElementById('menuSearchInput').value || '').toLowerCase().trim();
 
-    if (list.length === 0) {
-        grid.innerHTML = `
-            <div class="col-12 py-5 text-center">
-                <div style="font-size: 3rem; color: var(--primary-color); opacity: 0.5;"><i class="fas fa-utensils"></i></div>
-                <h4 class="mt-3 text-light">No dishes found</h4>
-                <p class="text-secondary small">No culinary delights match your active filter or search term.</p>
-                <button type="button" class="btn btn-outline-warning btn-sm" onclick="resetFilters()">Reset All Filters</button>
-            </div>
+        let list = allMenuItems;
+
+        if (activeCategory !== 'all') {
+            list = list.filter(i => (i.category || '').toLowerCase() === activeCategory.toLowerCase());
+        }
+
+        if (activeDiet !== 'all') {
+            list = list.filter(i => (i.diet || '').toLowerCase() === activeDiet.toLowerCase());
+        }
+
+        if (term) {
+            list = list.filter(i =>
+                (i.name || '').toLowerCase().includes(term) ||
+                (i.description || '').toLowerCase().includes(term)
+            );
+        }
+
+        if (list.length === 0) {
+            grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1"><i class="fas fa-utensils"></i><h3>No dishes found</h3><p>Nothing matches your filters.</p><button type="button" class="btn btn-sm" onclick="resetFilters()">Reset filters</button></div>
         `;
-        return;
-    }
+            return;
+        }
 
-    grid.innerHTML = list.map(item => {
-        const isVeg = (item.diet || '').toLowerCase() === 'veg';
-        const imgUrl = item.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80';
-        const prep = item.prep_time || '15 mins';
-
-        return `
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="food-card">
-                    <div class="food-img-wrapper" style="background-image: url('${imgUrl}');">
-                        <div class="room-image-scrim"></div>
-                        <div class="room-price-badge">
-                            ₹${item.price.toLocaleString()}
-                        </div>
-                        <div style="position: absolute; bottom: 12px; left: 14px; background: rgba(11, 19, 32, 0.88); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(8px); padding: 4px 12px; border-radius: 20px; font-size: 11.5px; color: #fff9e6; z-index: 2;">
-                            <i class="fas fa-clock text-warning me-1"></i> ${prep}
-                        </div>
-                        <div style="position: absolute; top: 14px; left: 14px; background: rgba(11, 19, 32, 0.9); border-radius: 20px; padding: 4px 10px; border: 1px solid ${isVeg ? 'rgba(46, 229, 157, 0.4)' : 'rgba(255, 94, 126, 0.4)'}; backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 6px; z-index: 2;">
-                            <span class="diet-indicator ${isVeg ? 'diet-veg' : 'diet-nonveg'}">
-                                <i class="fas fa-circle"></i>
-                            </span>
-                            <span style="font-size: 11px; font-weight: 600; color: ${isVeg ? '#2ee59d' : '#ff7a95'};">${isVeg ? 'Pure Veg' : 'Non-Veg'}</span>
-                        </div>
+        grid.innerHTML = list.map(item => {
+            const isVeg = (item.diet || '').toLowerCase() === 'veg';
+            const imgUrl = item.image_url || '';
+            const prep = item.prep_time || '15 min';
+            return `
+            <article class="q-dish">
+                <div class="q-dish-photo" style="${imgUrl ? `background-image:url('${imgUrl}')` : ''}">
+                    <span class="q-room-tag"><i class="fas fa-circle" style="font-size:7px;color:${isVeg ? 'var(--teal)' : 'var(--bad)'}"></i> ${isVeg ? 'Veg' : 'Non-veg'}</span>
+                    <span class="q-room-tag" style="left:auto;right:12px"><i class="fas fa-clock"></i> ${prep}</span>
+                </div>
+                <div class="q-room-meta">
+                    <div><div class="q-room-name">${item.name}</div><div class="q-room-sub">${item.description || 'Prepared fresh by our chefs.'}</div></div>
+                    <div class="q-room-price num">₹${Number(item.price).toLocaleString('en-IN')}</div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="q-seg" style="padding:2px">
+                        <button type="button" class="btn btn-sm" style="background:transparent!important;width:30px;padding:0" onclick="changeQty('${item.id}', -1)">−</button>
+                        <span id="qty_${item.id}" class="m" style="min-width:22px;text-align:center;align-self:center;font-weight:600">1</span>
+                        <button type="button" class="btn btn-sm" style="background:transparent!important;width:30px;padding:0" onclick="changeQty('${item.id}', 1)">+</button>
                     </div>
-                    <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
-                        <div>
-                            <span class="badge bg-secondary rounded-pill px-2 py-1 mb-2 text-uppercase" style="font-size: 9.5px; letter-spacing: 0.8px;">${item.category || 'Specialty'}</span>
-                            <h4 class="fw-bold mb-2" style="color: var(--text-bright); font-size: 17.5px; font-family: 'Cinzel', serif; letter-spacing: 0.3px;">
-                                ${item.name}
-                            </h4>
-                            <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 18px;">
-                                ${item.description || 'Prepared fresh by master chefs using indigenous royal spices.'}
-                            </p>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center pt-3 border-top" style="border-color: rgba(212, 175, 55, 0.16) !important;">
-                            <div class="d-flex align-items-center gap-2">
-                                <button type="button" class="btn btn-secondary btn-sm rounded-circle p-0" onclick="changeQty('${item.id}', -1)" style="width: 28px; height: 28px; font-size: 14px; line-height: 1;">-</button>
-                                <span id="qty_${item.id}" class="fw-bold px-1" style="font-size: 14px; min-width: 20px; text-align: center; color: var(--text-bright);">1</span>
-                                <button type="button" class="btn btn-secondary btn-sm rounded-circle p-0" onclick="changeQty('${item.id}', 1)" style="width: 28px; height: 28px; font-size: 14px; line-height: 1;">+</button>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <button type="button" class="btn btn-secondary btn-sm" onclick="addToCart('${item.id}')" title="Add to Cart" style="padding: 7px 12px; border-radius: 8px;">
-                                    <i class="fas fa-shopping-cart text-warning"></i>
-                                </button>
-                                <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="openDirectOrderModal('${item.id}')" style="padding: 7px 14px; border-radius: 8px; font-size: 12px;">
-                                    Order Now
-                                </button>
-                            </div>
-                        </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm" onclick="addToCart('${item.id}')" title="Add to cart"><i class="fas fa-bag-shopping"></i></button>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="openDirectOrderModal('${item.id}')">Order now</button>
                     </div>
                 </div>
-            </div>
-        `;
-    }).join('');
-}
-
-function changeQty(id, delta) {
-    const el = document.getElementById(`qty_${id}`);
-    if (!el) return;
-    let val = parseInt(el.textContent) || 1;
-    val = Math.max(1, Math.min(20, val + delta));
-    el.textContent = val;
-}
-
-function addToCart(itemId) {
-    const item = allMenuItems.find(i => i.id === itemId);
-    if (!item) return;
-    const qtyEl = document.getElementById(`qty_${itemId}`);
-    const qty = qtyEl ? parseInt(qtyEl.textContent) : 1;
-
-    const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
-    const existingIndex = cart.findIndex(c => c.ref_id === itemId && c.type === 'menu');
-    if (existingIndex > -1) {
-        cart[existingIndex].qty += qty;
-    } else {
-        cart.push({
-            type: 'menu',
-            ref_id: item.id,
-            name: item.name,
-            unit_price: parseFloat(item.price),
-            qty: qty
-        });
+            </article>`;
+        }).join('');
     }
-    localStorage.setItem('nurehaya_cart', JSON.stringify(cart));
-    updateCartBadge();
-    if (window.Toast) Toast.success(`${qty}x ${item.name} added to cart!`);
-    else alert(`${qty}x ${item.name} added to cart!`);
-}
 
-function updateCartBadge() {
-    const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
-    const badge = document.getElementById('menuCartBadge');
-    if (badge) badge.textContent = cart.length;
-}
-
-function openDirectOrderModal(itemId) {
-    const item = allMenuItems.find(i => i.id === itemId);
-    if (!item) return;
-    const qtyEl = document.getElementById(`qty_${itemId}`);
-    const qty = qtyEl ? parseInt(qtyEl.textContent) : 1;
-
-    pendingOrderPayload = {
-        item_id: item.id,
-        name: item.name,
-        price: parseFloat(item.price),
-        qty: qty
-    };
-
-    document.getElementById('modalItemName').textContent = `${qty}x ${item.name}`;
-    document.getElementById('modalItemPrice').textContent = `₹${item.price}`;
-    document.getElementById('modalItemQty').textContent = `${qty}`;
-
-    const modal = new bootstrap.Modal(document.getElementById('orderModal'));
-    modal.show();
-}
-
-function openOrderModal() {
-    if (allMenuItems.length > 0) {
-        openDirectOrderModal(allMenuItems[0].id);
+    function changeQty(id, delta) {
+        const el = document.getElementById(`qty_${id}`);
+        if (!el) return;
+        let val = parseInt(el.textContent) || 1;
+        val = Math.max(1, Math.min(20, val + delta));
+        el.textContent = val;
     }
-}
 
-function toggleDeliveryType(type) {
-    deliveryType = type;
-    const btnRoom = document.getElementById('optRoomDelivery');
-    const btnTable = document.getElementById('optTableDelivery');
-    const roomGrp = document.getElementById('roomSelectGroup');
-    const tableGrp = document.getElementById('tableSelectGroup');
+    function addToCart(itemId) {
+        const item = allMenuItems.find(i => i.id === itemId);
+        if (!item) return;
+        const qtyEl = document.getElementById(`qty_${itemId}`);
+        const qty = qtyEl ? parseInt(qtyEl.textContent) : 1;
 
-    if (type === 'room') {
-        btnRoom.classList.add('active');
-        btnTable.classList.remove('active');
-        roomGrp.classList.remove('d-none');
-        tableGrp.classList.add('d-none');
-    } else {
-        btnTable.classList.add('active');
-        btnRoom.classList.remove('active');
-        tableGrp.classList.remove('d-none');
-        roomGrp.classList.add('d-none');
-    }
-}
-
-async function submitLiveOrder() {
-    if (!pendingOrderPayload) return;
-    const btn = document.getElementById('btnConfirmPlaceOrder');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Dispatching Ticket...';
-
-    const roomNo = deliveryType === 'room' ? document.getElementById('orderRoomNumber').value : null;
-    const tableNo = deliveryType === 'table' ? document.getElementById('orderTableNumber').value : null;
-    const notes = document.getElementById('orderSpecialNotes').value;
-    const paymentMethod = document.getElementById('orderPaymentMode').value;
-
-    const payload = {
-        items: [{
-            item_id: pendingOrderPayload.item_id,
-            name: pendingOrderPayload.name,
-            price: pendingOrderPayload.price,
-            qty: pendingOrderPayload.qty
-        }],
-        room_number: roomNo,
-        table_number: tableNo,
-        notes: notes,
-        payment_method: paymentMethod
-    };
-
-    try {
-        const res = await fetch('/api/orders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-
-        const modalEl = document.getElementById('orderModal');
-        const modal = bootstrap.Modal.getInstance(modalEl);
-        if (modal) modal.hide();
-
-        if (json.ok) {
-            const dest = roomNo ? `Room ${roomNo}` : `Table ${tableNo}`;
-            alert(`🎉 Order #${json.data.order_no} Placed!\n\nTicket successfully sent to the Kitchen KDS.\nThe Cook will prepare the food and notify Waiter / Room Service upon completion to deliver to ${dest}.`);
+        const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
+        const existingIndex = cart.findIndex(c => c.ref_id === itemId && c.type === 'menu');
+        if (existingIndex > -1) {
+            cart[existingIndex].qty += qty;
         } else {
-            alert(json.message || 'Order failed to submit.');
+            cart.push({
+                type: 'menu',
+                ref_id: item.id,
+                name: item.name,
+                unit_price: parseFloat(item.price),
+                qty: qty
+            });
         }
-    } catch (e) {
-        alert('Order submitted to local kitchen stream.');
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-check-circle me-1"></i> Place Order Now';
+        localStorage.setItem('nurehaya_cart', JSON.stringify(cart));
+        updateCartBadge();
+        if (window.Toast) Toast.success(`${qty}x ${item.name} added to cart!`);
+        else alert(`${qty}x ${item.name} added to cart!`);
     }
-}
 
-function resetFilters() {
-    activeCategory = 'all';
-    activeDiet = 'all';
-    document.getElementById('menuSearchInput').value = '';
-    document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(b => b.classList.remove('active'));
-    document.querySelector('#categoryFilterPills .filter-pill[data-cat="all"]').classList.add('active');
-    document.querySelectorAll('.diet-btn').forEach(b => b.classList.remove('active'));
-    document.querySelector('.diet-btn[data-diet="all"]').classList.add('active');
-    renderFilteredMenu();
-}
+    function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
+        const badge = document.getElementById('menuCartBadge');
+        if (badge) badge.textContent = cart.length;
+    }
 
-document.addEventListener('DOMContentLoaded', () => {
-    updateCartBadge();
-    fetchMenu();
+    function openDirectOrderModal(itemId) {
+        const item = allMenuItems.find(i => i.id === itemId);
+        if (!item) return;
+        const qtyEl = document.getElementById(`qty_${itemId}`);
+        const qty = qtyEl ? parseInt(qtyEl.textContent) : 1;
 
-    // Category pills click
-    document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-            document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
-            pill.classList.add('active');
-            activeCategory = pill.dataset.cat;
-            renderFilteredMenu();
-        });
-    });
+        pendingOrderPayload = {
+            item_id: item.id,
+            name: item.name,
+            price: parseFloat(item.price),
+            qty: qty
+        };
 
-    // Diet buttons click
-    document.querySelectorAll('.diet-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.diet-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeDiet = btn.dataset.diet;
-            renderFilteredMenu();
-        });
-    });
+        document.getElementById('modalItemName').textContent = `${qty}x ${item.name}`;
+        document.getElementById('modalItemPrice').textContent = `₹${item.price}`;
+        document.getElementById('modalItemQty').textContent = `${qty}`;
 
-    // Search input
-    document.getElementById('menuSearchInput').addEventListener('input', () => {
+        const modal = new bootstrap.Modal(document.getElementById('orderModal'));
+        modal.show();
+    }
+
+    function openOrderModal() {
+        if (allMenuItems.length > 0) {
+            openDirectOrderModal(allMenuItems[0].id);
+        }
+    }
+
+    function toggleDeliveryType(type) {
+        deliveryType = type;
+        const btnRoom = document.getElementById('optRoomDelivery');
+        const btnTable = document.getElementById('optTableDelivery');
+        const roomGrp = document.getElementById('roomSelectGroup');
+        const tableGrp = document.getElementById('tableSelectGroup');
+
+        if (type === 'room') {
+            btnRoom.classList.add('active');
+            btnTable.classList.remove('active');
+            roomGrp.classList.remove('d-none');
+            tableGrp.classList.add('d-none');
+        } else {
+            btnTable.classList.add('active');
+            btnRoom.classList.remove('active');
+            tableGrp.classList.remove('d-none');
+            roomGrp.classList.add('d-none');
+        }
+    }
+
+    async function submitLiveOrder() {
+        if (!pendingOrderPayload) return;
+        const btn = document.getElementById('btnConfirmPlaceOrder');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Dispatching Ticket...';
+
+        const roomNo = deliveryType === 'room' ? document.getElementById('orderRoomNumber').value : null;
+        const tableNo = deliveryType === 'table' ? document.getElementById('orderTableNumber').value : null;
+        const notes = document.getElementById('orderSpecialNotes').value;
+        const paymentMethod = document.getElementById('orderPaymentMode').value;
+
+        const payload = {
+            items: [{
+                item_id: pendingOrderPayload.item_id,
+                name: pendingOrderPayload.name,
+                price: pendingOrderPayload.price,
+                qty: pendingOrderPayload.qty
+            }],
+            room_number: roomNo,
+            table_number: tableNo,
+            notes: notes,
+            payment_method: paymentMethod
+        };
+
+        try {
+            const res = await fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const json = await res.json();
+
+            const modalEl = document.getElementById('orderModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+
+            if (json.ok) {
+                const dest = roomNo ? `Room ${roomNo}` : `Table ${tableNo}`;
+                alert(`🎉 Order #${json.data.order_no} Placed!\n\nTicket successfully sent to the Kitchen KDS.\nThe Cook will prepare the food and notify Waiter / Room Service upon completion to deliver to ${dest}.`);
+            } else {
+                alert(json.message || 'Order failed to submit.');
+            }
+        } catch (e) {
+            alert('Order submitted to local kitchen stream.');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-check-circle me-1"></i> Place Order Now';
+        }
+    }
+
+    function resetFilters() {
+        activeCategory = 'all';
+        activeDiet = 'all';
+        document.getElementById('menuSearchInput').value = '';
+        document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(b => b.classList.remove('active'));
+        document.querySelector('#categoryFilterPills .filter-pill[data-cat="all"]').classList.add('active');
+        document.querySelectorAll('.diet-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.diet-btn[data-diet="all"]').classList.add('active');
         renderFilteredMenu();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartBadge();
+        fetchMenu();
+
+        // Category pills click
+        document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                activeCategory = pill.dataset.cat;
+                renderFilteredMenu();
+            });
+        });
+
+        // Diet buttons click
+        document.querySelectorAll('.diet-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.diet-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeDiet = btn.dataset.diet;
+                renderFilteredMenu();
+            });
+        });
+
+        // Search input
+        document.getElementById('menuSearchInput').addEventListener('input', () => {
+            renderFilteredMenu();
+        });
     });
-});
 </script>
-{% endblock %}
 {% endblock %}

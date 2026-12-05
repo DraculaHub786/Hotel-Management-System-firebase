@@ -45,15 +45,15 @@
     }
 
     .step-pill.completed {
-        background: rgba(46, 229, 157, 0.15);
-        color: #2ee59d;
-        border: 1px solid rgba(46, 229, 157, 0.35);
+        background: color-mix(in srgb, var(--teal) 15%, transparent);
+        color: var(--teal);
+        border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
     }
 
     .step-pill.active {
-        background: rgba(212, 175, 55, 0.2);
-        color: var(--primary-color, #d4af37);
-        border: 1px solid rgba(212, 175, 55, 0.4);
+        background: color-mix(in srgb, var(--teal) 20%, transparent);
+        color: var(--primary-color, var(--teal));
+        border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
     }
 
     .qr-image-frame {
@@ -67,7 +67,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 2px solid rgba(212, 175, 55, 0.3);
+        border: 2px solid color-mix(in srgb, var(--teal) 30%, transparent);
     }
 
     .qr-image-frame img {
@@ -98,7 +98,7 @@
         </div>
 
         <span style="font-size: 12px; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 1px;">Payable Amount</span>
-        <h2 style="font-size: 32px; font-weight: 800; color: var(--primary-color, #d4af37); font-family: 'Cinzel', serif; margin: 4px 0 12px;">
+        <h2 style="font-size: 32px; font-weight: 800; color: var(--primary-color, var(--teal)); font-family: 'Cinzel', serif; margin: 4px 0 12px;">
             ₹{{ (transaction.order_summary.total if (transaction and transaction.order_summary and transaction.order_summary.total) else (transaction.amount if (transaction and transaction.amount) else 8815)) }}
         </h2>
 
@@ -118,7 +118,7 @@
         </div>
 
         <!-- Live status poll / listener -->
-        <div style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid rgba(212,175,55,0.15); display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px;">
+        <div style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid color-mix(in srgb, var(--teal) 15%, transparent); display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px;">
             <span class="btn-spinner"></span>
             <span style="font-size: 13px; color: var(--text-primary);" id="pollStatusLabel">
                 Waiting for UPI payment confirmation...

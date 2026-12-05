@@ -22,7 +22,7 @@
 
     <!-- Staff Shift Clock In/Out Widget per Section M -->
     {% if session.get('user_role') not in ['guest', 'user', 'member', None] %}
-    <div class="d-flex align-items-center gap-2 border border-warning border-opacity-25 px-2 py-1 rounded-pill" style="background: rgba(212, 175, 55, 0.08);">
+    <div class="d-flex align-items-center gap-2 border border-warning border-opacity-25 px-2 py-1 rounded-pill" style="background: color-mix(in srgb, var(--teal) 8%, transparent);">
       <span class="badge bg-success rounded-pill" id="shiftBadge" style="font-size: 10px;">ON DUTY</span>
       <button type="button" class="btn btn-xs btn-outline-warning rounded-pill py-0 px-2" style="font-size: 11px;" onclick="toggleStaffShift(this)">
         Clock Out
@@ -30,8 +30,8 @@
     </div>
     {% endif %}
     <!-- Real-Time Sync Indicator -->
-    <div class="d-flex align-items-center gap-1 px-2 py-1 rounded-pill" style="background: rgba(255, 255, 255, 0.05); cursor: default;" title="Real-Time Sync: Connecting...">
-      <span id="sync-status-dot" class="rounded-circle" style="width: 8px; height: 8px; background-color: #f59e0b; display: inline-block; transition: background-color 0.3s ease;"></span>
+    <div class="d-flex align-items-center gap-1 px-2 py-1 rounded-pill" style="background: color-mix(in srgb, var(--text) 5%, transparent); cursor: default;" title="Real-Time Sync: Connecting...">
+      <span id="sync-status-dot" class="rounded-circle" style="width: 8px; height: 8px; background-color: var(--warn); display: inline-block; transition: background-color 0.3s ease;"></span>
       <span class="d-none d-md-inline text-secondary" style="font-size: 11px;">Sync</span>
     </div>
 
@@ -41,7 +41,7 @@
         <i class="fas fa-bell"></i>
         <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-dark rounded-circle" style="width: 8px; height: 8px;"></span>
       </button>
-      <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-2" style="width: 320px; background: #131d2e; border: 1px solid rgba(212,175,55,0.25) !important; border-radius: 12px;">
+      <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-2" style="width: 320px; background: #131d2e; border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent) !important; border-radius: 12px;">
         <li class="d-flex justify-content-between align-items-center px-2 py-1 border-bottom border-secondary mb-2">
           <span class="fw-bold text-gold small" style="font-family: 'Cinzel', serif;">Notifications</span>
           <a href="/notifications" class="small text-secondary text-decoration-none">View All</a>
@@ -123,14 +123,14 @@
         let html = '';
         if (json.data.has_active_stay && json.data.active_room) {
           html += `
-            <a href="/my-bookings" class="badge rounded-pill text-decoration-none d-inline-flex align-items-center gap-1" style="background: rgba(212,175,55,0.18); border: 1px solid var(--primary-color); color: var(--primary-color); font-size: 11px; padding: 4px 10px;" title="Your Paid Accommodation">
+            <a href="/my-bookings" class="badge rounded-pill text-decoration-none d-inline-flex align-items-center gap-1" style="background: color-mix(in srgb, var(--teal) 18%, transparent); border: 1px solid var(--primary-color); color: var(--primary-color); font-size: 11px; padding: 4px 10px;" title="Your Paid Accommodation">
               <i class="fas fa-bed"></i> <strong>Your room: ${json.data.active_room.room_number}</strong>
             </a>
           `;
         }
         if (json.data.has_active_dining && json.data.active_dining) {
           html += `
-            <a href="/dining/order/active" class="badge rounded-pill text-decoration-none d-inline-flex align-items-center gap-1" style="background: rgba(66,133,244,0.18); border: 1px solid #4285f4; color: #8ab4f8; font-size: 11px; padding: 4px 10px;" title="Your Restaurant Table Order">
+            <a href="/dining/order/active" class="badge rounded-pill text-decoration-none d-inline-flex align-items-center gap-1" style="background: color-mix(in srgb, var(--clay) 18%, transparent); border: 1px solid var(--clay); color: var(--clay); font-size: 11px; padding: 4px 10px;" title="Your Restaurant Table Order">
               <i class="fas fa-chair"></i> <strong>Your table: ${json.data.active_dining.table_number}</strong>
             </a>
           `;

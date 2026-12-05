@@ -4,3802 +4,387 @@
 
 {% block extra_css %}
 <style>
-/* ============================================
-   REFINED NUR-E-HAYA DASHBOARD CSS
-   Fixed: Alignment, Positioning, Overlapping, Missing Styles
-   ============================================ */
+/* Scoped Quiet-theme styles for dashboard modals, loader, chat, and widgets */
+:root { --scale-factor: 1; }
 
-/* ============================================
-   ROOT VARIABLES
-   ============================================ */
-:root {
-    --primary-color: #d4af37;
-    --primary-glow: rgba(212, 175, 55, 0.4);
-    --secondary-color: #104e8b;
-    --dark-bg: #0f1a2a;
-    --dark-surface: #162236;
-    --medium-surface: #1d2d44;
-    --text-primary: #e8dfc1;
-    --text-secondary: #bda568;
-    --text-bright: #fff9e6;
-    --success-color: #008670;
-    --danger-color: #c70039;
-    --warning-color: #ff9800;
-    --info-color: #2196f3;
-    --success-glow: rgba(0, 134, 112, 0.4);
-    --danger-glow: rgba(199, 0, 57, 0.4);
-    --warning-glow: rgba(255, 152, 0, 0.4);
-    --glass-bg: rgba(22, 34, 54, 0.85);
-    --glass-border: 1px solid rgba(212, 175, 55, 0.2);
-    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-}
-
-/* ============================================
-   GLOBAL RESET & BASE STYLES
-   ============================================ */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-}
-
-body {
-    font-family: 'Poppins', 'Segoe UI', sans-serif;
-    background: var(--dark-bg);
-    color: var(--text-primary);
-    line-height: 1.6;
-    overflow-x: hidden;
-    min-height: 100vh;
-}
-
-/* ============================================
-   NAVIGATION - FIXED POSITIONING
-   ============================================ */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    background: var(--glass-bg);
-    border-bottom: var(--glass-border);
-    box-shadow: var(--glass-shadow);
-    backdrop-filter: blur(10px);
-    padding: 15px 0;
-}
-
-.navbar .container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.navbar-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-.navbar-brand {
-    display: flex;
-    align-items: center;
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--primary-color);
-    text-decoration: none;
-    text-shadow: 0 0 10px var(--primary-glow);
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.navbar-brand i {
-    margin-right: 8px;
-    font-size: 28px;
-}
-
-.navbar-brand span {
-    font-family: 'Cinzel', serif;
-}
-
-.mobile-menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--primary-color);
-    font-size: 24px;
-    cursor: pointer;
-    padding: 8px;
-    transition: all 0.3s ease;
-}
-
-.navbar-menu {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    flex-grow: 1;
-}
-
-.navbar-links {
-    display: flex;
-    gap: 25px;
-    align-items: center;
-    flex-grow: 1;
-}
-
-.navbar-link {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    padding: 8px 12px;
-    border-radius: 5px;
-    white-space: nowrap;
-}
-
-.navbar-link:hover,
-.navbar-link.active {
-    color: var(--primary-color);
-    background: rgba(212, 175, 55, 0.1);
-    text-shadow: 0 0 8px var(--primary-glow);
-}
-
-.navbar-link i {
-    margin-right: 6px;
-}
-
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 30px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    flex-shrink: 0;
-}
-
-.user-avatar {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--dark-bg);
-    box-shadow: 0 0 10px var(--primary-glow);
-    flex-shrink: 0;
-}
-
-.user-email {
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 14px;
-}
-
-/* Connection Status */
-.connection-status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    background: rgba(0, 134, 112, 0.1);
-    border: 1px solid var(--success-color);
-    border-radius: 20px;
-    font-size: 12px;
-    color: var(--success-color);
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.connection-status.offline {
-    background: rgba(199, 0, 57, 0.1);
-    border-color: var(--danger-color);
-    color: var(--danger-color);
-}
-
-/* Mobile Overlay */
-.mobile-overlay {
-    display: none;
-    position: fixed;
-    top: 70px;
-    left: 0;
-    width: 100%;
-    height: calc(100vh - 70px);
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
-    z-index: 999;
-}
-
-.mobile-overlay.active {
-    display: block;
-}
-
-/* ============================================
-   MAIN CONTENT - PROPER TOP SPACING
-   ============================================ */
-.dashboard-container {
-    padding-top: 10px;
-    position: relative;
-}
-
-.container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-/* ============================================
-   DASHBOARD HEADER
-   ============================================ */
-.dashboard-header {
-    background: var(--glass-bg);
-    border: var(--glass-border);
-    border-radius: 14px;
-    box-shadow: var(--glass-shadow);
-    backdrop-filter: blur(10px);
-    padding: 32px 24px;
-    margin-top: 8px;
-    margin-bottom: 32px;
-    position: relative;
-    overflow: hidden;
-}
-
-.dashboard-header::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.15), transparent 50%),
-                radial-gradient(circle at 70% 50%, rgba(16, 78, 139, 0.15), transparent 50%);
-    z-index: 0;
-}
-
-.dashboard-header .container {
-    position: relative;
-    z-index: 1;
-}
-
-.dashboard-title {
-    font-size: 36px;
-    font-weight: 800;
-    margin-bottom: 12px;
-    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    text-shadow: 0 2px 10px var(--primary-glow);
-}
-
-.dashboard-subtitle {
-    font-size: 16px;
-    color: var(--text-secondary);
-    margin-bottom: 25px;
-}
-
-/* Quick Actions */
-.quick-actions {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-}
-
-.quick-action-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 8px;
-    color: var(--primary-color);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.quick-action-btn:hover {
-    background: rgba(212, 175, 55, 0.2);
-    border-color: var(--primary-color);
-    box-shadow: 0 0 15px var(--primary-glow);
-    transform: translateY(-2px);
-}
-
-/* ============================================
-   STATISTICS GRID - FIXED LAYOUT
-   ============================================ */
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-    margin-bottom: 40px;
-}
-
-.stat-card {
-    background: var(--glass-bg);
-    border-radius: 10px;
-    padding: 30px;
-    box-shadow: var(--glass-shadow);
-    border: var(--glass-border);
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    border-color: var(--primary-color);
-}
-
-.stat-icon {
-    width: 65px;
-    height: 65px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.stat-icon.primary {
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), transparent);
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
-}
-
-.stat-icon.success {
-    background: linear-gradient(135deg, rgba(0, 134, 112, 0.2), transparent);
-    color: var(--success-color);
-    border: 1px solid var(--success-color);
-}
-
-.stat-icon.warning {
-    background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), transparent);
-    color: var(--warning-color);
-    border: 1px solid var(--warning-color);
-}
-
-.stat-icon.info {
-    background: linear-gradient(135deg, rgba(33, 150, 243, 0.2), transparent);
-    color: var(--info-color);
-    border: 1px solid var(--info-color);
-}
-
-.stat-value {
-    font-size: 40px;
-    font-weight: 800;
-    color: var(--text-bright);
-    margin-bottom: 8px;
-    font-family: 'Cinzel', serif;
-}
-
-.stat-label {
-    font-size: 14px;
-    color: var(--text-secondary);
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.stat-trend {
-    margin-top: 12px;
-    font-size: 12px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.stat-trend.positive {
-    color: var(--success-color);
-}
-
-.stat-trend.negative {
-    color: var(--danger-color);
-}
-
-.stat-trend.neutral {
-    color: var(--text-secondary);
-}
-
-/* ============================================
-   SECTION HEADERS - PROPER ALIGNMENT
-   ============================================ */
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.section-title {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--text-primary);
-    position: relative;
-    padding-left: 15px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-family: 'Cinzel', serif;
-}
-
-.section-title::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 5px;
-    height: 25px;
-    background: var(--primary-color);
-    border-radius: 3px;
-}
-
-.section-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.btn-icon {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--primary-color);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.btn-icon:hover {
-    background: rgba(212, 175, 55, 0.2);
-    border-color: var(--primary-color);
-    box-shadow: 0 0 10px var(--primary-glow);
-    transform: translateY(-2px);
-}
-
-/* ============================================
-   SEARCH & FILTER BAR
-   ============================================ */
-.search-filter-bar {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 25px;
-    flex-wrap: wrap;
-    align-items: center;
-}
-
-.search-box {
-    flex: 1;
-    min-width: 250px;
-    position: relative;
-}
-
-.search-box i {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-secondary);
-    pointer-events: none;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 12px 15px 12px 45px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--text-primary);
-    font-size: 14px;
-    transition: all 0.3s ease;
-}
-
-.search-box input:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 15px var(--primary-glow);
-}
-
-.filter-options select,
-.form-control {
-    padding: 12px 15px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--text-primary);
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.filter-options select:focus,
-.form-control:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 15px var(--primary-glow);
-}
-
-textarea.form-control {
-    resize: vertical;
-    min-height: 100px;
-}
-
-.form-help {
-    display: block;
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin-top: 5px;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.form-row-full {
-    grid-template-columns: 1fr;
-}
-
-/* Guest Selector */
-.guest-selector {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.guest-selector button {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    color: var(--primary-color);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.guest-selector button:hover {
-    background: rgba(212, 175, 55, 0.2);
-    border-color: var(--primary-color);
-    box-shadow: 0 0 10px var(--primary-glow);
-}
-
-.guest-selector input {
-    width: 80px;
-    text-align: center;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-/* ============================================
-   ROOM GRID - PROPER LAYOUT
-   ============================================ */
-.room-selection-container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.room-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px;
-}
-
-.room-card-container {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.room-card {
-    background: var(--glass-bg);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: var(--glass-shadow);
-    transition: all 0.3s ease;
-    cursor: pointer;
-    border: 2px solid rgba(212, 175, 55, 0.2);
-    backdrop-filter: blur(10px);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-}
-
-.room-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    border-color: var(--primary-color);
-}
-
-.room-card.selected {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 20px var(--primary-glow);
-}
-
-.room-card.selected::before {
-    content: '\f00c';
-    font-family: 'Font Awesome 5 Free';
-    font-weight: 900;
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 30px;
-    height: 30px;
-    background: var(--primary-color);
-    color: var(--dark-bg);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    z-index: 10;
-    box-shadow: 0 0 15px var(--primary-glow);
-}
-
-.room-card.unavailable {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.room-image {
-    width: 100%;
-    height: 200px;
-    position: relative;
-    overflow: hidden;
-    background: var(--medium-surface);
-}
-
-.room-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.room-card:hover .room-image img {
-    transform: scale(1.05);
-}
-
-.room-details {
-    padding: 20px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.room-type {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 10px;
-    font-family: 'Cinzel', serif;
-}
-
-.room-price {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--primary-color);
-    margin-bottom: 10px;
-}
-
-.room-price span {
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--text-secondary);
-}
-
-.room-amenities {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
-}
-
-.amenity-tag {
-    padding: 5px 12px;
-    background: rgba(212, 175, 55, 0.1);
-    color: var(--text-secondary);
-    border-radius: 15px;
-    font-size: 11px;
-    font-weight: 500;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    transition: all 0.2s ease;
-}
-
-.amenity-tag:hover {
-    background: rgba(212, 175, 55, 0.2);
-    color: var(--primary-color);
-    border-color: var(--primary-color);
-}
-
-/* ============================================
-   BOOKING SUMMARY - PROPER BOX
-   ============================================ */
-.booking-summary,
-.room-booking-summary {
-    background: rgba(0, 0, 0, 0.4);
-    border-radius: 10px;
-    padding: 25px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    position: relative;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.booking-summary::before,
-.room-booking-summary::before {
-    content: '';
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    width: 20px;
-    height: 20px;
-    border-top: 2px solid var(--primary-color);
-    border-left: 2px solid var(--primary-color);
-}
-
-.booking-summary::after,
-.room-booking-summary::after {
-    content: '';
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    width: 20px;
-    height: 20px;
-    border-bottom: 2px solid var(--primary-color);
-    border-right: 2px solid var(--primary-color);
-}
-
-.booking-summary h3,
-.room-booking-summary h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-    font-family: 'Cinzel', serif;
-    letter-spacing: 1px;
-}
-
-.summary-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-.summary-row span:first-child {
-    font-weight: 500;
-}
-
-.summary-row span:last-child {
-    font-weight: 700;
-    color: var(--text-primary);
-}
-
-.summary-row.total {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-bright);
-    padding-top: 15px;
-    margin-top: 15px;
-    border-top: 2px solid rgba(212, 175, 55, 0.3);
-}
-
-.summary-row.total span:last-child {
-    color: var(--primary-color);
-    font-size: 24px;
-}
-
-.summary-divider {
-    height: 1px;
-    background: rgba(212, 175, 55, 0.2);
-    margin: 15px 0;
-}
-
-/* ============================================
-   REVIEW SECTION
-   ============================================ */
-.review-card {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
-    padding: 25px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.review-section {
-    margin-bottom: 25px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-}
-
-.review-section:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.review-section h4 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.review-section p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 8px;
-}
-
-.review-section p strong {
-    color: var(--text-primary);
-    margin-right: 8px;
-}
-
-.total-section {
-    background: rgba(212, 175, 55, 0.05);
-    padding: 20px;
-    border-radius: 8px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-}
-
-.total-amount {
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--primary-color);
-    text-shadow: 0 0 10px var(--primary-glow);
-    margin: 10px 0;
-}
-
-.terms-checkbox {
-    margin-top: 20px;
-    padding: 15px;
-    background: rgba(212, 175, 55, 0.05);
-    border-radius: 8px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.terms-checkbox label {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    cursor: pointer;
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-.terms-checkbox input[type="checkbox"] {
-    margin-top: 3px;
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.terms-checkbox a {
-    color: var(--primary-color);
-    text-decoration: underline;
-}
-
-/* ============================================
-   PAYMENT MODAL - FIXED LAYOUT
-   ============================================ */
-.payment-modal .modal-content {
-    max-width: 1000px;
-    padding: 30px;
-}
-
-.payment-tabs {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 30px;
-    border-bottom: 2px solid rgba(212, 175, 55, 0.2);
-    overflow-x: auto;
-    scrollbar-width: thin;
-}
-
-.payment-tab {
-    padding: 15px 25px;
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    font-weight: 600;
-    cursor: pointer;
-    position: relative;
-    transition: all 0.3s ease;
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.payment-tab i {
-    font-size: 16px;
-}
-
-.payment-tab:hover,
-.payment-tab.active {
-    color: var(--primary-color);
-}
-
-.payment-tab.active::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--primary-color);
-    box-shadow: 0 0 10px var(--primary-glow);
-}
-
-.payment-section {
-    display: none;
-}
-
-.payment-section.active {
-    display: block;
-}
-
-.billing-info-section {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
-    padding: 25px;
-    margin-bottom: 25px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.billing-info-section h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 20px;
-    font-family: 'Cinzel', serif;
-}
-
-.payment-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 30px;
-    align-items: start;
-}
-
-.payment-form-section {
-    min-width: 0;
-}
-
-.payment-summary-section {
-    min-width: 0;
-}
-
-.payment-summary-box {
-    background: rgba(0, 0, 0, 0.4);
-    border-radius: 10px;
-    padding: 25px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    position: sticky;
-    top: 20px;
-}
-
-.payment-summary-box h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 20px;
-    font-family: 'Cinzel', serif;
-}
-
-.secure-badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 15px;
-    background: rgba(0, 134, 112, 0.1);
-    border: 1px solid var(--success-color);
-    border-radius: 8px;
-    color: var(--success-color);
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-/* Card Input */
-.card-input-group {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 15px;
-}
-
-.card-input-wrapper {
-    position: relative;
-}
-
-.card-brands {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    gap: 8px;
-    pointer-events: none;
-}
-
-.card-brands i {
-    font-size: 24px;
-    opacity: 0.4;
-}
-
-.cvv-info {
-    margin-left: 5px;
-    color: var(--text-secondary);
-    cursor: help;
-}
-
-.save-card-option {
-    margin-top: 20px;
-    padding: 15px;
-    background: rgba(0, 134, 112, 0.05);
-    border-radius: 8px;
-    border: 1px solid rgba(0, 134, 112, 0.2);
-}
-
-.save-card-option label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-/* Bank/Wallet Select */
-.bank-select,
-.wallet-select {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.bank-option,
-.wallet-option {
-    padding: 15px;
-    background: rgba(0, 0, 0, 0.4);
-    border: 2px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-align: center;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.bank-option:hover,
-.wallet-option:hover,
-.bank-option.selected,
-.wallet-option.selected {
-    border-color: var(--primary-color);
-    background: rgba(212, 175, 55, 0.1);
-    box-shadow: 0 0 15px var(--primary-glow);
-    color: var(--primary-color);
-}
-
-.bank-option i,
-.wallet-option i {
-    font-size: 24px;
-    margin-bottom: 8px;
-    display: block;
-}
-
-/* UPI Section */
-.upi-tab-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.upi-tab {
-    flex: 1;
-    padding: 12px 20px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--text-secondary);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-align: center;
-}
-
-.upi-tab:hover,
-.upi-tab.active {
-    background: rgba(212, 175, 55, 0.15);
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-}
-
-.upi-section {
-    display: none;
-}
-
-.upi-section.active {
-    display: block;
-}
-
-.upi-apps {
-    margin-top: 20px;
-    padding: 15px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 8px;
-    border: 1px solid rgba(212, 175, 55, 0.1);
-}
-
-.upi-app-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
-    color: var(--text-secondary);
-    font-size: 13px;
-}
-
-.upi-app-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.upi-app-list span {
-    padding: 6px 12px;
-    background: rgba(212, 175, 55, 0.1);
-    border-radius: 15px;
-    font-size: 12px;
-    color: var(--text-primary);
-}
-
-.qr-code-container {
-    text-align: center;
-    padding: 30px;
-}
-
-.qr-code {
-    width: 250px;
-    height: 250px;
-    margin: 0 auto 20px;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-}
-
-.qr-code i {
-    font-size: 80px;
-    color: var(--primary-color);
-}
-
-.qr-instructions {
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-/* Promo Section */
-.promo-section {
-    margin: 20px 0;
-    padding: 20px 0;
-    border-top: 1px solid rgba(212, 175, 55, 0.1);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-}
-
-.promo-input {
-    display: flex;
-    gap: 10px;
-}
-
-.promo-input input {
-    flex: 1;
-    padding: 12px 15px;
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--text-primary);
-    text-transform: uppercase;
-}
-
-.btn-apply {
-    padding: 12px 16px;  /* Square-ish button */
-    background: var(--primary-color);
-    border: none;
-    border-radius: 8px;
-    color: var(--dark-bg);
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-size: 16px;  /* Icon size */
-    min-width: 44px;  /* Touch-friendly size */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.btn-apply:hover {
-    box-shadow: 0 0 20px var(--primary-glow);
-    transform: translateY(-2px);
-}
-
-.promo-success {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-    padding: 10px 15px;
-    background: rgba(0, 134, 112, 0.1);
-    border: 1px solid var(--success-color);
-    border-radius: 8px;
-    color: var(--success-color);
-    font-size: 13px;
-}
-
-.payment-security-info {
-    margin-top: 20px;
-    padding: 12px;
-    background: rgba(0, 134, 112, 0.05);
-    border: 1px solid var(--success-color);
-    border-radius: 8px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--success-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.accepted-payments {
-    margin-top: 15px;
-    text-align: center;
-}
-
-.accepted-payments small {
-    display: block;
-    color: var(--text-secondary);
-    margin-bottom: 10px;
-    font-size: 11px;
-}
-
-.payment-icons {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-}
-
-.payment-icons i {
-    font-size: 32px;
-    color: var(--text-secondary);
-    opacity: 0.6;
-}
-
-/* ============================================
-   BUTTONS - CONSISTENT STYLING
-   ============================================ */
-.btn {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none;
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, var(--primary-color), #b8941f);
-    color: var(--dark-bg);
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-}
-
-.btn-primary:hover {
-    box-shadow: 0 6px 25px var(--primary-glow);
-    transform: translateY(-2px);
-}
-
-.btn-secondary {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--text-primary);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-}
-
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: var(--primary-color);
-}
-
-.btn-danger {
-    background: rgba(199, 0, 57, 0.2);
-    color: var(--danger-color);
-    border: 1px solid var(--danger-color);
-}
-
-.btn-danger:hover {
-    background: rgba(199, 0, 57, 0.3);
-    box-shadow: 0 0 20px var(--danger-glow);
-}
-
-.btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-/* ============================================
-   TOAST NOTIFICATIONS - FIXED POSITIONING
-   ============================================ */
-#toastContainer {
-    position: fixed;
-    top: 90px;
-    right: 20px;
-    z-index: 9999;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    pointer-events: none;
-    max-width: 450px;
-}
-
-.toast-notification {
-    background: var(--glass-bg);
-    border-radius: 10px;
-    padding: 15px 20px;
-    min-width: 300px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    backdrop-filter: blur(10px);
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    pointer-events: all;
-    transform: translateX(120%);
-    opacity: 0;
-    transition: all 0.3s ease;
-}
-
-.toast-notification.active {
-    transform: translateX(0);
-    opacity: 1;
-}
-
-.toast-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-}
-
-.toast-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.toast-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 4px;
-    font-family: 'Cinzel', serif;
-}
-
-.toast-message {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.4;
-}
-
-.toast-close {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-size: 16px;
-    padding: 5px;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-}
-
-.toast-close:hover {
-    color: var(--text-bright);
-    transform: rotate(90deg);
-}
-
-.toast-progress {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 0 0 10px 10px;
-    overflow: hidden;
-}
-
-.toast-progress-bar {
-    height: 100%;
-    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-    width: 100%;
-    transition: width linear;
-}
-
-/* ============================================
-   SUPPORT SECTION
-   ============================================ */
-.support-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-    margin-bottom: 40px;
-}
-
-.support-card {
-    background: var(--glass-bg);
-    border-radius: 10px;
-    padding: 30px;
-    text-align: center;
-    box-shadow: var(--glass-shadow);
-    border: var(--glass-border);
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-}
-
-.support-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    border-color: var(--primary-color);
-}
-
-.support-card i {
-    font-size: 48px;
-    color: var(--primary-color);
-    margin-bottom: 20px;
-}
-
-.support-card h3 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 10px;
-}
-
-.support-card p {
-    color: var(--text-secondary);
-    margin-bottom: 20px;
-}
-
-.contact-form-section {
-    background: var(--glass-bg);
-    border-radius: 10px;
-    padding: 35px;
-    box-shadow: var(--glass-shadow);
-    border: var(--glass-border);
-    backdrop-filter: blur(10px);
-}
-
-.contact-form-section h3 {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 25px;
-    font-family: 'Cinzel', serif;
-}
-
-/* Enhanced Chat Header Close Button */
-.chat-header {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dark-bg);
-    position: relative;
-    z-index: 10;
-}
-
-.chat-close-btn {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: var(--dark-bg);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 16px;
-    flex-shrink: 0;
-    z-index: 11;
-}
-
-.chat-close-btn:hover {
-    background: rgba(0, 0, 0, 0.4);
-    transform: rotate(90deg);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-}
-
-.chat-close-btn:active {
-    transform: rotate(90deg) scale(0.95);
-}
-
-.chat-header-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex: 1;
-    z-index: 10;
-}
-
-/* ============================================
-   CHAT WIDGET - FIXED POSITIONING
-   ============================================ */
-.chat-window {
-    position: fixed;
-    bottom: 90px;
-    right: 20px;
-    width: 380px;
-    height: 550px;
-    background: var(--dark-surface);
-    border-radius: 15px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    display: none; /* Hidden by default */
-    flex-direction: column;
-    overflow: hidden;
-    z-index: 9998;
-    transition: all 0.3s ease;
-}
-
-.chat-window.active {
-    display: flex; /* Show when active */
-}
-
-.chat-header {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dark-bg);
-}
-
-.chat-header-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.chat-header h4 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 2px;
-}
-
-.chat-status {
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background: #00ff00;
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-}
-
-.chat-messages {
-    flex: 1;
-    padding: 20px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.chat-message {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-}
-
-.chat-message.user {
-    flex-direction: row-reverse;
-}
-
-.message-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--dark-bg);
-    flex-shrink: 0;
-}
-
-.message-content {
-    max-width: 70%;
-}
-
-.message-content p {
-    padding: 12px 15px;
-    background: rgba(212, 175, 55, 0.1);
-    border-radius: 10px;
-    margin-bottom: 5px;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-.chat-message.user .message-content p {
-    background: var(--primary-color);
-    color: var(--dark-bg);
-}
-
-.message-time {
-    font-size: 11px;
-    color: var(--text-secondary);
-}
-
-.chat-input {
-    padding: 15px;
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
-    display: flex;
-    gap: 10px;
-}
-
-.chat-input input {
-    flex: 1;
-    padding: 12px 15px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 25px;
-    color: var(--text-primary);
-}
-
-.chat-input button {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    border: none;
-    color: var(--dark-bg);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.chat-input button:hover {
-    box-shadow: 0 0 20px var(--primary-glow);
-    transform: scale(1.1);
-}
-
-/* ============================================
-   BACK TO TOP BUTTON
-   ============================================ */
-.back-to-top {
-    position: fixed;
-    bottom: 30%;
-    left: 13px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    border: none;
-    color: var(--dark-bg);
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: 9996;
-    transform: translateY(50%);  /* Center vertically at 50% */
-}
-
-.back-to-top.visible {
-    opacity: 1;
-    visibility: visible;
-}
-
-.back-to-top:hover {
-    transform: translateY(calc(50% - 5px));  /* Adjusted for hover effect */
-    box-shadow: 0 15px 40px var(--primary-glow);
-}
-
-@media (max-width: 768px) {
-    .back-to-top {
-        width: 45px;
-        height: 45px;
-        font-size: 18px;
-        bottom: 150px;  /* Fixed position above mobile UI elements */
-        left: 15px;
-        transform: none;  /* Remove vertical centering on mobile */
-    }
-    
-    .back-to-top:hover {
-        transform: translateY(-3px);
-    }
-}
-/* ============================================
-   COOKIE CONSENT
-   ============================================ */
-.cookie-consent {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--dark-surface);
-    padding: 20px;
-    box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.5);
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
-    z-index: 9996;
-    display: none;
-}
-
-.cookie-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1200px;
-    margin: 0 auto;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.cookie-content i {
-    font-size: 32px;
-    color: var(--primary-color);
-    flex-shrink: 0;
-}
-
-.cookie-content p {
-    flex: 1;
-    min-width: 300px;
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-.cookie-actions {
-    display: flex;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
-/* ============================================
-   PWA PROMPT
-   ============================================ */
-.pwa-prompt {
-    position: fixed;
-    top: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--dark-surface);
-    padding: 20px 30px;
-    border-radius: 15px;
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    z-index: 9995;
-    max-width: 500px;
-    width: 90%;
-}
-
-.pwa-content {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.pwa-content i {
-    font-size: 32px;
-    color: var(--primary-color);
-    flex-shrink: 0;
-}
-
-.pwa-content h4 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 5px;
-}
-
-.pwa-content p {
-    font-size: 13px;
-    color: var(--text-secondary);
-}
-
-.pwa-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: flex-end;
-}
-
-.accessibility-menu {
-    position: fixed;
-    right: 25px;
-    bottom: 110px;
-    left: auto;
-    z-index: 9994;
-}
-
-.accessibility-toggle {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    border: 2px solid var(--primary-color);
-    color: var(--dark-bg);
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.accessibility-toggle:hover {
-    transform: scale(1.08);
-    box-shadow: 0 6px 20px var(--primary-glow);
-    background: #b8941f;
-}
-
-.accessibility-panel {
-    position: absolute;
-    right: 65px;
-    left: auto;
-    bottom: 0;
-    background: var(--dark-surface);
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    display: none;
-    min-width: 220px;
-    opacity: 0;
-    transform: translateX(-10px);  /* Added for animation */
-    transition: opacity 0.3s ease, transform 0.3s ease;  /* Added */
-}
-
-.accessibility-panel.active {
-    display: block;
-    opacity: 1;  /* Added */
-    transform: translateX(0);  /* Added */
-}
-
-.accessibility-panel h3 {
-    font-size: 16px;
-    color: var(--text-bright);
-    margin-bottom: 15px;
-    font-family: 'Cinzel', serif;  /* Added */
-    text-transform: uppercase;  /* Added */
-    letter-spacing: 1px;  /* Added */
-}
-
-.accessibility-options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.accessibility-options button {
-    padding: 12px 15px;  /* Changed from 10px 15px */
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 5px;
-    color: var(--text-primary);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-align: left;
-    font-size: 14px;
-    display: flex;  /* Added */
-    align-items: center;  /* Added */
-    gap: 10px;  /* Added */
-    white-space: nowrap;  /* Added */
-}
-
-.accessibility-options button i {
-    font-size: 16px;  /* Added */
-    color: var(--primary-color);  /* Added */
-}
-
-.accessibility-options button:hover {
-    background: rgba(212, 175, 55, 0.2);
-    border-color: var(--primary-color);
-    transform: translateX(3px);  /* Added */
-    box-shadow: 0 0 10px var(--primary-glow);  /* Added */
-}
-
-.accessibility-options button:active {
-    transform: translateX(1px);  /* Added */
-}
-
-/* ============================================
-   GLOBAL LOADER
-   ============================================ */
-/* ============================================
-   GLOBAL LOADER - DOUBLE SEMI-CIRCLE
-   ============================================ */
 .global-loader {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--dark-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 99999;
-    transition: opacity 0.3s ease;
+    position: fixed; inset: 0; background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 99999; transition: opacity 0.3s ease;
 }
-
-.loader-content {
-    text-align: center;
-    position: relative;
-}
-
+.loader-content { text-align: center; position: relative; }
 .luxury-spinner {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 30px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 110px; height: 110px; margin: 0 auto 24px; position: relative;
+    display: flex; align-items: center; justify-content: center;
 }
-
-/* Stable hotel icon in center */
-.luxury-spinner i {
-    font-size: 50px;
-    color: var(--primary-color);
-    position: absolute;
-    z-index: 3;
-    animation: none;
-    filter: drop-shadow(0 0 20px var(--primary-glow));
+.luxury-spinner i { font-size: 42px; color: var(--teal); position: relative; z-index: 3; }
+.luxury-spinner::before, .luxury-spinner::after {
+    content: ""; position: absolute; border-radius: 50%; border: 4px solid transparent;
 }
-
-/* Outer semi-circle - clockwise */
 .luxury-spinner::before {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border: 5px solid transparent;
-    border-top-color: var(--primary-color);
-    border-right-color: var(--primary-color);
-    border-radius: 50%;
-    animation: spin-clockwise 1.5s linear infinite;
-    box-shadow: 0 0 20px var(--primary-glow);
+    inset: 0; border-top-color: var(--teal); border-right-color: var(--teal);
+    animation: spin-cw 1.5s linear infinite;
 }
-
-/* Inner semi-circle - counter-clockwise */
 .luxury-spinner::after {
-    content: '';
-    position: absolute;
-    width: 75%;
-    height: 75%;
-    border: 4px solid transparent;
-    border-bottom-color: var(--secondary-color);
-    border-left-color: var(--secondary-color);
-    border-radius: 50%;
-    animation: spin-counterclockwise 1.5s linear infinite;
-    box-shadow: 0 0 15px rgba(16, 78, 139, 0.4);
-}
-
-/* Clockwise rotation */
-@keyframes spin-clockwise {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-/* Counter-clockwise rotation */
-@keyframes spin-counterclockwise {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(-360deg);
-    }
-}
-
-.loader-content p {
-    color: var(--text-secondary);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    animation: fade-pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes fade-pulse {
-    0%, 100% {
-        opacity: 0.6;
-    }
-    50% {
-        opacity: 1;
-    }
-}
-
-
-
-/* ============================================
-   FAQ SECTION
-   ============================================ */
-.faq-container {
-    max-height: 600px;
-    overflow-y: auto;
-}
-
-.faq-search {
-    position: relative;
-    margin-bottom: 25px;
-}
-
-.faq-search i {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-secondary);
-    pointer-events: none;
-}
-
-.faq-search input {
-    width: 100%;
-    padding: 12px 15px 12px 45px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--text-primary);
-}
-
-.faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.faq-item {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 8px;
-    padding: 20px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.faq-item:hover {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 15px var(--primary-glow);
-}
-
-.faq-question {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 600;
-    color: var(--text-bright);
-    margin-bottom: 10px;
-}
-
-.faq-answer {
-    color: var(--text-secondary);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* Terms & Privacy */
-.terms-content,
-.privacy-content {
-    max-height: 600px;
-    overflow-y: auto;
-    padding-right: 10px;
-}
-
-.terms-section,
-.privacy-section {
-    margin-bottom: 25px;
-}
-
-.terms-section h3,
-.privacy-section h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: 15px;
-}
-
-.terms-section p,
-.privacy-section p {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 10px;
-}
-
-/* ============================================
-   FOOTER
-   ============================================ */
-.footer {
-    background: var(--dark-surface);
-    padding: 60px 0 30px;
-    margin-top: 80px;
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 40px;
-    margin-bottom: 40px;
-}
-
-.footer-column h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 20px;
-    font-family: 'Cinzel', serif;
-}
-
-.footer-column p {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
-
-.footer-column ul {
-    list-style: none;
-    padding: 0;
-}
-
-.footer-column ul li {
-    margin-bottom: 12px;
-}
-
-.footer-column ul li a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.footer-column ul li a:hover {
-    color: var(--primary-color);
-}
-
-.social-links {
-    display: flex;
-    gap: 15px;
-    margin-top: 15px;
-}
-
-.social-links a {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary-color);
-    transition: all 0.3s ease;
-    text-decoration: none !important;  /* ADD THIS LINE */
-}
-
-.social-links a:hover {
-    background: rgba(212, 175, 55, 0.2);
-    border-color: var(--primary-color);
-    box-shadow: 0 0 15px var(--primary-glow);
-    transform: translateY(-3px);
-}
-
-.newsletter-input {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.newsletter-input input {
-    flex: 1;
-    padding: 12px 15px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--text-primary);
-}
-
-.newsletter-input button {
-    width: 45px;
-    height: 45px;
-    border-radius: 8px;
-    background: var(--primary-color);
-    border: none;
-    color: var(--dark-bg);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.newsletter-input button:hover {
-    box-shadow: 0 0 20px var(--primary-glow);
-    transform: translateY(-2px);
-}
-
-.certifications {
-    margin-top: 15px;
-    display: flex;
-    gap: 15px;
-}
-
-.footer-bottom {
-    text-align: center;
-    padding-top: 30px;
-    border-top: 1px solid rgba(212, 175, 55, 0.1);
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-.footer-bottom p {
-    margin-bottom: 8px;
-}
-
-/* ============================================
-   ANIMATIONS
-   ============================================ */
-@keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.95); }
-}
-
-@keyframes pulse-border {
-    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
-    70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
-}
-
-.pulse-effect {
-    animation: pulse-border 2s infinite;
-}
-
-@keyframes highlight {
-    0% { box-shadow: 0 0 0 2px var(--primary-color); }
-    50% { box-shadow: 0 0 20px 2px var(--primary-color); }
-    100% { box-shadow: 0 0 0 2px var(--primary-color); }
-}
-
-.highlight-animation {
-    animation: highlight 1s ease;
-}
-
-/* ============================================
-   RESPONSIVE DESIGN - MOBILE FIRST
-   ============================================ */
-
-/* Tablets */
-@media (max-width: 992px) {
-    /* Navigation */
-    .mobile-menu-toggle {
-        display: block;
-    }
-    
-    .navbar-menu {
-        position: fixed;
-        top: 70px;
-        left: -100%;
-        width: 280px;
-        height: calc(100vh - 70px);
-        background: var(--dark-surface);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 20px 0;
-        transition: left 0.3s ease;
-        overflow-y: auto;
-        border-right: 1px solid rgba(212, 175, 55, 0.2);
-        box-shadow: 5px 0 20px rgba(0, 0, 0, 0.5);
-        z-index: 1000;
-    }
-    
-    .navbar-menu.active {
-        left: 0;
-    }
-    
-    .navbar-links {
-        flex-direction: column;
-        width: 100%;
-        gap: 0;
-    }
-    
-    .navbar-link {
-        width: 100%;
-        padding: 15px 25px;
-        border-left: 3px solid transparent;
-        border-radius: 0;
-    }
-    
-    .navbar-link.active,
-    .navbar-link:hover {
-        border-left-color: var(--primary-color);
-        background: rgba(212, 175, 55, 0.1);
-    }
-    
-    .user-info {
-        width: calc(100% - 40px);
-        margin: 20px 20px 0 20px;
-        padding: 20px;
-        border-top: 1px solid rgba(212, 175, 55, 0.2);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 15px;
-        background: rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
-        position: relative;  /* Ensure it's not hidden */
-    }
-    
-    .user-info .user-avatar {
-        align-self: center;
-        margin-bottom: 5px;
-    }
-    
-    .user-email {
-        max-width: 100%;
-        word-break: break-word;
-        text-align: center;
-    }
-    
-    .user-info .btn {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .connection-status {
-        position: static;
-        margin: 10px 20px 20px 20px;
-        justify-content: center;
-    }
-    
-    /* Content spacing */
-    .dashboard-container {
-        padding-top: 70px;
-    }
-    
-    /* Stats grid */
-    .stats-grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    }
-    
-    /* Payment grid */
-    .payment-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .payment-summary-box {
-        position: static;
-    }
-    
-    .card-input-group {
-        grid-template-columns: 1fr 1fr;
-    }
-    
-    /* Bank/Wallet select */
-    .bank-select,
-    .wallet-select {
-        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    }
-    
-    /* Accessibility menu */
-    .accessibility-menu {
-        left: 10px;
-        bottom: 80px;  /* Position above mobile navigation elements */
-    }
-    
-    .accessibility-toggle {
-        width: 45px;
-        height: 45px;
-        font-size: 20px;
-    }
-    
-    .accessibility-panel {
-        left: 55px;
-        bottom: 0;
-        max-width: calc(100vw - 75px);  /* Prevent overflow on small screens */
-    }
-    
-    /* Ensure chat widget doesn't overlap */
-    .chat-widget {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        z-index: 9997;
-    }
-    
-    .chat-bubble {
-        height: 60px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-        border: none;
-        color: var(--dark-bg);
-        font-size: 26px;
-        cursor: pointer;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        z-index: 9998;
-        width: 60px;
-    }
-    .chat-bubble:hover {
-        transform: scale(1.1);
-        box-shadow: 0 15px 40px var(--primary-glow);
-    }
-    .chat-badge {
-        position: absolute;
-        right: -5px;
-        width: 24px;
-        height: 24px;
-        background: var(--danger-color);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 12px;
-        font-weight: 700;
-        color: white;
-        top: -5px;
-    }
-
-    .chat-window {
-        width: calc(100vw - 20px);
-        right: 10px;
-        bottom: 140px;  /* Above accessibility button */
-        height: calc(100vh - 220px);
-        max-height: 500px;
-    }
-}
-
-/* Mobile devices */
-@media (max-width: 768px) {
-    /* Typography */
-    .dashboard-title {
-        font-size: 28px;
-    }
-    
-    .dashboard-subtitle {
-        font-size: 14px;
-    }
-    
-    .section-title {
-        font-size: 20px;
-    }
-    
-    /* Header */
-    .dashboard-header {
-        padding: 25px 0;
-    }
-    
-    /* Stats */
-    .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-    
-    .stat-card {
-        padding: 20px;
-    }
-    
-    .stat-icon {
-        width: 50px;
-        height: 50px;
-        font-size: 24px;
-    }
-    
-    .stat-value {
-        font-size: 32px;
-    }
-    
-    /* Mobile Menu - Enhanced Scrolling */
-    .navbar-menu {
-        padding-bottom: 120px;  /* Extra padding for user info visibility */
-        -webkit-overflow-scrolling: touch;  /* Smooth scrolling on iOS */
-    }
-    
-    .navbar-menu::-webkit-scrollbar {
-        width: 4px;
-    }
-    
-    .navbar-menu::-webkit-scrollbar-track {
-        background: rgba(0, 0, 0, 0.2);
-    }
-    
-    .navbar-menu::-webkit-scrollbar-thumb {
-        background: var(--primary-color);
-        border-radius: 2px;
-    }
-    
-    /* Ensure user info is always visible */
-    .user-info {
-        position: sticky;
-        bottom: 0;
-        background: var(--dark-surface);
-        border-top: 2px solid var(--primary-color);
-        z-index: 10;
-        margin: 0;
-        width: 100%;
-        padding: 20px;
-        border-radius: 0;
-    }
-    
-    /* Booking cards */
-    .booking-card {
-        padding: 20px;
-    }
-    
-    .booking-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .booking-info h3 {
-        font-size: 18px;
-    }
-    
-    .booking-details {
-        grid-template-columns: 1fr;
-    }
-    
-    /* Modals */
-    .modal {
-        padding: 10px;
-    }
-    
-    .modal-content {
-        padding: 25px 20px;
-        width: 100%;
-        max-height: 95vh;
-    }
-    
-    .modal-title {
-        font-size: 22px;
-    }
-    
-    /* Tabs */
-    .tabs {
-        gap: 5px;
-    }
-    
-    .tab {
-        padding: 10px 15px;
-        font-size: 11px;
-    }
-    
-    /* Forms */
-    .form-row {
-        grid-template-columns: 1fr;
-    }
-    
-    .card-input-group {
-        grid-template-columns: 1fr;
-    }
-    
-    /* Room grid */
-    .room-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .room-image {
-        height: 180px;
-    }
-    
-    /* Payment tabs */
-    .payment-tabs {
-        flex-wrap: wrap;
-    }
-    
-    .payment-tab {
-        flex: 1 1 45%;
-        min-width: 120px;
-        padding: 12px 15px;
-        font-size: 11px;
-    }
-    
-    /* Toast notifications */
-    #toastContainer {
-        top: 80px;
-        right: 10px;
-        left: 10px;
-        max-width: none;
-    }
-    
-    .toast-notification {
-        min-width: unset;
-    }
-    
-    /* Search & filters */
-    .search-filter-bar {
-        flex-direction: column;
-    }
-    
-    .search-box {
-        min-width: 100%;
-    }
-    
-    /* Quick actions */
-    .quick-actions {
-        flex-direction: column;
-    }
-    
-    .quick-action-btn {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    /* Cookie consent */
-    .cookie-content {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .cookie-actions {
-        flex-direction: column;
-        width: 100%;
-    }
-    
-    .cookie-actions button {
-        width: 100%;
-    }
-    
-    /* PWA prompt */
-    .pwa-prompt {
-        width: calc(100% - 40px);
-        left: 20px;
-        transform: none;
-    }
-    
-    .pwa-content {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .pwa-actions {
-        flex-direction: column;
-        width: 100%;
-    }
-    
-    .pwa-actions button {
-        width: 100%;
-    }
-    
-    /* Progress steps */
-    .progress-steps {
-        padding: 0 10px;
-    }
-    
-    .step-label {
-        font-size: 10px;
-    }
-    
-    /* Footer */
-    .footer {
-        padding: 40px 0 20px;
-    }
-    
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-}
-
-/* Small mobile devices */
-@media (max-width: 480px) {
-    .dashboard-title {
-        font-size: 24px;
-    }
-    
-    .navbar-brand {
-        font-size: 20px;
-    }
-    
-    .room-image {
-        height: 160px;
-    }
-    
-    .stat-value {
-        font-size: 28px;
-    }
-    
-    .modal-content {
-        padding: 20px 15px;
-    }
-    
-    .payment-tab {
-        flex: 1 1 100%;
-    }
-    
-    .qr-code {
-        width: 200px;
-        height: 200px;
-    }
-    
-    .qr-code i {
-        font-size: 60px;
-    }
-    
-    .booking-summary,
-    .room-booking-summary {
-        padding: 20px 15px;
-    }
-    
-    .summary-row.total {
-        font-size: 18px;
-    }
-    
-    .summary-row.total span:last-child {
-        font-size: 20px;
-    }
-}
-
-/* Extra small devices */
-@media (max-width: 360px) {
-    .navbar-brand span {
-        display: none;
-    }
-    
-    .step-number {
-        width: 35px;
-        height: 35px;
-        font-size: 14px;
-    }
-    
-    .guest-selector input {
-        width: 60px;
-    }
-}
-
-/* ============================================
-   PRINT STYLES
-   ============================================ */
-@media print {
-    .navbar,
-    .breadcrumb-container,
-    .mobile-overlay,
-    .mobile-menu-toggle,
-    .chat-widget,
-    .back-to-top,
-    .cookie-consent,
-    .pwa-prompt,
-    .accessibility-menu,
-    #toastContainer,
-    .btn,
-    .quick-actions,
-    .section-actions,
-    .footer {
-        display: none !important;
-    }
-    
-    .dashboard-container {
-        padding-top: 0;
-    }
-    
-    .modal-content {
-        box-shadow: none;
-        border: 1px solid #000;
-    }
-    
-    body {
-        background: white;
-        color: black;
-    }
-}
-
-/* ============================================
-   CUSTOM SCROLLBAR
-   ============================================ */
-::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--primary-color);
-    border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #b8941f;
-}
-
-/* Firefox */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--primary-color) rgba(0, 0, 0, 0.2);
-}
-
-/* ============================================
-   END OF CSS
-   ============================================ */
-.chat-bubble:hover {
-    transform: scale(1.1);
-    box-shadow: 0 15px 40px var(--primary-glow);
-}
-
-.chat-badge {
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    width: 24px;
-    height: 24px;
-    background: var(--danger-color);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: white;
-}
-
-.chat- none{
-    border-color: var(--primary-color);
-    box-shadow: 0 0 15px var(--primary-glow);
-}
-
-.view-options {
-    display: flex;
-    gap: 5px;
-}
-
-.view-btn {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.view-btn:hover,
-.view-btn.active {
-    background: rgba(212, 175, 55, 0.2);
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-}
-
-/* ============================================
-   TABS - FIXED OVERFLOW
-   ============================================ */
-.tabs {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 30px;
-    border-bottom: 2px solid rgba(212, 175, 55, 0.2);
-    padding-bottom: 5px;
-    overflow-x: auto;
-    scrollbar-width: thin;
-}
-
-.tabs::-webkit-scrollbar {
-    height: 4px;
-}
-
-.tabs::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.tabs::-webkit-scrollbar-thumb {
-    background: var(--primary-color);
-    border-radius: 4px;
-}
-
-.tab {
-    padding: 12px 20px;
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    font-weight: 500;
-    cursor: pointer;
-    position: relative;
-    transition: all 0.3s ease;
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.tab:hover,
-.tab.active {
-    color: var(--primary-color);
-}
-
-.tab.active::after {
-    content: '';
-    position: absolute;
-    bottom: -7px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--primary-color);
-    box-shadow: 0 0 10px var(--primary-glow);
-}
-
-/* ============================================
-   BOOKING CARDS - FIXED GRID & SPACING
-   ============================================ */
-.booking-card {
-    background: var(--glass-bg);
-    border-radius: 10px;
-    padding: 25px;
-    margin-bottom: 25px;
-    box-shadow: var(--glass-shadow);
-    border: var(--glass-border);
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-}
-
-.booking-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    border-color: var(--primary-color);
-}
-
-.booking-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 20px;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.booking-info h3 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 8px;
-    font-family: 'Cinzel', serif;
-}
-
-.booking-dates {
-    font-size: 14px;
-    color: var(--text-secondary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.booking-status {
-    padding: 8px 16px;
-    border-radius: 30px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    white-space: nowrap;
-}
-
-.status-confirmed {
-    background: rgba(0, 134, 112, 0.1);
-    color: var(--success-color);
-    border: 1px solid var(--success-color);
-}
-
-.status-completed {
-    background: rgba(33, 150, 243, 0.1);
-    color: #2196F3;
-    border: 1px solid #2196F3;
-}
-
-.status-cancelled {
-    background: rgba(199, 0, 57, 0.1);
-    color: var(--danger-color);
-    border: 1px solid var(--danger-color);
-}
-
-.booking-details {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.detail-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-.detail-item i {
-    color: var(--primary-color);
-    font-size: 16px;
-    width: 20px;
-    flex-shrink: 0;
-}
-
-/* ============================================
-   EMPTY STATE
-   ============================================ */
-.empty-state {
-    text-align: center;
-    padding: 80px 20px;
-    background: var(--glass-bg);
-    border-radius: 10px;
-    box-shadow: var(--glass-shadow);
-    border: var(--glass-border);
-    backdrop-filter: blur(10px);
-}
-
-.empty-state i {
-    font-size: 70px;
-    margin-bottom: 25px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-}
-
-.empty-state h3 {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 12px;
-    font-family: 'Cinzel', serif;
-}
-
-.empty-state p {
-    color: var(--text-secondary);
-    margin-bottom: 25px;
-}
-
-/* ============================================
-   SKELETON LOADERS
-   ============================================ */
-.skeleton {
-    background: linear-gradient(90deg, var(--glass-bg) 25%, rgba(212, 175, 55, 0.1) 50%, var(--glass-bg) 75%);
-    background-size: 200% 100%;
-    animation: skeleton-shimmer 1.5s infinite;
-    border-radius: 6px;
-}
-
-@keyframes skeleton-shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-}
-
-.skeleton-text { height: 16px; margin-bottom: 8px; }
-.skeleton-title { height: 24px; width: 60%; margin-bottom: 12px; }
-.skeleton-avatar { width: 48px; height: 48px; border-radius: 50%; }
-.skeleton-image { aspect-ratio: 16/10; border-radius: 8px; }
-
-.skeleton-card { padding: 20px; background: var(--glass-bg); border-radius: 10px; box-shadow: var(--glass-shadow); border: var(--glass-border); backdrop-filter: blur(10px); }
-.skeleton-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 16px; }
-.skeleton-cell { height: 40px; }
-.skeleton-cell.large { height: 60px; }
-
-/* Booking card skeleton */
-.skeleton-booking-card { padding: 20px; background: var(--glass-bg); border-radius: 10px; box-shadow: var(--glass-shadow); border: var(--glass-border); backdrop-filter: blur(10px); }
-.skeleton-booking-header { display: flex; justify-content: space-between; margin-bottom: 16px; }
-.skeleton-booking-info { display: flex; flex-direction: column; gap: 8px; }
-.skeleton-booking-image { aspect-ratio: 16/10; border-radius: 8px; margin-bottom: 16px; }
-.skeleton-booking-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
-.skeleton-detail-item { height: 36px; }
-
-/* Stat card skeleton */
-.skeleton-stat-card { padding: 24px; background: var(--glass-bg); border-radius: 10px; box-shadow: var(--glass-shadow); border: var(--glass-border); backdrop-filter: blur(10px); }
-.skeleton-stat-value { height: 36px; width: 80px; margin: 12px 0; border-radius: 6px; }
-.skeleton-stat-label { height: 14px; width: 120px; border-radius: 4px; }
-
-/* Support card skeleton */
-.skeleton-support-card { padding: 30px; background: var(--glass-bg); border-radius: 10px; box-shadow: var(--glass-shadow); border: var(--glass-border); backdrop-filter: blur(10px); }
-.skeleton-support-icon { width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 20px; }
-.skeleton-support-title { height: 22px; width: 80px; margin: 0 auto 10px; }
-.skeleton-support-text { height: 16px; width: 70%; margin: 0 auto 20px; }
-.skeleton-support-btn { height: 44px; width: 60%; margin: 0 auto; border-radius: 6px; }
-
-/* Room card skeleton */
-.skeleton-room-card { background: var(--glass-bg); border-radius: 10px; overflow: hidden; box-shadow: var(--glass-shadow); border: var(--glass-border); backdrop-filter: blur(10px); }
-.skeleton-room-image { aspect-ratio: 16/10; }
-.skeleton-room-content { padding: 20px; }
-.skeleton-room-title { height: 24px; width: 70%; margin-bottom: 12px; }
-.skeleton-room-meta { display: flex; gap: 16px; margin-bottom: 16px; }
-.skeleton-room-meta-item { height: 20px; width: 80px; border-radius: 4px; }
-.skeleton-room-price { height: 28px; width: 100px; margin-bottom: 20px; }
-.skeleton-room-btn { height: 48px; width: 100%; border-radius: 8px; }
-
-/* ============================================
-   INLINE ERROR STATE
-   ============================================ */
-.inline-error {
-    text-align: center;
-    padding: 60px 20px;
-    background: rgba(199, 0, 57, 0.1);
-    border: 1px solid rgba(199, 0, 57, 0.3);
-    border-radius: 10px;
-    margin: 20px 0;
-}
-
-.inline-error i { font-size: 50px; color: var(--danger-color, #c70039); margin-bottom: 20px; }
-.inline-error h3 { font-size: 20px; font-weight: 700; color: var(--text-bright); margin-bottom: 10px; font-family: 'Cinzel', serif; }
-.inline-error p { color: var(--text-secondary); margin-bottom: 25px; }
-.inline-error .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; }
-
-/* ============================================
-   PERMISSION DENIED STATE
-   ============================================ */
-.permission-denied {
-    text-align: center;
-    padding: 80px 20px;
-    background: var(--glass-bg);
-    border-radius: 10px;
-    box-shadow: var(--glass-shadow);
-    border: var(--glass-border);
-    backdrop-filter: blur(10px);
-    max-width: 500px;
-    margin: 40px auto;
-}
-
-.permission-denied i { font-size: 70px; margin-bottom: 25px; color: var(--warning-color, #ff9800); }
-.permission-denied h3 { font-size: 24px; font-weight: 700; color: var(--text-bright); margin-bottom: 12px; font-family: 'Cinzel', serif; }
-.permission-denied p { color: var(--text-secondary); margin-bottom: 25px; line-height: 1.6; }
-.permission-denied .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; }
-
-/* ============================================
-   MODAL - FIXED Z-INDEX & POSITIONING
-   ============================================ */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8);
-    z-index: 2000;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(10px);
-    overflow-y: auto;
-    padding: 20px;
-}
-
-.modal.active {
-    display: flex;
-}
-
-.modal-content {
-    background: var(--dark-surface);
-    border-radius: 15px;
-    padding: 35px;
-    max-width: 700px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    margin: auto;
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.modal-title {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--primary-color);
-    font-family: 'Cinzel', serif;
-    letter-spacing: 1px;
-}
-
-.modal-close {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    font-size: 20px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-}
-
-.modal-close:hover {
-    background: rgba(199, 0, 57, 0.2);
-    color: var(--danger-color);
-    border-color: var(--danger-color);
-    transform: rotate(90deg);
-}
-
-/* Large Modal */
-.large-modal {
-    max-width: 900px;
-}
-
-/* ============================================
-   PROGRESS STEPS
-   ============================================ */
-.progress-steps {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 35px;
-    position: relative;
-    padding: 0 20px;
-}
-
-.progress-steps::before {
-    content: '';
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    right: 20px;
-    height: 2px;
-    background: rgba(212, 175, 55, 0.2);
-    z-index: 0;
-}
-
-.step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    position: relative;
-    z-index: 1;
-    flex: 1;
-}
-
-.step-number {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.5);
-    border: 2px solid rgba(212, 175, 55, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    color: var(--text-secondary);
-    transition: all 0.3s ease;
-}
-
-.step.active .step-number {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    color: var(--dark-bg);
-    box-shadow: 0 0 15px var(--primary-glow);
-}
-
-.step.completed .step-number {
-    background: var(--success-color);
-    border-color: var(--success-color);
-    color: var(--dark-bg);
-}
-
-.step.completed .step-number::before {
-    content: '\f00c';
-    font-family: 'Font Awesome 5 Free';
-    font-weight: 900;
-}
-
-.step-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    text-align: center;
-}
-
-.step.active .step-label {
-    color: var(--primary-color);
-}
-
-/* ============================================
-   BOOKING STEPS - VISIBILITY FIX
-   ============================================ */
-.booking-step {
-    display: none;
-}
-
-.booking-step.active {
-    display: block;
-}
-
-/* ============================================
-   FORM ELEMENTS
-   ============================================ */
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.required {
-    color: var(--danger-color);
-    margin-left: 3px;
-}
-
-.form-control {
-    width: 100%;
-    padding: 12px 15px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 8px;
-    color: var(--text-primary);
-    font-size: 14px;
-    transition: all 0.3s ease;
-}
-
-.confirmation-content {
-    max-width: 450px;
-    text-align: center;
-    padding: 40px;
-}
-
-.confirmation-icon {
-    font-size: 60px;  /* Changed from 50px */
-    color: var(--primary-color);
-    margin-bottom: 25px;  /* Changed from 20px */
-    filter: drop-shadow(0 0 10px var(--primary-glow));
-}
-
-/* ADD this if not present */
-.confirmation-content h3 {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--text-bright);
-    margin-bottom: 15px;
-    font-family: 'Cinzel', serif;
-}
-
-.confirmation-content p {
-    font-size: 15px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
-
-.confirmation-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;  /* Changed from 20px */
-    margin-top: 30px;
-}
-
-#confirmCancel,
-#confirmProceed {
-    min-width: 130px;  /* Changed from 120px */
-    padding: 14px 28px;  /* ADD this for better button size */
-}
-
-/* Pulse animation to draw attention */
-@keyframes accessibility-pulse {
-    0%, 100% {
-        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
-    }
-    50% {
-        box-shadow: 0 4px 25px rgba(212, 175, 55, 0.8);
-    }
-}
-
+    width: 74%; height: 74%; border-bottom-color: var(--clay); border-left-color: var(--clay);
+    animation: spin-ccw 1.5s linear infinite;
+}
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+.loader-content p { color: var(--text-2); font-size: 14px; font-weight: 500; }
+
+.back-to-top {
+    position: fixed; bottom: 170px; right: 26px; width: 44px; height: 44px;
+    border-radius: 50%; background: var(--surface); border: 1px solid var(--line-2);
+    color: var(--text); font-size: 16px; cursor: pointer; box-shadow: var(--shadow);
+    opacity: 0; visibility: hidden; transition: all 0.25s ease; z-index: 9994;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top:hover { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
+
+.cookie-consent {
+    position: fixed; bottom: 0; left: 0; right: 0; padding: 18px 24px;
+    box-shadow: var(--shadow); z-index: 9996; display: none;
+}
+.cookie-content {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1200px; margin: 0 auto; gap: 16px; flex-wrap: wrap;
+}
+.cookie-content i { font-size: 24px; color: var(--teal); flex-shrink: 0; }
+.cookie-content p { flex: 1; min-width: 260px; color: var(--text-2); font-size: 13.5px; margin: 0; }
+.cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+
+.pwa-prompt {
+    position: fixed; top: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--surface); padding: 20px 26px; border-radius: 20px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+    z-index: 9995; max-width: 480px; width: 90%;
+}
+.pwa-content { display: flex; align-items: center; gap: 15px; margin-bottom: 14px; }
+.pwa-content i { font-size: 28px; color: var(--teal); flex-shrink: 0; }
+.pwa-content h4 { font-size: 16px; font-weight: 600; color: var(--text); margin: 0 0 4px; }
+.pwa-content p { font-size: 13px; color: var(--text-2); margin: 0; }
+.pwa-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+.accessibility-menu { position: fixed; right: 25px; bottom: 100px; z-index: 9994; }
 .accessibility-toggle {
-    animation: accessibility-pulse 3s ease-in-out infinite;
+    width: 48px; height: 48px; border-radius: 50%; background: var(--surface);
+    border: 1px solid var(--line-2); color: var(--teal); font-size: 19px;
+    cursor: pointer; box-shadow: var(--shadow); transition: all 0.2s ease;
+    display: flex; align-items: center; justify-content: center;
+}
+.accessibility-toggle:hover { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
+.accessibility-panel {
+    position: absolute; right: 60px; bottom: 0; background: var(--surface);
+    border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+    border: 1px solid var(--line); display: none; min-width: 220px;
+}
+.accessibility-panel.active { display: block; }
+.accessibility-panel h3 { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 12px; }
+.accessibility-options { display: flex; flex-direction: column; gap: 8px; }
+.accessibility-options button {
+    padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text); cursor: pointer; transition: all 0.15s ease;
+    text-align: left; font-size: 13px; display: flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+.accessibility-options button i { color: var(--teal); }
+.accessibility-options button:hover { background: var(--teal-soft); border-color: var(--teal); }
+
+/* Custom Modals (#bookingModal, #paymentModal, #faqModal, #termsModal, #privacyModal, #guestOrderModal, #confirmationModal) */
+#bookingModal.modal, #paymentModal.modal, #confirmationModal.modal,
+#faqModal.modal, #termsModal.modal, #privacyModal.modal, #guestOrderModal.modal {
+    display: none; position: fixed; inset: 0; background: rgba(20, 12, 6, 0.5);
+    z-index: 2000; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px); overflow-y: auto; padding: 20px;
+}
+#bookingModal.modal.active, #paymentModal.modal.active, #confirmationModal.modal.active,
+#faqModal.modal.active, #termsModal.modal.active, #privacyModal.modal.active, #guestOrderModal.modal.active {
+    display: flex;
+}
+#bookingModal .modal-content, #paymentModal .modal-content, #confirmationModal .modal-content,
+#faqModal .modal-content, #termsModal .modal-content, #privacyModal .modal-content, #guestOrderModal .modal-content {
+    background: var(--surface); border-radius: 24px; padding: 28px;
+    max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto;
+    position: relative; box-shadow: 0 30px 80px -20px rgba(30, 15, 5, 0.45);
+    border: 1px solid var(--line); margin: auto;
+}
+.payment-modal .modal-content { max-width: 980px !important; }
+.large-modal { max-width: 860px !important; }
+#bookingModal .modal-header, #paymentModal .modal-header, #faqModal .modal-header,
+#termsModal .modal-header, #privacyModal .modal-header, #guestOrderModal .modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; padding: 0 0 14px; border-bottom: 1px solid var(--line);
+}
+#bookingModal .modal-title, #paymentModal .modal-title, #faqModal .modal-title,
+#termsModal .modal-title, #privacyModal .modal-title, #guestOrderModal .modal-title {
+    font-size: 20px; font-weight: 600; color: var(--text); margin: 0;
+}
+.modal-close {
+    background: var(--surface-2); border: 1px solid var(--line); font-size: 16px;
+    color: var(--text-2); cursor: pointer; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+    transition: all 0.2s ease; flex-shrink: 0;
+}
+.modal-close:hover { background: var(--bad-soft); color: var(--bad); border-color: var(--bad); }
+
+.progress-steps {
+    display: flex; justify-content: space-between; margin-bottom: 28px;
+    position: relative; padding: 0 20px;
+}
+.progress-steps::before {
+    content: ""; position: absolute; top: 18px; left: 40px; right: 40px;
+    height: 2px; background: var(--line); z-index: 0;
+}
+.step { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1; flex: 1; }
+.step-number {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2);
+    border: 2px solid var(--line-2); display: flex; align-items: center;
+    justify-content: center; font-weight: 600; color: var(--text-2);
+}
+.step.active .step-number, .step.completed .step-number {
+    background: var(--teal); border-color: var(--teal); color: var(--teal-ink);
+}
+.step.completed .step-number::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+.step-label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.step.active .step-label { color: var(--teal); font-weight: 600; }
+
+.booking-step { display: none; }
+.booking-step.active { display: block; }
+.form-help { display: block; font-size: 12px; color: var(--text-2); margin-top: 5px; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.form-row-full { grid-template-columns: 1fr; }
+
+.guest-selector { display: flex; align-items: center; gap: 12px; }
+.guest-selector button {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--surface-2);
+    border: 1px solid var(--line); color: var(--teal); cursor: pointer; font-size: 15px; font-weight: 700;
+}
+.guest-selector button:hover { background: var(--teal-soft); border-color: var(--teal); }
+.guest-selector input { width: 80px; text-align: center; font-size: 16px; font-weight: 600; }
+
+.room-selection-container { display: flex; flex-direction: column; gap: 18px; }
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.room-card-container { display: flex; flex-direction: column; gap: 12px; }
+.room-card {
+    background: var(--surface); border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow); transition: border-color 0.2s ease; cursor: pointer;
+    border: 1.5px solid var(--line); position: relative; display: flex; flex-direction: column;
+}
+.room-card:hover { border-color: var(--teal); }
+.room-card.selected { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+.room-card.selected::before {
+    content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+    position: absolute; top: 10px; right: 10px; width: 28px; height: 28px;
+    background: var(--teal); color: var(--teal-ink); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; z-index: 10;
+}
+.room-card.unavailable { opacity: 0.55; cursor: not-allowed; }
+.room-image { width: 100%; height: 170px; overflow: hidden; background: var(--surface-2); }
+.room-image img { width: 100%; height: 100%; object-fit: cover; filter: var(--img-filter); }
+.room-details { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.room-type { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.room-price { font-size: 20px; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+.room-price span { font-size: 13px; font-weight: 400; color: var(--text-2); }
+.room-amenities { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.amenity-tag {
+    padding: 4px 10px; background: var(--surface-2); color: var(--text-2);
+    border-radius: 999px; font-size: 11px; border: 1px solid var(--line);
 }
 
-.accessibility-toggle:hover {
-    animation: none;  /* Stop pulsing on hover */
+.booking-summary, .room-booking-summary, .review-card, .billing-info-section, .payment-summary-box {
+    background: var(--surface-2); border-radius: 16px; padding: 20px;
+    border: 1px solid var(--line); margin-bottom: 18px;
 }
-
-/* ============================================
-   ACCESSIBILITY SCALING SUPPORT
-   ============================================ */
-:root {
-    --scale-factor: 1;
+.booking-summary h3, .room-booking-summary h3, .billing-info-section h3, .payment-summary-box h3 {
+    font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 14px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
 }
+.summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13.5px; color: var(--text-2); }
+.summary-row span:last-child { font-weight: 600; color: var(--text); }
+.summary-row.total { font-size: 17px; font-weight: 700; color: var(--text); padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--line-2); }
+.summary-row.total span:last-child { color: var(--teal); font-size: 20px; }
+.summary-divider { height: 1px; background: var(--line); margin: 12px 0; }
 
-/* Make sure all text can scale */
-* {
-    transition: font-size 0.3s ease;
-}
+.review-section { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.review-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.review-section h4 { font-size: 15px; font-weight: 600; color: var(--teal); margin-bottom: 10px; }
+.review-section p { font-size: 13.5px; color: var(--text-2); margin-bottom: 6px; }
+.total-section { background: var(--teal-soft); padding: 16px; border-radius: 12px; border: 1px solid var(--teal); }
+.total-amount { font-size: 26px; font-weight: 700; color: var(--teal-deep); margin: 6px 0; }
+.terms-checkbox { margin-top: 16px; padding: 12px; background: var(--surface-2); border-radius: 10px; border: 1px solid var(--line); }
+.terms-checkbox label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 13px; color: var(--text-2); margin: 0; }
 
-/* Prevent layout breaks on font scaling */
-.navbar,
-.modal-content,
-.booking-card,
-.stat-card,
-.room-card,
-.payment-summary-box {
-    overflow: visible;
-}
-
-/* Ensure containers can grow */
-.container {
-    max-width: 1400px;
-}
-
-/* Adjust line heights for better readability at different sizes */
-body {
-    line-height: 1.6;
-}
-
-p, span, div, a, label {
-    line-height: 1.6;
-}
-
-/* Ensure buttons scale properly */
-.btn,
-.quick-action-btn,
-.tab,
+.payment-tabs { display: flex; gap: 6px; margin-bottom: 20px; border-bottom: 1px solid var(--line); overflow-x: auto; padding-bottom: 8px; }
 .payment-tab {
-    min-height: calc(40px * var(--scale-factor));
-    padding: calc(12px * var(--scale-factor)) calc(24px * var(--scale-factor));
+    padding: 8px 16px; background: var(--surface-2); border: 0; border-radius: 999px;
+    color: var(--text-2); font-weight: 500; cursor: pointer; font-size: 13px;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
 }
-
-/* Scale form controls */
-.form-control {
-    min-height: calc(44px * var(--scale-factor));
+.payment-tab.active { background: var(--teal); color: var(--teal-ink); }
+.payment-section { display: none; }
+.payment-section.active { display: block; }
+.payment-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .payment-grid { grid-template-columns: 1fr; } }
+.payment-summary-box { position: sticky; top: 10px; }
+.secure-badge {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+    background: var(--teal-soft); border-radius: 10px; color: var(--teal-deep);
+    font-size: 13px; margin-bottom: 18px;
 }
-
-/* Ensure modals remain usable */
-.modal-content {
-    max-height: 90vh;
-    overflow-y: auto;
+.card-input-group { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .card-input-group { grid-template-columns: 1fr 1fr; } }
+.card-input-wrapper { position: relative; }
+.card-brands { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; pointer-events: none; }
+.card-brands i { font-size: 20px; color: var(--text-3); }
+.save-card-option { margin-top: 14px; padding: 12px; background: var(--surface); border-radius: 10px; border: 1px solid var(--line); }
+.save-card-option label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: var(--text-2); margin: 0; }
+.bank-select, .wallet-select { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 12px; }
+.bank-option, .wallet-option {
+    padding: 14px; background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 12px; cursor: pointer; text-align: center; font-weight: 500; color: var(--text); font-size: 13px;
 }
+.bank-option:hover, .wallet-option:hover, .bank-option.selected, .wallet-option.selected {
+    border-color: var(--teal); background: var(--teal-soft); color: var(--teal-deep);
+}
+.bank-option i, .wallet-option i { font-size: 20px; margin-bottom: 6px; display: block; color: var(--teal); }
+.upi-tab-group { display: flex; gap: 8px; margin-bottom: 16px; }
+.upi-tab {
+    flex: 1; padding: 10px 16px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text-2); font-weight: 500; cursor: pointer; text-align: center;
+}
+.upi-tab.active { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-deep); }
+.upi-section { display: none; }
+.upi-section.active { display: block; }
+.upi-apps { margin-top: 16px; padding: 14px; background: var(--surface); border-radius: 12px; border: 1px solid var(--line); }
+.upi-app-info { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--text-2); font-size: 12.5px; }
+.upi-app-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.upi-app-list span { padding: 4px 10px; background: var(--surface-2); border-radius: 999px; font-size: 12px; color: var(--text); }
+.qr-code-container { text-align: center; padding: 20px; }
+.qr-code {
+    width: 220px; height: 220px; margin: 0 auto 16px; background: #fff;
+    border-radius: 14px; border: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px;
+}
+.qr-code i { font-size: 64px; color: var(--teal); }
+.promo-section { margin: 16px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.promo-input { display: flex; gap: 8px; }
+.promo-input input {
+    flex: 1; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text); font-size: 13px;
+}
+.btn-apply {
+    padding: 10px 14px; background: var(--teal); border: 0; border-radius: 10px;
+    color: var(--teal-ink); font-weight: 600; cursor: pointer;
+}
+.promo-success { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 12px; background: var(--teal-soft); border-radius: 8px; color: var(--teal-deep); font-size: 12.5px; }
+.payment-security-info { margin-top: 14px; padding: 10px; background: var(--teal-soft); border-radius: 8px; text-align: center; font-size: 12px; color: var(--teal-deep); }
+.accepted-payments { margin-top: 12px; text-align: center; color: var(--text-3); }
+.payment-icons { display: flex; justify-content: center; gap: 10px; margin-top: 6px; font-size: 26px; }
 
-/* ============================================
-   PREMIUM AI CHATBOT BUBBLE - ATTRACTIVE DESIGN
-   ============================================ */
+.confirmation-content { max-width: 440px !important; text-align: center; padding: 34px !important; }
+.confirmation-icon { font-size: 48px; color: var(--teal); margin-bottom: 18px; }
+.confirmation-buttons { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+
+.faq-container { max-height: 60vh; overflow-y: auto; }
+.faq-search { position: relative; margin-bottom: 18px; }
+.faq-search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-3); }
+.faq-search input { width: 100%; padding: 10px 14px 10px 40px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; color: var(--text); }
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--surface-2); border-radius: 14px; padding: 16px; border: 1px solid var(--line); cursor: pointer; }
+.faq-item:hover { border-color: var(--teal); }
+.faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.faq-answer { color: var(--text-2); font-size: 13.5px; }
+.terms-content, .privacy-content { max-height: 60vh; overflow-y: auto; padding-right: 8px; }
+.terms-section, .privacy-section { margin-bottom: 18px; }
+.terms-section h3, .privacy-section h3 { font-size: 16px; font-weight: 600; color: var(--teal); margin-bottom: 8px; }
+.terms-section p, .privacy-section p { color: var(--text-2); font-size: 13.5px; }
+
+/* Custom Toast Container used by dashboard JS */
+#toastContainer { position: fixed; top: 80px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; max-width: 400px; }
+.toast-notification {
+    background: var(--surface); border-radius: 14px; padding: 14px 18px; min-width: 280px;
+    box-shadow: var(--shadow); border: 1px solid var(--line); display: flex;
+    align-items: center; gap: 12px; pointer-events: all; transform: translateX(120%);
+    opacity: 0; transition: all 0.25s ease; position: relative; overflow: hidden;
+}
+.toast-notification.active { transform: translateX(0); opacity: 1; }
+.toast-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.toast-content { flex: 1; min-width: 0; }
+.toast-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.toast-message { font-size: 12.5px; color: var(--text-2); }
+.toast-close { background: none; border: 0; color: var(--text-3); cursor: pointer; font-size: 15px; padding: 4px; }
+.toast-progress { position: absolute; bottom: 0; left: 0; height: 2px; width: 100%; background: var(--surface-2); }
+.toast-progress-bar { height: 100%; background: var(--teal); width: 100%; transition: width linear; }
+
+/* Chat Widget */
+.chat-widget { position: fixed; bottom: 25px; right: 25px; z-index: 9997; }
 button.chat-bubble {
-    /* Reset */
-    -webkit-appearance: none !important;
-    -moz-appearance: none !important;
-    appearance: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: none !important;
-    outline: none !important;
-    
-    /* Position */
-    position: fixed !important;
-    bottom: 25px !important;
-    right: 25px !important;
-    left: auto !important;
-    z-index: 9998 !important;
-
-    /* Size */
-    width: 58px !important;
-    height: 58px !important;
-    
-    /* Shape */
-    border-radius: 50% !important;
-    
-    /* Background - Modern Gradient */
-    background: #b8941f !important;
-    
-    /* Effects */
-    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4), 
-                0 0 0 0 rgba(102, 126, 234, 0.3) !important;
-    cursor: pointer !important;
-    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
-    
-    /* Animation */
-    animation: float 3s ease-in-out infinite !important;
-    
-    /* Layout */
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow: visible !important;
+    width: 56px; height: 56px; border-radius: 50%; border: 0; padding: 0;
+    background: var(--teal); color: var(--teal-ink); box-shadow: var(--shadow);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    position: relative; transition: transform 0.2s ease, background 0.2s ease;
 }
-
-/* Inner container for icon */
-.chat-bubble-inner {
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    height: 100% !important;
-    z-index: 2 !important;
-}
-
-/* Robot Icon */
-button.chat-bubble i.fa-robot {
-    font-size: 32px !important;
-    color: #ffffff !important;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) !important;
-    animation: bot-blink 4s ease-in-out infinite !important;
-    z-index: 3 !important;
-}
-
-/* Pulse Rings */
-.chat-pulse-ring,
-.chat-pulse-ring-2 {
-    position: absolute !important;
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 50% !important;
-    border: 3px solid rgba(102, 126, 234, 0.6) !important;
-    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite !important;
-    z-index: 1 !important;
-}
-
-.chat-pulse-ring-2 {
-    animation-delay: 1s !important;
-    border-color: rgba(118, 75, 162, 0.6) !important;
-}
-
-/* Hover State */
-button.chat-bubble:hover {
-    transform: scale(1.15) translateY(-5px) !important;
-    box-shadow: 0 15px 50px rgba(102, 126, 234, 0.6), 
-                0 0 0 0 rgba(102, 126, 234, 0.3) !important;
-    animation: none !important;
-}
-
-button.chat-bubble:hover i.fa-robot {
-    animation: bot-wave 0.6s ease-in-out !important;
-}
-
-button.chat-bubble:hover .chat-pulse-ring,
-button.chat-bubble:hover .chat-pulse-ring-2 {
-    animation: pulse-ring-fast 1s cubic-bezier(0.215, 0.61, 0.355, 1) infinite !important;
-}
-
-/* Active State */
-button.chat-bubble:active {
-    transform: scale(1.05) !important;
-}
-
-/* Focus State */
-button.chat-bubble:focus {
-    outline: none !important;
-    box-shadow: 0 15px 50px rgba(102, 126, 234, 0.6), 
-                0 0 0 4px rgba(102, 126, 234, 0.2) !important;
-}
-
-/* Badge - New Messages Indicator */
+button.chat-bubble:hover { transform: scale(1.06); background: var(--teal-deep); }
+button.chat-bubble i.fa-robot { font-size: 24px; color: var(--teal-ink); }
+.chat-bubble-inner { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; }
+.chat-pulse-ring, .chat-pulse-ring-2 { display: none; }
 button.chat-bubble .chat-badge {
-    position: absolute !important;
-    top: -5px !important;
-    left: -5px !important;
-    width: 28px !important;
-    height: 28px !important;
-    background: linear-gradient(135deg, #ff6b6b, #ee5a6f) !important;
-    border-radius: 50% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-    color: white !important;
-    border: 3px solid #ffffff !important;
-    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.5) !important;
-    animation: badge-pop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
-    z-index: 4 !important;
+    position: absolute; top: -4px; left: -4px; width: 22px; height: 22px;
+    background: var(--bad); border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 11px; font-weight: 700; color: #fff; border: 2px solid var(--surface);
 }
-
-/* ============================================
-   ANIMATIONS
-   ============================================ */
-
-/* Floating animation */
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
+.chat-window {
+    position: fixed; bottom: 92px; right: 25px; width: 370px; max-width: calc(100vw - 32px);
+    height: 520px; max-height: calc(100vh - 130px); background: var(--surface);
+    border-radius: 20px; box-shadow: 0 24px 60px -16px rgba(30, 15, 5, 0.35);
+    border: 1px solid var(--line); display: none; flex-direction: column; overflow: hidden; z-index: 9998;
 }
-
-/* Pulse ring animation */
-@keyframes pulse-ring {
-    0% {
-        transform: scale(0.8);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(1.4);
-        opacity: 0;
-    }
+.chat-window.active { display: flex; }
+.chat-window.active ~ .chat-bubble { opacity: 0; pointer-events: none; }
+.chat-header {
+    background: var(--teal); padding: 16px 18px; display: flex;
+    justify-content: space-between; align-items: center; color: var(--teal-ink);
 }
-
-/* Fast pulse ring */
-@keyframes pulse-ring-fast {
-    0% {
-        transform: scale(0.8);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(1.3);
-        opacity: 0;
-    }
+.chat-header-info { display: flex; align-items: center; gap: 10px; }
+.chat-header h4 { font-size: 15px; font-weight: 600; margin: 0; color: var(--teal-ink); }
+.chat-status { font-size: 12px; display: flex; align-items: center; gap: 5px; opacity: 0.9; }
+.status-dot { width: 7px; height: 7px; background: #7AD0C6; border-radius: 50%; }
+.chat-close-btn {
+    background: color-mix(in srgb, var(--teal-ink) 15%, transparent); border: 0;
+    color: var(--teal-ink); width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
-
-/* Robot blink animation */
-@keyframes bot-blink {
-    0%, 48%, 52%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.7;
-    }
+.chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.chat-message { display: flex; gap: 10px; align-items: flex-start; }
+.chat-message.user { flex-direction: row-reverse; }
+.message-avatar {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--teal-soft);
+    display: flex; align-items: center; justify-content: center; color: var(--teal); flex-shrink: 0; font-size: 13px;
 }
-
-/* Robot wave animation */
-@keyframes bot-wave {
-    0%, 100% {
-        transform: rotate(0deg);
-    }
-    25% {
-        transform: rotate(-15deg);
-    }
-    75% {
-        transform: rotate(15deg);
-    }
+.message-content { max-width: 75%; }
+.message-content p {
+    padding: 10px 14px; background: var(--surface-2); border-radius: 14px;
+    margin-bottom: 4px; font-size: 13.5px; line-height: 1.45; color: var(--text);
 }
-
-/* Badge pop animation */
-@keyframes badge-pop {
-    0% {
-        transform: scale(0);
-        opacity: 0;
-    }
-    50% {
-        transform: scale(1.2);
-    }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
+.chat-message.user .message-content p { background: var(--teal); color: var(--teal-ink); }
+.message-time { font-size: 11px; color: var(--text-3); }
+.chat-suggestions { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.suggestion-btn, .inline-suggestion-btn {
+    text-align: left; padding: 8px 12px; background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 12px; color: var(--text);
+    font-size: 12.5px; cursor: pointer; transition: border-color 0.15s;
 }
-
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
-@media (max-width: 768px) {
-    button.chat-bubble {
-        width: 65px !important;
-        height: 65px !important;
-        bottom: 20px !important;
-        right: 20px !important;
-        left: auto !important;
-    }
-    
-    button.chat-bubble i.fa-robot {
-        font-size: 30px !important;
-    }
-    
-    button.chat-bubble .chat-badge {
-        width: 24px !important;
-        height: 24px !important;
-        font-size: 11px !important;
-    }
+.suggestion-btn:hover, .inline-suggestion-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+.chat-input { padding: 12px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
+.chat-input input {
+    flex: 1; padding: 10px 14px; background: var(--surface-2); border: 1px solid transparent;
+    border-radius: 999px; color: var(--text); font-size: 13.5px; outline: none;
 }
-
-@media (max-width: 480px) {
-    button.chat-bubble {
-        width: 60px !important;
-        height: 60px !important;
-        bottom: 15px !important;
-        right: 15px !important;
-    }
-    
-    button.chat-bubble i.fa-robot {
-        font-size: 28px !important;
-    }
+.chat-input input:focus { background: var(--surface); border-color: var(--teal); }
+.chat-input button {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--teal);
+    border: 0; color: var(--teal-ink); cursor: pointer; flex-shrink: 0;
 }
-
-/* Hide bubble when chat is open */
-.chat-window.active ~ .chat-bubble {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transform: scale(0.5) !important;
-}
-
 </style>
 {% endblock %}
 
@@ -3842,447 +427,160 @@ button.chat-bubble .chat-badge {
     </div>
 
     <!-- Main Content Area -->
-    <div id="main-content" class="dashboard-container">
-        <!-- Decorative Pattern -->
-        <div class="arabesque-pattern" aria-hidden="true"></div>
-        
-        <!-- Luxury Welcome Header Card -->
-        <!-- Hotel Serenity 5-Star Identity Header per Reference 5 -->
-        <header class="dashboard-header nh-card mb-4" style="padding: 24px 28px; position: relative; overflow: hidden; background: #111e30; border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 18px; box-shadow: 0 12px 35px rgba(0,0,0,0.4);">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
-                <div>
-                    <!-- 5 Golden Stars per Reference 5 -->
-                    <div class="d-flex align-items-center gap-1 mb-1" style="color: var(--primary-color); font-size: 13px;">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h1 class="m-0" style="font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; color: var(--text-bright);">
-                        Nur-e-Haya Grand Luxury Palace
-                    </h1>
-                    <p class="m-0 mt-1" style="color: var(--text-secondary); font-size: 12.5px;">
-                        <i class="fas fa-map-marker-alt text-warning me-1"></i> 2875 Mountain Ridge Road, Aspen District &bull; Palace Wing
-                    </p>
-                </div>
-
-                <!-- Right Actions & User Pill per Reference 5 -->
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <div class="d-flex align-items-center gap-2 px-3 py-1 rounded-pill me-2" style="background: rgba(16, 28, 46, 0.9); border: 1px solid rgba(212, 175, 55, 0.25);">
-                        <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--primary-color); color: #0b1320; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">
-                            {{ (user_name or 'E')[0] | upper }}
-                        </div>
-                        <div style="font-size: 12px; line-height: 1.2;">
-                            <div style="color: #fff9e6; font-weight: 600;">{{ user_name or 'Esther Howard' }}</div>
-                            <div style="color: var(--text-secondary); font-size: 10px;">{{ user_email or 'esther@nurehaya.luxury' }}</div>
-                        </div>
-                    </div>
-
-                    <button class="btn btn-gold btn-sm px-3 py-2" onclick="showNewBooking()" aria-label="Create new booking" style="border-radius: 999px; font-weight: 700;">
-                        <i class="fas fa-plus-circle me-1"></i> New Booking
-                    </button>
-                    <a href="/menu" class="btn btn-secondary-glass btn-sm px-3 py-2" style="border-radius: 999px;">
-                        <i class="fas fa-utensils me-1"></i> Order Food
-                    </a>
-                    {% if user_email == 'test1@gmail.com' %}
-                    <button class="btn btn-secondary-glass btn-sm px-3 py-2" onclick="window.location.href='/admin/newsletter'" style="border-radius: 999px;">
-                        <i class="fas fa-envelope-open-text me-1"></i> Newsletter
-                    </button>
-                    {% endif %}
-                    <button class="btn btn-secondary-glass btn-sm px-3 py-2" onclick="showSupport()" style="border-radius: 999px;">
-                        <i class="fas fa-headset me-1"></i> Support
-                    </button>
-                    {% if user_email == 'test1@gmail.com' %}
-                    <button class="btn btn-secondary-glass btn-sm px-3 py-2" onclick="downloadReport()" style="border-radius: 999px;">
-                        <i class="fas fa-download me-1"></i> Report
-                    </button>
-                    {% endif %}
-                </div>
+        <div id="main-content" class="dashboard-container">
+        <div class="q-head">
+            <div>
+                <div class="q-crumb">{{ (user_email or '') }}</div>
+                <h1><span id="qGreet">Welcome</span>, {{ ((user_name or 'Guest').split(' ')[0]) }}.</h1><script>(function(){var h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',e=document.getElementById('qGreet');if(e)e.textContent=g;})();</script>
+                <p>Everything for your stay, in one place.</p>
             </div>
-
-            <!-- Check-in Guests Horizontal Pill Stream per Reference 5 -->
-            <div class="mt-4 pt-3 border-top" style="border-color: rgba(212, 175, 55, 0.15) !important;">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                    <span style="font-size: 12px; font-weight: 700; color: var(--text-bright); text-transform: uppercase; letter-spacing: 0.5px;">Check-in Guests</span>
-                    <span class="badge rounded-pill" style="background: rgba(255, 107, 107, 0.2); color: #ff6b6b; border: 1px solid rgba(255, 107, 107, 0.4); font-size: 10px;">12 min</span>
-                </div>
-                <div class="d-flex align-items-center gap-2 overflow-auto pb-1" style="white-space: nowrap;">
-                    <div class="serenity-guest-chip">
-                        <div class="guest-avatar-mini" style="background: #3b82f6;">SP</div>
-                        <span>Serhii Poraiko</span>
-                        <span class="room-tag">#26-028</span>
-                    </div>
-                    <div class="serenity-guest-chip">
-                        <div class="guest-avatar-mini" style="background: #10b981;">AR</div>
-                        <span>Alena Rostova</span>
-                        <span class="room-tag">#14-102</span>
-                    </div>
-                    <div class="serenity-guest-chip">
-                        <div class="guest-avatar-mini" style="background: #8b5cf6;">AS</div>
-                        <span>Arthur Sterling</span>
-                        <span class="room-tag">#02-005</span>
-                    </div>
-                    <div class="serenity-guest-chip">
-                        <div class="guest-avatar-mini" style="background: #f59e0b;">SC</div>
-                        <span>Sophia Chen</span>
-                        <span class="room-tag">#08-019</span>
-                    </div>
-                    <div class="serenity-guest-chip">
-                        <div class="guest-avatar-mini" style="background: #ec4899;">EP</div>
-                        <span>Elena Petrova</span>
-                        <span class="room-tag">#21-044</span>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- Center Resort Visual & Floating Guest Card per Reference 5 -->
-        <div class="nh-card mb-4 p-4 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(16, 28, 46, 0.95), rgba(11, 19, 32, 0.98)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=80') center/cover; border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 18px; min-height: 220px;">
-            <div class="row align-items-center">
-                <div class="col-12 col-md-7">
-                    <span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--primary-color); font-weight: 700;">Active Residence Protocol</span>
-                    <h2 style="font-family: 'Cinzel', serif; font-size: 26px; color: var(--text-bright); margin: 6px 0 10px;">Executive Sanctuary Management</h2>
-                    <p style="color: #c4baa7; font-size: 13.5px; max-width: 480px; margin-bottom: 16px;">
-                        Real-time telemetry of checked-in residents, butler requests, and scheduled departures.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2">
-                        <span class="serenity-filter-tag active"><i class="fas fa-search me-1"></i> Reservation &times;</span>
-                        <span class="serenity-filter-tag active"><i class="fas fa-bed me-1"></i> Occupancy &times;</span>
-                        <span class="serenity-filter-tag active"><i class="fas fa-user-friends me-1"></i> Guest &times;</span>
-                    </div>
-                </div>
-                <!-- Floating Glass Card per Reference 5 -->
-                <div class="col-12 col-md-5 mt-3 mt-md-0 d-flex justify-content-md-end">
-                    <div class="serenity-floating-card p-3">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <div class="guest-avatar-mini" style="background: #d4af37; color: #0b1320; font-weight: bold;">AM</div>
-                            <div>
-                                <div style="font-size: 13px; font-weight: 700; color: #fff9e6;">Arlene McCoy</div>
-                                <div style="font-size: 10.5px; color: var(--primary-color);">N&deg;23 &bull; 2nd floor</div>
-                            </div>
-                        </div>
-                        <div class="d-flex flex-column gap-1 mb-2" style="font-size: 11px; color: #c4baa7;">
-                            <div><i class="fas fa-circle text-warning me-1" style="font-size: 7px;"></i> Restaurant reservation</div>
-                            <div><i class="fas fa-circle text-warning me-1" style="font-size: 7px;"></i> Spa &amp; thermal reservation</div>
-                            <div><i class="fas fa-circle text-warning me-1" style="font-size: 7px;"></i> Royal golf club pass</div>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: rgba(212,175,55,0.2) !important; font-size: 11.5px;">
-                            <span class="text-secondary">12:30 Checkout Protocol</span>
-                            <span class="badge bg-secondary rounded-pill px-2">Active</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary" onclick="showNewBooking()" aria-label="Create new booking"><i class="fas fa-plus"></i> New booking</button>
+                {% if user_email == 'test1@gmail.com' %}
+                <button class="btn" onclick="window.location.href='/admin/newsletter'"><i class="fas fa-envelope-open-text"></i> Newsletter</button>
+                <button class="btn" onclick="downloadReport()"><i class="fas fa-download"></i> Report</button>
+                {% endif %}
             </div>
         </div>
 
-
-        <div>
-            <!-- Active Room & Table Indicators -->
-            <div id="dashboardActiveStaySection" style="margin-bottom: 25px;">
-                <div class="row g-3" id="dashboardActiveStayRow">
+        <!-- Active stay & dining (JS refreshes #dashboardActiveStayRow from /api/user/active-stay-dining) -->
+        <div id="dashboardActiveStaySection" class="mb-4">
+            <div class="d-flex flex-column gap-3" id="dashboardActiveStayRow">
+                {% if active_room or active_dining %}
                     {% if active_room %}
-                    <div class="{% if active_dining %}col-md-6{% else %}col-12{% endif %}" id="dashActiveRoomCol">
-                        <div class="nh-card p-3 p-md-4" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(16, 28, 46, 0.95) 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-top: 2px solid #d4af37; border-radius: 16px; box-shadow: var(--card-shadow); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-                            <div class="d-flex align-items-center gap-3">
-                                <div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(212, 175, 55, 0.2); border: 1px solid rgba(212, 175, 55, 0.5); display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--primary-color); flex-shrink: 0; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);">
-                                    <i class="fas fa-bed"></i>
-                                </div>
-                                <div>
-                                    <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary-color); font-weight: 700;">Reserved &amp; Paid Accommodation</div>
-                                    <h3 style="margin: 2px 0 0 0; font-size: 1.35rem; font-weight: 800; color: #ffffff; font-family: 'Cinzel', serif;">Room {{ active_room.room_number }}</h3>
-                                    <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px;">
-                                        Booking #{{ active_room.booking_no or 'Confirmed' }} &bull; Status: <span class="badge" style="background: rgba(46, 229, 157, 0.2); color: #2ee59d; border: 1px solid rgba(46, 229, 157, 0.4); font-size: 0.68rem; padding: 3px 8px; border-radius: 20px;">{{ (active_room.status or 'Paid') | upper }}</span>
-                                    </div>
-                                </div>
+                    <div id="dashActiveRoomCol">
+                        <div class="q-hero-card">
+                            <div class="q-hero-body">
+                                <div><div class="q-over">Your stay · {{ (active_room.status or 'confirmed')|capitalize }}</div>
+                                <h2>Room {{ active_room.room_number }}</h2>
+                                <div class="text-secondary mt-2">Booking #{{ active_room.booking_no or 'Confirmed' }}</div></div>
+                                <div class="d-flex gap-2 flex-wrap"><a href="/my-bookings" class="btn btn-primary"><i class="fas fa-key"></i> Open digital key</a><a href="/menu" class="btn"><i class="fas fa-utensils"></i> Order food</a></div>
                             </div>
-                            <a href="/my-bookings" class="btn btn-gold btn-sm px-3 py-2" style="font-size: 0.78rem; text-decoration: none; border-radius: 20px;">
-                                <i class="fas fa-key me-1"></i> Key &amp; Stay
-                            </a>
+                            <div class="q-hero-photo" style="background-image:url('{{ url_for('static', filename='images/luxury-room.jpg') }}')"></div>
                         </div>
                     </div>
                     {% endif %}
-
                     {% if active_dining %}
-                    <div class="{% if active_room %}col-md-6{% else %}col-12{% endif %}" id="dashActiveTableCol">
-                        <div class="nh-card p-3 p-md-4" style="background: linear-gradient(135deg, rgba(66, 133, 244, 0.15) 0%, rgba(16, 28, 46, 0.95) 100%); border: 1px solid rgba(66, 133, 244, 0.4); border-top: 2px solid #4285f4; border-radius: 16px; box-shadow: var(--card-shadow); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
-                            <div class="d-flex align-items-center gap-3">
-                                <div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(66, 133, 244, 0.2); border: 1px solid rgba(66, 133, 244, 0.5); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #4285f4; flex-shrink: 0; box-shadow: 0 4px 15px rgba(66, 133, 244, 0.25);">
-                                    <i class="fas fa-chair"></i>
-                                </div>
-                                <div>
-                                    <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: #4285f4; font-weight: 700;">Dining Reservation &amp; Order</div>
-                                    <h3 style="margin: 2px 0 0 0; font-size: 1.35rem; font-weight: 800; color: #ffffff; font-family: 'Cinzel', serif;">Table {{ active_dining.table_number }}</h3>
-                                    <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px;">
-                                        Order #{{ active_dining.order_no or 'Active' }} &bull; Status: <span class="badge" style="background: rgba(66, 133, 244, 0.2); color: #8ab4f8; border: 1px solid rgba(66, 133, 244, 0.4); font-size: 0.68rem; padding: 3px 8px; border-radius: 20px;">{{ (active_dining.status or 'In-Kitchen') | upper }}</span>
-                                        {% if active_dining.payment_status in ['paid', 'completed'] or active_dining.status == 'paid' %}
-                                        <span class="badge ms-1" style="background: rgba(46, 229, 157, 0.2); color: #2ee59d; border: 1px solid rgba(46, 229, 157, 0.4); font-size: 0.68rem; padding: 3px 8px; border-radius: 20px;">PAID</span>
-                                        {% else %}
-                                        <span class="badge ms-1" style="background: rgba(251, 188, 5, 0.2); color: #fbbc05; border: 1px solid rgba(251, 188, 5, 0.4); font-size: 0.68rem; padding: 3px 8px; border-radius: 20px;">PAYMENT PENDING</span>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="d-flex gap-2 align-items-center">
-                                <button type="button" onclick="openGuestOrderModal('{{ active_dining.order_no or active_dining.id or 'active' }}')" class="btn btn-secondary-glass btn-sm px-3 py-2" style="font-size: 0.78rem; border-radius: 20px;">
-                                    <i class="fas fa-utensils me-1"></i> View Order
-                                </button>
+                    <div id="dashActiveTableCol">
+                        <div class="q-card tint d-flex align-items-center justify-content-between flex-wrap gap-3">
+                            <div><div class="q-over" style="margin-bottom:6px">Dining · {{ (active_dining.status or 'in kitchen')|replace('_',' ')|capitalize }}</div>
+                                <div class="xl" style="font-size:24px;font-weight:600;letter-spacing:-.03em">Table {{ active_dining.table_number }}</div>
+                                <div class="text-secondary mt-1">Order #{{ active_dining.order_no or 'Active' }}
+                                {% if active_dining.payment_status in ['paid', 'completed'] or active_dining.status == 'paid' %}<span class="q-pill ok ms-2">Paid</span>{% else %}<span class="q-pill warn ms-2">Payment pending</span>{% endif %}</div></div>
+                            <div class="d-flex gap-2">
+                                <button type="button" onclick="openGuestOrderModal('{{ active_dining.order_no or active_dining.id or 'active' }}')" class="btn">View order</button>
                                 {% if active_dining.payment_status not in ['paid', 'completed'] and active_dining.status != 'paid' %}
-                                <button type="button" onclick="payDiningOrder('{{ active_dining.order_no or active_dining.id or 'active' }}')" class="btn btn-gold btn-sm px-3 py-2" style="font-size: 0.78rem; border-radius: 20px;">
-                                    <i class="fas fa-credit-card me-1"></i> Pay Now
-                                </button>
+                                <button type="button" onclick="payDiningOrder('{{ active_dining.order_no or active_dining.id or 'active' }}')" class="btn btn-primary"><i class="fas fa-credit-card"></i> Pay now</button>
                                 {% endif %}
                             </div>
                         </div>
                     </div>
                     {% endif %}
-                </div>
+                {% else %}
+                    <div class="q-hero-card">
+                        <div class="q-hero-body">
+                            <div><div class="q-over">Plan your stay</div><h2>Where to next?</h2><div class="text-secondary mt-2">Rooms from ₹3,800 a night. Your key lives on your phone.</div></div>
+                            <div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" onclick="showNewBooking()">Reserve a room</button><a href="/rooms" class="btn">Browse rooms</a></div>
+                        </div>
+                        <div class="q-hero-photo" style="background-image:url('{{ url_for('static', filename='images/luxury-room.jpg') }}')"></div>
+                    </div>
+                {% endif %}
             </div>
+        </div>
 
-            <!-- 4 Hotel Serenity Visual Gauges & Equalizer Metric Cards per Reference 5 -->
-            <section class="stats-grid mb-4" id="statsGrid" aria-label="Booking statistics">
-                <!-- Gauge 1: Guest (Speedometer Arc Gauge) -->
-                <article class="stat-card p-3">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="stat-label">Guest</span>
-                        <i class="fas fa-external-link-alt text-secondary" style="font-size: 11px;"></i>
-                    </div>
-                    <div class="d-flex align-items-baseline gap-2 mb-2">
-                        <div class="stat-value m-0" id="totalBookings">527</div>
-                        <span style="font-size: 11px; color: #2ee59d; font-weight: 600;">+18% / Than last month</span>
-                    </div>
+        <!-- Quick actions -->
+        <div class="q-quick mb-4">
+            <a href="/menu"><i class="fas fa-utensils"></i><b>Dining</b><span>Order to your room</span></a>
+            <a href="/facilities"><i class="fas fa-spa"></i><b>Spa &amp; wellness</b><span>Book a treatment</span></a>
+            <a href="/services/request"><i class="fas fa-shirt"></i><b>Services</b><span>Laundry, housekeeping</span></a>
+            <a href="/support"><i class="fas fa-bell-concierge"></i><b>Concierge</b><span>Cabs, tours, tickets</span></a>
+        </div>
 
-                    <!-- Semi-circular Speedometer SVG Arc -->
-                    <div style="height: 70px; position: relative;" class="my-1">
-                        <svg viewBox="0 0 160 85" class="w-100 h-100">
-                            <!-- Background Arc -->
-                            <path d="M 15 80 A 65 65 0 0 1 145 80" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12" stroke-linecap="round" />
-                            <!-- Active Arc (Red/Gold glow) -->
-                            <path d="M 15 80 A 65 65 0 0 1 115 28" fill="none" stroke="#ff6b6b" stroke-width="12" stroke-linecap="round" />
-                        </svg>
-                        <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); text-align: center;">
-                            <div style="font-size: 9px; color: var(--text-secondary); text-transform: uppercase;">Standard</div>
-                            <strong style="font-size: 14px; color: #fff9e6;">110</strong>
-                        </div>
-                    </div>
-                    <div class="d-flex justify-content-around text-secondary pt-2 border-top" style="border-color: rgba(212,175,55,0.1) !important; font-size: 10px;">
-                        <span>&bull; Standard</span><span>&bull; Enhanced</span><span>&bull; Luxury</span>
-                    </div>
-                </article>
+        <!-- Happening now + account summary (the four ids below are filled by the existing JS) -->
+        <section class="row g-4 mb-4" id="statsGrid" aria-label="Your activity and account">
+            <div class="col-lg-8"><div class="q-card h-100">
+                <div class="ch-row"><h3>Happening now</h3><a href="/my-bookings" class="btn btn-sm">All bookings</a></div>
+                <div class="q-tl">
+                    {% if active_dining %}<div class="on"><i></i><div><b>Dining order #{{ active_dining.order_no or 'Active' }}</b><small>{{ (active_dining.status or 'in kitchen')|replace('_',' ')|capitalize }} · Table {{ active_dining.table_number }}</small></div></div>{% endif %}
+                    {% if active_room %}<div class="on"><i></i><div><b>Room {{ active_room.room_number }}</b><small>{{ (active_room.status or 'confirmed')|capitalize }} · Booking #{{ active_room.booking_no or 'Confirmed' }}</small></div></div>{% endif %}
+                    {% if not active_room and not active_dining %}<div><i></i><div><b>Nothing scheduled</b><small>Your stay, orders and treatments will appear here.</small></div></div>{% endif %}
+                    <div><i></i><div><b>Need anything?</b><small><a href="/services/request">Request a service</a> or <a href="/support">message the concierge</a></small></div></div>
+                </div>
+            </div></div>
+            <div class="col-lg-4"><div class="q-card h-100">
+                <div class="ch-row"><h3>Your account</h3></div>
+                <div class="q-big num" id="totalSpent">₹0</div>
+                <div class="text-secondary small mb-3">Spent on rooms, dining and spa</div>
+                <div class="q-kv"><span>Bookings</span><b class="num" id="totalBookings">0</b></div>
+                <div class="q-kv"><span>Active stays</span><b class="num" id="activeBookings">0</b></div>
+                <div class="q-kv"><span>Loyalty points</span><b class="num" id="loyaltyPoints">0</b></div>
+                <a href="/crm/loyalty" class="btn btn-sm mt-3">View rewards</a>
+            </div></div>
+        </section>
 
-                <!-- Gauge 2: Reservation Type (Vertical Equalizer Sliders) -->
-                <article class="stat-card p-3">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="stat-label">Reservation Type</span>
-                        <i class="fas fa-external-link-alt text-secondary" style="font-size: 11px;"></i>
+        <!-- Main Content Area -->
+        <div id="mainContent">
+            <section id="dashboardView">
+                <div class="section-header">
+                    <h2 class="section-title">Recent bookings</h2>
+                    <div class="section-actions">
+                        <button class="btn-icon" onclick="refreshBookings()" aria-label="Refresh bookings"><i class="fas fa-rotate"></i></button>
+                        <button class="btn-icon" onclick="exportBookings()" aria-label="Export bookings"><i class="fas fa-file-export"></i></button>
                     </div>
-                    <div class="d-flex align-items-baseline gap-2 mb-2">
-                        <div class="stat-value m-0" id="activeBookings">64</div>
-                        <span style="font-size: 11px; color: #2ee59d; font-weight: 600;">+24% / Than last month</span>
-                    </div>
-
-                    <!-- 8 Equalizer Vertical Slider Bars per Reference 5 -->
-                    <div class="d-flex justify-content-between align-items-end my-2 px-1" style="height: 65px;">
-                        <div class="serenity-eq-bar"><div class="eq-pill" style="height: 40%;"></div></div>
-                        <div class="serenity-eq-bar"><div class="eq-pill" style="height: 65%;"></div></div>
-                        <div class="serenity-eq-bar"><div class="eq-pill" style="height: 90%;"></div></div>
-                        <div class="serenity-eq-bar"><div class="eq-pill" style="height: 50%;"></div></div>
-                        <div class="serenity-eq-bar"><div class="eq-pill" style="height: 80%;"></div></div>
-                        <div class="serenity-eq-bar"><div class="eq-pill" style="height: 45%;"></div></div>
-                        <div class="serenity-eq-bar"><div class="eq-pill" style="height: 70%;"></div></div>
-                        <div class="serenity-eq-bar"><div class="eq-pill" style="height: 60%;"></div></div>
-                    </div>
-                    <div class="d-flex justify-content-between text-secondary pt-1 border-top" style="border-color: rgba(212,175,55,0.1) !important; font-size: 9px;">
-                        <span>6AM</span><span>9AM</span><span>12PM</span><span>3PM</span><span>6PM</span>
-                    </div>
-                </article>
-
-                <!-- Gauge 3: Occupancy & Profit Pill -->
-                <article class="stat-card p-3">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="stat-label">Occupancy &amp; Revenue</span>
-                        <i class="fas fa-external-link-alt text-secondary" style="font-size: 11px;"></i>
-                    </div>
-                    <div class="d-flex align-items-baseline gap-2 mb-2">
-                        <div class="stat-value m-0">73%</div>
-                        <span style="font-size: 11px; color: #2ee59d; font-weight: 600;">+9% / Than last month</span>
-                    </div>
-
-                    <!-- Rounded Profit Capsule per Reference 5 -->
-                    <div class="p-2 rounded-pill text-center my-2" style="background: rgba(255, 107, 107, 0.12); border: 2px solid rgba(255, 107, 107, 0.6);">
-                        <div style="font-size: 9.5px; color: var(--text-secondary); text-transform: uppercase;">Daily Profit / Spent</div>
-                        <div style="font-size: 15px; font-weight: 800; color: #fff9e6;" id="totalSpent">₹1,51,526</div>
-                    </div>
-                    <div class="d-flex justify-content-around text-secondary pt-1 border-top" style="border-color: rgba(212,175,55,0.1) !important; font-size: 10px;">
-                        <span><i class="fas fa-square text-danger me-1"></i> Hotel</span>
-                        <span><i class="fas fa-square text-warning me-1"></i> Restaurant</span>
-                        <span><i class="fas fa-square text-info me-1"></i> Spa</span>
-                    </div>
-                </article>
-
-                <!-- Gauge 4: Housekeeping & Turnaround Timer Arc -->
-                <article class="stat-card p-3">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="stat-label">Housekeeping / Turnaround</span>
-                        <i class="fas fa-external-link-alt text-secondary" style="font-size: 11px;"></i>
-                    </div>
-                    <div class="d-flex align-items-baseline gap-2 mb-2">
-                        <div class="stat-value m-0" id="loyaltyPoints">30</div>
-                        <span style="font-size: 11px; color: #2ee59d; font-weight: 600;">12:12 / The last cleaning</span>
-                    </div>
-
-                    <!-- Semi-circular arc gauge timer with 5m, 10m, 15m notches per Reference 5 -->
-                    <div style="height: 70px; position: relative;" class="my-1">
-                        <svg viewBox="0 0 160 85" class="w-100 h-100">
-                            <!-- Arc notches -->
-                            <path d="M 15 80 A 65 65 0 0 1 145 80" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4" stroke-dasharray="3, 3" />
-                            <!-- Active Arc -->
-                            <path d="M 15 80 A 65 65 0 0 1 130 50" fill="none" stroke="#ff7675" stroke-width="6" stroke-linecap="round" />
-                        </svg>
-                        <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); text-align: center;">
-                            <div style="font-size: 9px; color: var(--text-secondary); text-transform: uppercase;">Timer</div>
-                            <strong style="font-size: 13px; color: #fff9e6;">12:12 min</strong>
-                        </div>
-                    </div>
-                    <div class="d-flex justify-content-between text-secondary pt-2 border-top" style="border-color: rgba(212,175,55,0.1) !important; font-size: 9px;">
-                        <span>5 min</span><span>10 min</span><span>15 min</span>
-                    </div>
-                </article>
+                </div>
+                <div id="recentBookings" class="q-bklist"></div>
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-calendar-xmark"></i>
+                    <h3>No bookings yet</h3>
+                    <p>Start your stay by creating your first booking.</p>
+                    <button class="btn btn-primary" onclick="showNewBooking()"><i class="fas fa-plus"></i> Create booking</button>
+                </div>
             </section>
 
-            <!-- Main Content Area -->
-            <div id="mainContent">
-                <!-- Dashboard View -->
-                <section id="dashboardView">
-                    <div class="section-header">
-                        <h2 class="section-title">RECENT BOOKINGS</h2>
-                        <div class="section-actions">
-                            <button class="btn-icon" onclick="refreshBookings()" aria-label="Refresh bookings">
-                                <i class="fas fa-sync-alt"></i>
-                            </button>
-                            <button class="btn-icon" onclick="exportBookings()" aria-label="Export bookings">
-                                <i class="fas fa-file-export"></i>
-                            </button>
-                        </div>
+            <section id="bookingsView" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">My bookings</h2>
+                    <div class="view-options">
+                        <button class="view-btn active" onclick="setView('grid')" aria-label="Grid view"><i class="fas fa-table-cells"></i></button>
+                        <button class="view-btn" onclick="setView('list')" aria-label="List view"><i class="fas fa-list"></i></button>
                     </div>
-                    <div id="recentBookings">
-                        <!-- Bookings will be loaded here -->
+                </div>
+                <div class="search-filter-bar">
+                    <div class="search-box"><i class="fas fa-magnifying-glass"></i><input type="text" placeholder="Search bookings" id="bookingSearch" onkeyup="searchBookings()"></div>
+                    <div class="filter-options">
+                        <select id="sortBy" onchange="sortBookings()" class="form-select">
+                            <option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option>
+                            <option value="price-desc">Highest price</option><option value="price-asc">Lowest price</option>
+                        </select>
                     </div>
-                    
-                    <!-- Empty State -->
-                    <div id="emptyState" class="empty-state" style="display: none;">
-                        <i class="fas fa-calendar-times"></i>
-                        <h3>No Bookings Yet</h3>
-                        <p>Start your luxury experience by creating your first booking</p>
-                        <button class="btn btn-primary" onclick="showNewBooking()">
-                            <i class="fas fa-plus-circle"></i> CREATE BOOKING
-                        </button>
-                    </div>
-                </section>
+                </div>
+                <div class="tabs" role="tablist">
+                    <button class="tab active" role="tab" aria-selected="true" onclick="filterBookings('all')">All</button>
+                    <button class="tab" role="tab" aria-selected="false" onclick="filterBookings('upcoming')">Upcoming</button>
+                    <button class="tab" role="tab" aria-selected="false" onclick="filterBookings('confirmed')">Active</button>
+                    <button class="tab" role="tab" aria-selected="false" onclick="filterBookings('completed')">Completed</button>
+                    <button class="tab" role="tab" aria-selected="false" onclick="filterBookings('cancelled')">Cancelled</button>
+                </div>
+                <div id="bookingsList" class="q-bklist" role="region" aria-live="polite"></div>
+            </section>
 
-                <!-- Bookings View -->
-                <section id="bookingsView" style="display: none;">
-                    <div class="section-header">
-                        <h2 class="section-title">MY BOOKINGS</h2>
-                        <div class="view-options">
-                            <button class="view-btn active" onclick="setView('grid')" aria-label="Grid view">
-                                <i class="fas fa-th"></i>
-                            </button>
-                            <button class="view-btn" onclick="setView('list')" aria-label="List view">
-                                <i class="fas fa-list"></i>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Search and Filter -->
-                    <div class="search-filter-bar">
-                        <div class="search-box">
-                            <i class="fas fa-search"></i>
-                            <input type="text" placeholder="Search bookings..." id="bookingSearch" onkeyup="searchBookings()">
-                        </div>
-                        <div class="filter-options">
-                            <select id="sortBy" onchange="sortBookings()" class="form-control">
-                                <option value="date-desc">Newest First</option>
-                                <option value="date-asc">Oldest First</option>
-                                <option value="price-desc">Highest Price</option>
-                                <option value="price-asc">Lowest Price</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="tabs" role="tablist">
-                        <button class="tab active" role="tab" aria-selected="true" onclick="filterBookings('all')">
-                            ALL BOOKINGS
-                        </button>
-                        <button class="tab" role="tab" aria-selected="false" onclick="filterBookings('upcoming')">
-                            UPCOMING
-                        </button>
-                        <button class="tab" role="tab" aria-selected="false" onclick="filterBookings('confirmed')">
-                            ACTIVE
-                        </button>
-                        <button class="tab" role="tab" aria-selected="false" onclick="filterBookings('completed')">
-                            COMPLETED
-                        </button>
-                        <button class="tab" role="tab" aria-selected="false" onclick="filterBookings('cancelled')">
-                            CANCELLED
-                        </button>
-                    </div>
-                    <div id="bookingsList" role="region" aria-live="polite"></div>
-                </section>
-
-                <!-- Support View -->
-                <section id="supportView" style="display: none;">
-                    <div class="section-header">
-                        <h2 class="section-title">CUSTOMER SUPPORT</h2>
-                    </div>
-                    
-                    <div class="support-grid">
-                        <div class="support-card">
-                            <i class="fas fa-phone-alt"></i>
-                            <h3>Call Us</h3>
-                            <p>24/7 Customer Support</p>
-                            <a href="+91 8010572845" class="btn btn-primary">+91 8010572845</a>
-                        </div>
-                        
-                        <div class="support-card">
-                            <i class="fas fa-envelope"></i>
-                            <h3>Email Us</h3>
-                            <p>We'll respond within 24 hours</p>
-                            <a href="afjalansari29162@gmail.com" class="btn btn-primary">support@nur-e-haya.com</a>
-                        </div>
-                        
-                        <div class="support-card">
-                            <i class="fas fa-comments"></i>
-                            <h3>Live Chat</h3>
-                            <p>Chat with our team</p>
-                            <button class="btn btn-primary" onclick="openLiveChat()">START CHAT</button>
-                        </div>
-                        
-                        <div class="support-card">
-                            <i class="fas fa-question-circle"></i>
-                            <h3>FAQs</h3>
-                            <p>Find quick answers</p>
-                            <button class="btn btn-primary" onclick="showFAQ()">VIEW FAQs</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Contact Form -->
-                    <div class="contact-form-section">
-                        <h3>Send us a message</h3>
-                        <form id="contactForm" onsubmit="submitContactForm(event)">
-                            <div class="form-group">
-                                <label class="form-label">Subject</label>
-                                <input type="text" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Message</label>
-                                <textarea class="form-control" rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary">SEND MESSAGE</button>
-                        </form>
-                    </div>
-                </section>
-            </div>
+            <section id="supportView" style="display: none;">
+                <div class="section-header"><h2 class="section-title">Support</h2></div>
+                <div class="support-grid">
+                    <div class="support-card"><i class="fas fa-phone"></i><h3>Call us</h3><p>24/7 customer support</p><a href="tel:+918010572845" class="btn btn-primary">+91 8010572845</a></div>
+                    <div class="support-card"><i class="fas fa-envelope"></i><h3>Email us</h3><p>We reply within 24 hours</p><a href="mailto:afjalansari29162@gmail.com" class="btn btn-primary">Send email</a></div>
+                    <div class="support-card"><i class="fas fa-comments"></i><h3>Live chat</h3><p>Chat with our team</p><button class="btn btn-primary" onclick="openLiveChat()">Start chat</button></div>
+                    <div class="support-card"><i class="fas fa-circle-question"></i><h3>FAQs</h3><p>Find quick answers</p><button class="btn btn-primary" onclick="showFAQ()">View FAQs</button></div>
+                </div>
+                <div class="contact-form-section q-card mt-4">
+                    <h3>Send us a message</h3>
+                    <form id="contactForm" onsubmit="submitContactForm(event)" class="mt-3">
+                        <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-control" required></div>
+                        <div class="form-group"><label class="form-label">Message</label><textarea class="form-control" rows="5" required></textarea></div>
+                        <button type="submit" class="btn btn-primary">Send message</button>
+                    </form>
+                </div>
+            </section>
         </div>
     </div>
 
@@ -5162,12 +1460,12 @@ button.chat-bubble .chat-badge {
 
     <!-- Guest Dining Order Modal -->
     <div id="guestOrderModal" class="modal" role="dialog" aria-labelledby="guestOrderModalTitle" aria-modal="true">
-        <div class="modal-content" style="max-width: 580px; background: #162236; border: 1px solid rgba(212,175,55,0.4); box-shadow: 0 15px 40px rgba(0,0,0,0.8);">
-            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
-                <h2 class="modal-title" id="guestOrderModalTitle" style="font-size: 20px; font-weight: 800; color: var(--primary-color, #d4af37); margin: 0; display: flex; align-items: center; gap: 8px;">
+        <div class="modal-content" style="max-width: 580px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); box-shadow: 0 15px 40px rgba(0,0,0,0.8);">
+            <div class="modal-header" style="border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="modal-title" id="guestOrderModalTitle" style="font-size: 20px; font-weight: 800; color: var(--primary-color, var(--teal)); margin: 0; display: flex; align-items: center; gap: 8px;">
                     <i class="fas fa-utensils"></i> DINING ORDER DETAILS
                 </h2>
-                <button class="modal-close" onclick="closeGuestOrderModal()" aria-label="Close Order Details" style="background: none; border: none; color: #a0aec0; font-size: 20px; cursor: pointer;">
+                <button class="modal-close" onclick="closeGuestOrderModal()" aria-label="Close Order Details" style="background: none; border: none; color: var(--text-2); font-size: 20px; cursor: pointer;">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -5318,15 +1616,15 @@ const NotificationSystem = {
         toast.setAttribute('role', 'alert');
         toast.setAttribute('aria-live', 'assertive');
         
-        const iconColor = settings.type === 'success' ? 'var(--success-color, #008670)' : 
-                          settings.type === 'error' ? 'var(--danger-color, #c70039)' : 
-                          settings.type === 'warning' ? 'var(--warning-color, #ff9800)' :
-                          'var(--primary-color, #d4af37)';
+        const iconColor = settings.type === 'success' ? 'var(--success-color, var(--teal))' : 
+                          settings.type === 'error' ? 'var(--danger-color, var(--bad))' : 
+                          settings.type === 'warning' ? 'var(--warning-color, var(--warn))' :
+                          'var(--primary-color, var(--teal))';
         
-        const iconBg = settings.type === 'success' ? 'rgba(0, 134, 112, 0.1)' : 
-                       settings.type === 'error' ? 'rgba(199, 0, 57, 0.1)' : 
+        const iconBg = settings.type === 'success' ? 'color-mix(in srgb, var(--teal) 10%, transparent)' : 
+                       settings.type === 'error' ? 'color-mix(in srgb, var(--bad) 10%, transparent)' : 
                        settings.type === 'warning' ? 'rgba(255, 152, 0, 0.1)' :
-                       'rgba(212, 175, 55, 0.1)';
+                       'color-mix(in srgb, var(--teal) 10%, transparent)';
         
         toast.innerHTML = `
             <div class="toast-icon" style="background: ${iconBg}; color: ${iconColor}; border: 1px solid ${iconColor}; box-shadow: 0 0 10px ${iconColor};">
@@ -5841,21 +2139,8 @@ function displayBookings(filter) {
 }
 
 function createBookingCard(booking) {
-    const checkIn = new Date(booking.check_in).toLocaleDateString('en-IN');
-    const checkOut = new Date(booking.check_out).toLocaleDateString('en-IN');
-    
-    let statusClass, statusText;
-    if (booking.status === 'cancelled') {
-        statusClass = 'status-cancelled';
-        statusText = 'CANCELLED';
-    } else if (booking.status === 'completed') {
-        statusClass = 'status-completed';
-        statusText = 'COMPLETED';
-    } else {
-        statusClass = 'status-confirmed';
-        statusText = 'ACTIVE';
-    }
-    
+    const fmt = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    const pill = booking.status === 'cancelled' ? ['bad', 'Cancelled'] : booking.status === 'completed' ? ['', 'Completed'] : ['ok', 'Active'];
     const roomInfo = {
         '101': { type: 'Single', image: '/static/images/single-room.jpg' },
         '102': { type: 'Suite', image: '/static/images/suite-room.webp' },
@@ -5863,52 +2148,18 @@ function createBookingCard(booking) {
         '104': { type: 'Double', image: '/static/images/double-room.webp' },
         '105': { type: 'Family', image: '/static/images/single-room.jpg' }
     };
-    
-    const roomType = roomInfo[booking.room_number]?.type || 'Room';
-    const roomImage = roomInfo[booking.room_number]?.image || '/static/images/default-room.png';
-    
-    const roomDisplay = roomInfo[booking.room_number] ?
-        `${booking.room_number}: ${roomType}` :
-        `Room ${booking.room_number}`;
-    
+    const info = roomInfo[booking.room_number];
+    const image = info ? info.image : '/static/images/default-room.png';
+    const name = info ? `${booking.room_number} · ${info.type}` : `Room ${booking.room_number}`;
+    const guests = `${booking.guests} ${booking.guests === 1 ? 'guest' : 'guests'}`;
     return `
-        <div class="booking-card">
-            <div class="booking-header">
-                <div class="booking-info">
-                    <h3>${roomDisplay}</h3>
-                    <div class="booking-dates">
-                        <i class="fas fa-calendar-alt"></i>
-                        <span>${checkIn} - ${checkOut}</span>
-                    </div>
-                </div>
-                <span class="booking-status ${statusClass}">${statusText}</span>
-            </div>
-            <div class="booking-details">
-                <div class="detail-item" style="grid-column: 1 / -1; margin-bottom: 15px;">
-                    <img src="${roomImage}" alt="${roomType} Room" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;" loading="lazy">
-                </div>
-                <div class="detail-item">
-                    <i class="fas fa-users"></i>
-                    <span>${booking.guests} ${booking.guests === 1 ? 'Guest' : 'Guests'}</span>
-                </div>
-                <div class="detail-item">
-                    <i class="fas fa-rupee-sign"></i>
-                    <span>₹${booking.total_price.toLocaleString('en-IN')}</span>
-                </div>
-                <div class="detail-item">
-                    <i class="fas fa-clock"></i>
-                    <span>Booked: ${new Date(booking.created_at).toLocaleDateString('en-IN')}</span>
-                </div>
-                ${booking.status === 'confirmed' ? `
-                    <div class="detail-item" style="grid-column: 1 / -1;">
-                        <button class="btn btn-danger" onclick="cancelBooking('${booking.id}')" style="width: 100%;">
-                            <i class="fas fa-times"></i> CANCEL BOOKING
-                        </button>
-                    </div>
-                ` : ''}
-            </div>
-        </div>
-    `;
+        <div class="q-bk">
+            <div class="q-bk-img" style="background-image:url('${image}')"></div>
+            <div class="q-bk-main"><div class="q-bk-name">${name}</div><div class="q-bk-sub">${fmt(booking.check_in)} – ${fmt(booking.check_out)} · ${guests}</div></div>
+            <span class="q-pill ${pill[0]}">${pill[1]}</span>
+            <div class="q-bk-price num">₹${booking.total_price.toLocaleString('en-IN')}</div>
+            ${booking.status === 'confirmed' ? `<button class="btn btn-sm btn-outline-danger" onclick="cancelBooking('${booking.id}')">Cancel</button>` : ''}
+        </div>`;
 }
 
 function filterBookings(filter) {
@@ -6192,7 +2443,7 @@ function displayAvailableRooms(rooms) {
                             <i class="fas fa-users"></i> Max ${room.maxGuests} ${room.maxGuests === 1 ? 'Guest' : 'Guests'}
                         </div>
                         <div class="room-amenities" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;">
-                            ${(room.amenities || []).slice(0, 4).map(amenity => `<span class="amenity-tag" style="font-size: 10px; padding: 2px 6px; border-radius: 3px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); color: var(--text-secondary);">${amenity.toUpperCase()}</span>`).join('')}
+                            ${(room.amenities || []).slice(0, 4).map(amenity => `<span class="amenity-tag" style="font-size: 10px; padding: 2px 6px; border-radius: 3px; background: color-mix(in srgb, var(--teal) 10%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); color: var(--text-secondary);">${amenity.toUpperCase()}</span>`).join('')}
                         </div>
                     </div>
                 </div>
@@ -7036,19 +3287,19 @@ function toggleHighContrast() {
     isHighContrast = !isHighContrast;
     
     if (isHighContrast) {
-        document.documentElement.style.setProperty('--primary-color', '#FFD700');
+        document.documentElement.style.setProperty('--primary-color', 'var(--warn)');
         document.documentElement.style.setProperty('--text-primary', '#FFFFFF');
-        document.documentElement.style.setProperty('--text-secondary', '#E0E0E0');
+        document.documentElement.style.setProperty('--text-secondary', 'var(--text)');
         document.documentElement.style.setProperty('--dark-bg', '#000000');
         document.documentElement.style.setProperty('--dark-surface', '#0F0F0F');
         document.documentElement.style.setProperty('--medium-surface', '#1F1F1F');
         localStorage.setItem('highContrast', 'true');
         NotificationSystem.success('High contrast mode enabled', 'Accessibility');
     } else {
-        document.documentElement.style.setProperty('--primary-color', '#d4af37');
-        document.documentElement.style.setProperty('--text-primary', '#e0e0e0');
+        document.documentElement.style.setProperty('--primary-color', 'var(--teal)');
+        document.documentElement.style.setProperty('--text-primary', 'var(--text)');
         document.documentElement.style.setProperty('--text-secondary', '#b0b0b0');
-        document.documentElement.style.setProperty('--dark-bg', '#0a0a0a');
+        document.documentElement.style.setProperty('--dark-bg', 'var(--bg)');
         document.documentElement.style.setProperty('--dark-surface', '#1a1a1a');
         document.documentElement.style.setProperty('--medium-surface', '#2a2a2a');
         localStorage.setItem('highContrast', 'false');
@@ -7061,13 +3312,13 @@ function toggleDarkMode() {
     
     if (isDarkMode) {
         // Dark mode (current default)
-        document.documentElement.style.setProperty('--dark-bg', '#0a0a0a');
+        document.documentElement.style.setProperty('--dark-bg', 'var(--bg)');
         document.documentElement.style.setProperty('--dark-surface', '#1a1a1a');
         document.documentElement.style.setProperty('--medium-surface', '#2a2a2a');
-        document.documentElement.style.setProperty('--text-primary', '#e0e0e0');
+        document.documentElement.style.setProperty('--text-primary', 'var(--text)');
         document.documentElement.style.setProperty('--text-secondary', '#b0b0b0');
         document.documentElement.style.setProperty('--text-bright', '#ffffff');
-        document.body.style.backgroundColor = '#0a0a0a';
+        document.body.style.backgroundColor = 'var(--bg)';
         localStorage.setItem('darkMode', 'true');
         NotificationSystem.success('Dark mode enabled', 'Accessibility');
     } else {
@@ -7089,10 +3340,10 @@ function resetAccessibility() {
     isDarkMode = true;
     
     document.documentElement.style.fontSize = '16px';
-    document.documentElement.style.setProperty('--primary-color', '#d4af37');
-    document.documentElement.style.setProperty('--text-primary', '#e0e0e0');
+    document.documentElement.style.setProperty('--primary-color', 'var(--teal)');
+    document.documentElement.style.setProperty('--text-primary', 'var(--text)');
     document.documentElement.style.setProperty('--text-secondary', '#b0b0b0');
-    document.documentElement.style.setProperty('--dark-bg', '#0a0a0a');
+    document.documentElement.style.setProperty('--dark-bg', 'var(--bg)');
     document.documentElement.style.setProperty('--dark-surface', '#1a1a1a');
     
     NotificationSystem.success('Accessibility settings reset to default', 'Accessibility');
@@ -8076,7 +4327,7 @@ window.sendChatMessage = sendChatMessage;
             display: flex;
             gap: 4px;
             padding: 12px 15px;
-            background: rgba(212, 175, 55, 0.1);
+            background: color-mix(in srgb, var(--teal) 10%, transparent);
             border-radius: 10px;
         }
         
@@ -8119,8 +4370,8 @@ window.sendChatMessage = sendChatMessage;
             width: 100%;
             padding: 10px 15px;
             margin: 5px 0;
-            background: rgba(212, 175, 55, 0.1);
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: color-mix(in srgb, var(--teal) 10%, transparent);
+            border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
             border-radius: 8px;
             color: var(--text-primary);
             font-size: 13px;
@@ -8131,7 +4382,7 @@ window.sendChatMessage = sendChatMessage;
         
         .suggestion-btn:hover,
         .inline-suggestion-btn:hover {
-            background: rgba(212, 175, 55, 0.2);
+            background: color-mix(in srgb, var(--teal) 20%, transparent);
             border-color: var(--primary-color);
             transform: translateX(5px);
         }
@@ -8168,13 +4419,13 @@ window.sendChatMessage = sendChatMessage;
         }
         
         .btn-continue {
-            background: rgba(255, 255, 255, 0.1);
+            background: color-mix(in srgb, var(--text) 10%, transparent);
             color: var(--text-primary);
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
         }
         
         .btn-continue:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: color-mix(in srgb, var(--text) 15%, transparent);
             border-color: var(--primary-color);
         }
         
@@ -8211,69 +4462,32 @@ async function refreshDashboardActiveStay() {
             const hasDining = json.data.has_active_dining && json.data.active_dining;
             if (!hasRoom && !hasDining) return;
             let html = '';
-            const colClass = (hasRoom && hasDining) ? 'col-md-6' : 'col-12';
             if (hasRoom) {
                 const r = json.data.active_room;
                 html += `
-                    <div class="${colClass}" id="dashActiveRoomCol">
-                        <div style="background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(22,34,54,0.95)); border: 1.5px solid rgba(212,175,55,0.55); border-radius: 14px; padding: 18px 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: space-between;">
-                            <div style="display: flex; align-items: center; gap: 16px;">
-                                <div style="width: 52px; height: 52px; border-radius: 12px; background: rgba(212,175,55,0.25); border: 1px solid var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--primary-color);">
-                                    <i class="fas fa-bed"></i>
-                                </div>
-                                <div>
-                                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary-color); font-weight: 700;">Reserved &amp; Paid Accommodation</div>
-                                    <h3 style="margin: 2px 0 0 0; font-size: 22px; font-weight: 800; color: #ffffff;">Your room: ${r.room_number}</h3>
-                                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">
-                                        Booking #${r.booking_no || 'Confirmed'} &bull; Status: <span class="badge bg-success" style="font-size: 10px;">${(r.status || 'Paid').toUpperCase()}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="/my-bookings" class="btn btn-sm btn-outline-warning" style="font-size: 11px; padding: 6px 14px; border-radius: 20px; text-decoration: none;">
-                                <i class="fas fa-key me-1"></i> Key &amp; Stay
-                            </a>
+                    <div id="dashActiveRoomCol"><div class="q-hero-card">
+                        <div class="q-hero-body">
+                            <div><div class="q-over">Your stay · ${String(r.status || 'confirmed').replace(/^./, c => c.toUpperCase())}</div>
+                            <h2>Room ${r.room_number}</h2><div class="text-secondary mt-2">Booking #${r.booking_no || 'Confirmed'}</div></div>
+                            <div class="d-flex gap-2 flex-wrap"><a href="/my-bookings" class="btn btn-primary"><i class="fas fa-key"></i> Open digital key</a><a href="/menu" class="btn"><i class="fas fa-utensils"></i> Order food</a></div>
                         </div>
-                    </div>
-                `;
+                        <div class="q-hero-photo" style="background-image:url('/static/images/luxury-room.jpg')"></div>
+                    </div></div>`;
             }
             if (hasDining) {
                 const d = json.data.active_dining;
                 const isPaid = (d.payment_status === 'paid' || d.payment_status === 'completed' || d.status === 'paid');
                 const orderRef = d.order_no || d.id || 'active';
-                const payBadge = isPaid 
-                    ? '<span class="badge bg-success ms-1" style="font-size: 10px;">PAID</span>'
-                    : '<span class="badge bg-warning text-dark ms-1" style="font-size: 10px;">PAYMENT PENDING</span>';
-                const payBtn = !isPaid 
-                    ? `<button type="button" onclick="payDiningOrder('${orderRef}')" class="btn btn-sm btn-primary" style="font-size: 11px; padding: 6px 14px; border-radius: 20px;">
-                         <i class="fas fa-credit-card me-1"></i> Pay Now
-                       </button>`
-                    : '';
-
                 html += `
-                    <div class="${colClass}" id="dashActiveTableCol">
-                        <div style="background: linear-gradient(135deg, rgba(66,133,244,0.2), rgba(22,34,54,0.95)); border: 1.5px solid rgba(66,133,244,0.55); border-radius: 14px; padding: 18px 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-                            <div style="display: flex; align-items: center; gap: 16px;">
-                                <div style="width: 52px; height: 52px; border-radius: 12px; background: rgba(66,133,244,0.25); border: 1px solid #4285f4; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #4285f4;">
-                                    <i class="fas fa-chair"></i>
-                                </div>
-                                <div>
-                                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #4285f4; font-weight: 700;">Dining Reservation &amp; Order</div>
-                                    <h3 style="margin: 2px 0 0 0; font-size: 22px; font-weight: 800; color: #ffffff;">Your table: ${d.table_number}</h3>
-                                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">
-                                        Order #${d.order_no || 'Active'} &bull; Status: <span class="badge bg-info text-dark" style="font-size: 10px;">${(d.status || 'In-Kitchen').toUpperCase()}</span>
-                                        ${payBadge}
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; gap: 8px; align-items: center;">
-                                <button type="button" onclick="openGuestOrderModal('${orderRef}')" class="btn btn-sm btn-outline-primary" style="font-size: 11px; padding: 6px 14px; border-radius: 20px;">
-                                    <i class="fas fa-utensils me-1"></i> View Order
-                                </button>
-                                ${payBtn}
-                            </div>
+                    <div id="dashActiveTableCol"><div class="q-card tint d-flex align-items-center justify-content-between flex-wrap gap-3">
+                        <div><div class="q-over" style="margin-bottom:6px">Dining · ${String(d.status || 'in kitchen').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase())}</div>
+                            <div style="font-size:24px;font-weight:600;letter-spacing:-.03em">Table ${d.table_number}</div>
+                            <div class="text-secondary mt-1">Order #${d.order_no || 'Active'} ${isPaid ? '<span class="q-pill ok ms-2">Paid</span>' : '<span class="q-pill warn ms-2">Payment pending</span>'}</div></div>
+                        <div class="d-flex gap-2">
+                            <button type="button" onclick="openGuestOrderModal('${orderRef}')" class="btn">View order</button>
+                            ${isPaid ? '' : `<button type="button" onclick="payDiningOrder('${orderRef}')" class="btn btn-primary"><i class="fas fa-credit-card"></i> Pay now</button>`}
                         </div>
-                    </div>
-                `;
+                    </div></div>`;
             }
             row.innerHTML = html;
         }
@@ -8299,7 +4513,7 @@ async function openGuestOrderModal(orderRef) {
                 <div class="spinner-border text-warning" role="status" style="width: 2.5rem; height: 2.5rem;">
                     <span class="visually-hidden">Loading...</span>
                 </div>
-                <div style="margin-top: 15px; color: #a0aec0; font-size: 14px;">Fetching dining order details...</div>
+                <div style="margin-top: 15px; color: var(--text-2); font-size: 14px;">Fetching dining order details...</div>
             </div>
         `;
     }
@@ -8353,11 +4567,11 @@ function renderOrderModalContent(order) {
             const price = parseFloat(item.price || item.unit_price || 0);
             const total = qty * price;
             itemsHtml += `
-                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-                    <td style="padding: 10px 8px; color: #ffffff; font-weight: 500;">${item.name || 'Gourmet Dish'}</td>
-                    <td style="padding: 10px 8px; text-align: center; color: #cbd5e0;">${qty}</td>
-                    <td style="padding: 10px 8px; text-align: right; color: #cbd5e0;">₹${price.toFixed(2)}</td>
-                    <td style="padding: 10px 8px; text-align: right; color: var(--primary-color, #d4af37); font-weight: 600;">₹${total.toFixed(2)}</td>
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--text) 6%, transparent);">
+                    <td style="padding: 10px 8px; color: var(--text); font-weight: 500;">${item.name || 'Gourmet Dish'}</td>
+                    <td style="padding: 10px 8px; text-align: center; color: var(--text-2);">${qty}</td>
+                    <td style="padding: 10px 8px; text-align: right; color: var(--text-2);">₹${price.toFixed(2)}</td>
+                    <td style="padding: 10px 8px; text-align: right; color: var(--primary-color, var(--teal)); font-weight: 600;">₹${total.toFixed(2)}</td>
                 </tr>
             `;
         });
@@ -8377,49 +4591,49 @@ function renderOrderModalContent(order) {
         ? `<div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: #48bb78; font-weight: 700; background: rgba(72,187,120,0.12); border: 1px solid rgba(72,187,120,0.3); border-radius: 10px; padding: 12px;">
              <i class="fas fa-check-double"></i> Bill Settled &amp; Paid in Full
            </div>`
-        : `<button type="button" class="btn btn-warning w-100" style="padding: 12px 20px; font-weight: 800; border-radius: 10px; font-size: 15px; box-shadow: 0 4px 15px rgba(212,175,55,0.4);" onclick="payDiningOrder('${order.order_no || order.id || 'active'}')">
+        : `<button type="button" class="btn btn-warning w-100" style="padding: 12px 20px; font-weight: 800; border-radius: 10px; font-size: 15px; box-shadow: 0 4px 15px color-mix(in srgb, var(--teal) 40%, transparent);" onclick="payDiningOrder('${order.order_no || order.id || 'active'}')">
              <i class="fas fa-credit-card me-2"></i> PAY BILL NOW &bull; ₹${total.toFixed(2)}
            </button>`;
 
     body.innerHTML = `
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 16px;">
-                <div style="font-size: 11px; color: #a0aec0; text-transform: uppercase;">Table Assigned</div>
-                <div style="font-size: 18px; font-weight: 800; color: #ffffff; margin-top: 2px;">
+            <div style="background: color-mix(in srgb, var(--text) 3%, transparent); border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); border-radius: 10px; padding: 12px 16px;">
+                <div style="font-size: 11px; color: var(--text-2); text-transform: uppercase;">Table Assigned</div>
+                <div style="font-size: 18px; font-weight: 800; color: var(--text); margin-top: 2px;">
                     <i class="fas fa-chair me-1 text-info"></i> ${order.table_number || 'T-01'}
                 </div>
             </div>
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 16px;">
-                <div style="font-size: 11px; color: #a0aec0; text-transform: uppercase;">Order Number</div>
-                <div style="font-size: 16px; font-weight: 700; color: var(--primary-color, #d4af37); margin-top: 2px;">
+            <div style="background: color-mix(in srgb, var(--text) 3%, transparent); border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); border-radius: 10px; padding: 12px 16px;">
+                <div style="font-size: 11px; color: var(--text-2); text-transform: uppercase;">Order Number</div>
+                <div style="font-size: 16px; font-weight: 700; color: var(--primary-color, var(--teal)); margin-top: 2px;">
                     #${order.order_no || order.id || 'ORD-ACTIVE'}
                 </div>
             </div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 10px 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 10px 16px; margin-bottom: 16px; border: 1px solid color-mix(in srgb, var(--text) 5%, transparent);">
             <div>
-                <span style="font-size: 12px; color: #a0aec0;">Kitchen Status:</span>
+                <span style="font-size: 12px; color: var(--text-2);">Kitchen Status:</span>
                 ${orderStatusBadge}
             </div>
             <div>
-                <span style="font-size: 12px; color: #a0aec0;">Payment:</span>
+                <span style="font-size: 12px; color: var(--text-2);">Payment:</span>
                 ${statusBadge}
             </div>
         </div>
 
         <div style="margin-bottom: 16px;">
-            <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-color, #d4af37); margin-bottom: 8px; font-weight: 700;">
+            <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-color, var(--teal)); margin-bottom: 8px; font-weight: 700;">
                 <i class="fas fa-receipt me-1"></i> Order Items
             </h4>
-            <div style="overflow-x: auto; background: rgba(0,0,0,0.2); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); max-height: 180px; overflow-y: auto;">
+            <div style="overflow-x: auto; background: rgba(0,0,0,0.2); border-radius: 10px; border: 1px solid color-mix(in srgb, var(--text) 6%, transparent); max-height: 180px; overflow-y: auto;">
                 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
                     <thead>
-                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
-                            <th style="padding: 8px 10px; text-align: left; color: #a0aec0; font-weight: 600;">Item</th>
-                            <th style="padding: 8px 10px; text-align: center; color: #a0aec0; font-weight: 600;">Qty</th>
-                            <th style="padding: 8px 10px; text-align: right; color: #a0aec0; font-weight: 600;">Price</th>
-                            <th style="padding: 8px 10px; text-align: right; color: #a0aec0; font-weight: 600;">Total</th>
+                        <tr style="border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); background: color-mix(in srgb, var(--text) 2%, transparent);">
+                            <th style="padding: 8px 10px; text-align: left; color: var(--text-2); font-weight: 600;">Item</th>
+                            <th style="padding: 8px 10px; text-align: center; color: var(--text-2); font-weight: 600;">Qty</th>
+                            <th style="padding: 8px 10px; text-align: right; color: var(--text-2); font-weight: 600;">Price</th>
+                            <th style="padding: 8px 10px; text-align: right; color: var(--text-2); font-weight: 600;">Total</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -8429,18 +4643,18 @@ function renderOrderModalContent(order) {
             </div>
         </div>
 
-        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 12px 16px; margin-bottom: 16px;">
-            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e0; margin-bottom: 4px;">
+        <div style="background: color-mix(in srgb, var(--text) 2%, transparent); border: 1px solid color-mix(in srgb, var(--text) 7%, transparent); border-radius: 10px; padding: 12px 16px; margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin-bottom: 4px;">
                 <span>Subtotal</span>
                 <span>₹${subtotal.toFixed(2)}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e0; margin-bottom: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin-bottom: 6px;">
                 <span>Taxes &amp; Service Charges</span>
                 <span>₹${tax.toFixed(2)}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; color: #ffffff; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; color: var(--text); border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); padding-top: 6px;">
                 <span>Total Amount</span>
-                <span style="color: var(--primary-color, #d4af37);">₹${total.toFixed(2)}</span>
+                <span style="color: var(--primary-color, var(--teal));">₹${total.toFixed(2)}</span>
             </div>
         </div>
 
@@ -8449,7 +4663,7 @@ function renderOrderModalContent(order) {
         </div>
 
         <div style="text-align: center;">
-            <a href="/dining/order/${encodeURIComponent(order.order_no || order.id || 'active')}" class="btn btn-link btn-sm" style="color: #a0aec0; text-decoration: none; font-size: 12px;">
+            <a href="/dining/order/${encodeURIComponent(order.order_no || order.id || 'active')}" class="btn btn-link btn-sm" style="color: var(--text-2); text-decoration: none; font-size: 12px;">
                 <i class="fas fa-external-link-alt me-1"></i> Open Full Tracking &amp; Digital Invoice Page
             </a>
         </div>

@@ -2,6 +2,27 @@
 
 {% block title %}Room Service Orders — Nur-e-Haya Luxury Hotel{% endblock %}
 
+{% block extra_css %}
+<style>
+.order-card {
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.order-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+}
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / G.1 -->
@@ -9,10 +30,12 @@
         <div class="topbar-title">
             <i class="fas fa-concierge-bell text-warning"></i>
             <span>Room Service: Incoming Orders</span>
-            <span class="badge bg-warning text-dark rounded-pill ms-2" id="totalActiveOrders" style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Active</span>
+            <span class="badge bg-warning text-dark rounded-pill ms-2" id="totalActiveOrders"
+                style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Active</span>
         </div>
         <div class="topbar-actions">
-            <button type="button" class="btn btn-secondary-glass" onclick="fetchOrders()" style="font-size: 13px; padding: 8px 16px;">
+            <button type="button" class="btn btn-secondary-glass" onclick="fetchOrders()"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-sync-alt me-1"></i> Refresh
             </button>
             <a href="/staff/kitchen" class="btn btn-gold" style="font-size: 13px; padding: 8px 16px;">
@@ -25,12 +48,18 @@
     <div class="screen-filterbar">
         <span style="font-size: 13px; color: var(--text-secondary); font-family: 'Cinzel', serif;">Filter Status:</span>
         <div class="filter-pills">
-            <button type="button" class="filter-pill active" data-filter="all" onclick="setFilter('all', this)">All Orders</button>
-            <button type="button" class="filter-pill" data-filter="received" onclick="setFilter('received', this)">Received</button>
-            <button type="button" class="filter-pill" data-filter="preparing" onclick="setFilter('preparing', this)">Preparing</button>
-            <button type="button" class="filter-pill" data-filter="ready" onclick="setFilter('ready', this)">Ready</button>
-            <button type="button" class="filter-pill" data-filter="delivering" onclick="setFilter('delivering', this)">Delivering</button>
-            <button type="button" class="filter-pill" data-filter="delivered" onclick="setFilter('delivered', this)">Delivered</button>
+            <button type="button" class="filter-pill active" data-filter="all" onclick="setFilter('all', this)">All
+                Orders</button>
+            <button type="button" class="filter-pill" data-filter="received"
+                onclick="setFilter('received', this)">Received</button>
+            <button type="button" class="filter-pill" data-filter="preparing"
+                onclick="setFilter('preparing', this)">Preparing</button>
+            <button type="button" class="filter-pill" data-filter="ready"
+                onclick="setFilter('ready', this)">Ready</button>
+            <button type="button" class="filter-pill" data-filter="delivering"
+                onclick="setFilter('delivering', this)">Delivering</button>
+            <button type="button" class="filter-pill" data-filter="delivered"
+                onclick="setFilter('delivered', this)">Delivered</button>
         </div>
         <div class="ms-auto d-none d-md-block" style="font-size: 12px; color: var(--text-secondary);">
             <i class="fas fa-shield-alt text-warning me-1"></i> High-value orders trigger mandatory delivery OTP
@@ -41,115 +70,100 @@
     <div class="row g-3 mt-1" id="ordersGrid"></div>
 </div>
 
-<style>
-.order-card {
-    background: rgba(22, 34, 54, 0.75);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    transition: all 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-.order-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
-}
-</style>
+
+
+{% endblock %}
 
 {% block extra_js %}
 <script>
-let allOrders = [];
-let currentFilter = 'all';
+    let allOrders = [];
+    let currentFilter = 'all';
 
-async function fetchOrders() {
-    const grid = document.getElementById('ordersGrid');
-    if (window.AppConventions && AppConventions.AppStates) {
-        AppConventions.AppStates.renderLoading(grid, { count: 3, type: 'card' });
-    }
-
-    try {
-        const res = await fetch('/api/orders');
-        const json = await res.json();
-        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
-            allOrders = json.data;
-        } else {
-            // Seed realistic demo orders
-            allOrders = [
-                {
-                    order_id: 'ord_771',
-                    room_number: '204',
-                    guest_name: 'Eleanor Vance',
-                    items: [
-                        { name: 'Royal Dum Biryani Bowl', qty: 2, price: 450 },
-                        { name: 'Cold Brew Specialty Coffee', qty: 2, price: 180 }
-                    ],
-                    total: 1260,
-                    status: 'delivering',
-                    require_otp: true,
-                    otp: '119284',
-                    delivery_notes: 'Ring bell gently, evening meal.',
-                    created_at: '2026-09-13T19:40:00Z'
-                },
-                {
-                    order_id: 'ord_772',
-                    room_number: '305',
-                    guest_name: 'James Bond',
-                    items: [
-                        { name: 'Club Sandwich & Truffle Fries', qty: 1, price: 320 }
-                    ],
-                    total: 320,
-                    status: 'preparing',
-                    require_otp: false,
-                    delivery_notes: 'Extra mustard and napkins please.',
-                    created_at: '2026-09-13T19:50:00Z'
-                },
-                {
-                    order_id: 'ord_773',
-                    room_number: '102',
-                    guest_name: 'Sophia Loren',
-                    items: [
-                        { name: 'Imported Cheese & Fruit Platter', qty: 1, price: 650 },
-                        { name: 'Sparkling Mineral Water', qty: 2, price: 120 }
-                    ],
-                    total: 890,
-                    status: 'ready',
-                    require_otp: false,
-                    delivery_notes: 'Deliver immediately upon preparation.',
-                    created_at: '2026-09-13T19:30:00Z'
-                }
-            ];
+    async function fetchOrders() {
+        const grid = document.getElementById('ordersGrid');
+        if (window.AppConventions && AppConventions.AppStates) {
+            AppConventions.AppStates.renderLoading(grid, { count: 3, type: 'card' });
         }
-        renderOrders();
-    } catch (e) {
-        console.error(e);
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load room service orders');
+
+        try {
+            const res = await fetch('/api/orders');
+            const json = await res.json();
+            if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+                allOrders = json.data;
+            } else {
+                // Seed realistic demo orders
+                allOrders = [
+                    {
+                        order_id: 'ord_771',
+                        room_number: '204',
+                        guest_name: 'Eleanor Vance',
+                        items: [
+                            { name: 'Royal Dum Biryani Bowl', qty: 2, price: 450 },
+                            { name: 'Cold Brew Specialty Coffee', qty: 2, price: 180 }
+                        ],
+                        total: 1260,
+                        status: 'delivering',
+                        require_otp: true,
+                        otp: '119284',
+                        delivery_notes: 'Ring bell gently, evening meal.',
+                        created_at: '2026-09-13T19:40:00Z'
+                    },
+                    {
+                        order_id: 'ord_772',
+                        room_number: '305',
+                        guest_name: 'James Bond',
+                        items: [
+                            { name: 'Club Sandwich & Truffle Fries', qty: 1, price: 320 }
+                        ],
+                        total: 320,
+                        status: 'preparing',
+                        require_otp: false,
+                        delivery_notes: 'Extra mustard and napkins please.',
+                        created_at: '2026-09-13T19:50:00Z'
+                    },
+                    {
+                        order_id: 'ord_773',
+                        room_number: '102',
+                        guest_name: 'Sophia Loren',
+                        items: [
+                            { name: 'Imported Cheese & Fruit Platter', qty: 1, price: 650 },
+                            { name: 'Sparkling Mineral Water', qty: 2, price: 120 }
+                        ],
+                        total: 890,
+                        status: 'ready',
+                        require_otp: false,
+                        delivery_notes: 'Deliver immediately upon preparation.',
+                        created_at: '2026-09-13T19:30:00Z'
+                    }
+                ];
+            }
+            renderOrders();
+        } catch (e) {
+            console.error(e);
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load room service orders');
+        }
     }
-}
 
-function setFilter(filter, btn) {
-    currentFilter = filter;
-    document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    renderOrders();
-}
+    function setFilter(filter, btn) {
+        currentFilter = filter;
+        document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderOrders();
+    }
 
-function renderOrders() {
-    const grid = document.getElementById('ordersGrid');
-    grid.innerHTML = '';
+    function renderOrders() {
+        const grid = document.getElementById('ordersGrid');
+        grid.innerHTML = '';
 
-    const filtered = currentFilter === 'all' 
-        ? allOrders 
-        : allOrders.filter(o => (o.status || 'received').toLowerCase() === currentFilter.toLowerCase());
+        const filtered = currentFilter === 'all'
+            ? allOrders
+            : allOrders.filter(o => (o.status || 'received').toLowerCase() === currentFilter.toLowerCase());
 
-    const activeCount = allOrders.filter(o => o.status !== 'delivered').length;
-    document.getElementById('totalActiveOrders').textContent = `${activeCount} Active`;
+        const activeCount = allOrders.filter(o => o.status !== 'delivered').length;
+        document.getElementById('totalActiveOrders').textContent = `${activeCount} Active`;
 
-    if (filtered.length === 0) {
-        grid.innerHTML = `
+        if (filtered.length === 0) {
+            grid.innerHTML = `
             <div class="col-12">
                 <div class="ui-empty-state">
                     <div class="ui-empty-icon"><i class="fas fa-utensils"></i></div>
@@ -158,50 +172,50 @@ function renderOrders() {
                 </div>
             </div>
         `;
-        return;
-    }
+            return;
+        }
 
-    filtered.forEach(order => {
-        const col = document.createElement('div');
-        col.className = 'col-12 col-md-6 col-xl-4';
-        const oid = order.id || order.order_no || order.order_id;
+        filtered.forEach(order => {
+            const col = document.createElement('div');
+            col.className = 'col-12 col-md-6 col-xl-4';
+            const oid = order.id || order.order_no || order.order_id;
 
-        let badgeStatus = '';
-        if (order.status === 'delivered') badgeStatus = '<span class="badge bg-success text-white rounded-pill px-2 py-1">Delivered</span>';
-        else if (order.status === 'delivering') badgeStatus = '<span class="badge bg-primary text-white rounded-pill px-2 py-1"><i class="fas fa-walking me-1"></i>Delivering</span>';
-        else if (order.status === 'ready') badgeStatus = '<span class="badge bg-warning text-dark rounded-pill px-2 py-1 animate-pulse"><i class="fas fa-bell me-1"></i>Plated & Ready</span>';
-        else if (order.status === 'preparing') badgeStatus = '<span class="badge bg-info text-dark rounded-pill px-2 py-1"><i class="fas fa-fire me-1"></i>In Cook</span>';
-        else badgeStatus = '<span class="badge bg-secondary text-white rounded-pill px-2 py-1">Received</span>';
+            let badgeStatus = '';
+            if (order.status === 'delivered') badgeStatus = '<span class="badge bg-success text-white rounded-pill px-2 py-1">Delivered</span>';
+            else if (order.status === 'delivering') badgeStatus = '<span class="badge bg-primary text-white rounded-pill px-2 py-1"><i class="fas fa-walking me-1"></i>Delivering</span>';
+            else if (order.status === 'ready') badgeStatus = '<span class="badge bg-warning text-dark rounded-pill px-2 py-1 animate-pulse"><i class="fas fa-bell me-1"></i>Plated & Ready</span>';
+            else if (order.status === 'preparing') badgeStatus = '<span class="badge bg-info text-dark rounded-pill px-2 py-1"><i class="fas fa-fire me-1"></i>In Cook</span>';
+            else badgeStatus = '<span class="badge bg-secondary text-white rounded-pill px-2 py-1">Received</span>';
 
-        const destBadge = order.table_number
-            ? `<span class="badge bg-primary text-white fw-bold px-2 py-1 rounded me-1" style="font-size: 13px;"><i class="fas fa-chair me-1"></i>Table ${order.table_number}</span>`
-            : `<span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded me-1" style="font-size: 13px;"><i class="fas fa-bed me-1"></i>Room ${order.room_number || '204'}</span>`;
+            const destBadge = order.table_number
+                ? `<span class="badge bg-primary text-white fw-bold px-2 py-1 rounded me-1" style="font-size: 13px;"><i class="fas fa-chair me-1"></i>Table ${order.table_number}</span>`
+                : `<span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded me-1" style="font-size: 13px;"><i class="fas fa-bed me-1"></i>Room ${order.room_number || '204'}</span>`;
 
-        const itemsListHtml = (order.items || []).map(i => `
+            const itemsListHtml = (order.items || []).map(i => `
             <div class="d-flex justify-content-between align-items-center py-1" style="font-size: 13px; color: var(--text-primary);">
                 <span>${i.qty}x ${i.name}</span>
                 <span class="fw-bold">₹${(i.price || 0) * (i.qty || 1)}</span>
             </div>
         `).join('');
 
-        let quickActionHtml = '';
-        if (order.status === 'ready') {
-            quickActionHtml = `
+            let quickActionHtml = '';
+            if (order.status === 'ready') {
+                quickActionHtml = `
                 <button class="btn btn-gold w-100 fw-bold mt-2" onclick="advanceOrderStatus('${oid}', 'delivering', false)" style="font-size: 12px; padding: 7px 12px;">
                     <i class="fas fa-walking me-1"></i> Pick Up from Pass & Deliver
                 </button>
             `;
-        } else if (order.status === 'delivering') {
-            quickActionHtml = `
+            } else if (order.status === 'delivering') {
+                quickActionHtml = `
                 <button class="btn btn-success w-100 fw-bold mt-2" onclick="advanceOrderStatus('${oid}', 'delivered', ${order.require_otp ? 'true' : 'false'})" style="font-size: 12px; padding: 7px 12px;">
                     <i class="fas fa-check-double me-1"></i> Confirm Served / Delivered
                 </button>
             `;
-        }
+            }
 
-        col.innerHTML = `
+            col.innerHTML = `
             <div class="order-card ${order.status === 'ready' ? 'border-warning' : ''}">
-                <div class="d-flex justify-content-between align-items-start mb-3 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.2) !important;">
+                <div class="d-flex justify-content-between align-items-start mb-3 pb-2 border-bottom" style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                     <div>
                         ${destBadge}
                         <h6 class="fw-bold m-0 mt-1" style="color: var(--text-bright);">${order.guest_name || 'Guest'}</h6>
@@ -215,13 +229,13 @@ function renderOrders() {
                 <div class="flex-grow-1 mb-3">
                     <div class="mb-2">${itemsListHtml}</div>
                     ${order.delivery_notes || order.notes ? `
-                        <div class="p-2 rounded mt-2" style="background: rgba(15,26,42,0.8); border: 1px dashed rgba(212,175,55,0.2); font-size: 12px; color: var(--text-secondary);">
+                        <div class="p-2 rounded mt-2" style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px dashed color-mix(in srgb, var(--teal) 20%, transparent); font-size: 12px; color: var(--text-secondary);">
                             <i class="fas fa-comment-dots text-warning me-1"></i> ${order.delivery_notes || order.notes}
                         </div>
                     ` : ''}
                 </div>
 
-                <div class="pt-2 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+                <div class="pt-2 border-top" style="border-color: color-mix(in srgb, var(--text) 8%, transparent) !important;">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div>
                             <span style="font-size: 11px; color: var(--text-secondary);">Total</span>
@@ -238,41 +252,40 @@ function renderOrders() {
                 </div>
             </div>
         `;
-        grid.appendChild(col);
-    });
-}
-
-async function advanceOrderStatus(orderId, nextStatus, requireOtp) {
-    let payload = { status: nextStatus };
-    if (nextStatus === 'delivered' && requireOtp) {
-        const otp = prompt('High-value delivery: Please enter the 6-digit Guest OTP (Default: 1234):', '1234');
-        if (!otp) return;
-        payload.otp = otp;
-        payload.require_otp = true;
-    }
-
-    try {
-        const res = await fetch(`/api/orders/${orderId}/status`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+            grid.appendChild(col);
         });
-        const json = await res.json();
-        if (json.ok) {
-            const ord = allOrders.find(o => o.id === orderId || o.order_no === orderId || o.order_id === orderId);
-            if (ord) ord.status = nextStatus;
-            renderOrders();
-            if (window.Toast) Toast.success(`Order ${orderId} updated to ${nextStatus}`);
-        } else {
-            alert(json.message || 'Failed to update order status');
-        }
-    } catch (e) {
-        console.error(e);
-        alert('Network error updating order status');
     }
-}
 
-document.addEventListener('DOMContentLoaded', fetchOrders);
+    async function advanceOrderStatus(orderId, nextStatus, requireOtp) {
+        let payload = { status: nextStatus };
+        if (nextStatus === 'delivered' && requireOtp) {
+            const otp = prompt('High-value delivery: Please enter the 6-digit Guest OTP (Default: 1234):', '1234');
+            if (!otp) return;
+            payload.otp = otp;
+            payload.require_otp = true;
+        }
+
+        try {
+            const res = await fetch(`/api/orders/${orderId}/status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const json = await res.json();
+            if (json.ok) {
+                const ord = allOrders.find(o => o.id === orderId || o.order_no === orderId || o.order_id === orderId);
+                if (ord) ord.status = nextStatus;
+                renderOrders();
+                if (window.Toast) Toast.success(`Order ${orderId} updated to ${nextStatus}`);
+            } else {
+                alert(json.message || 'Failed to update order status');
+            }
+        } catch (e) {
+            console.error(e);
+            alert('Network error updating order status');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchOrders);
 </script>
-{% endblock %}
 {% endblock %}

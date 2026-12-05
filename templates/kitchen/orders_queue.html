@@ -2,6 +2,41 @@
 
 {% block title %}Kitchen Display System (KDS) — Nur-e-Haya Luxury Hotel{% endblock %}
 
+{% block extra_css %}
+<style>
+.kds-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: all 0.2s ease;
+    }
+
+    .kds-card.urgent {
+        border-left: 5px solid var(--danger-color, var(--bad));
+    }
+
+    .kds-card.preparing {
+        border-left: 5px solid var(--warning-color, var(--warn));
+    }
+
+    .kds-card.ready {
+        border-left: 5px solid var(--success-color, var(--teal));
+    }
+
+    .ticket-item {
+        font-size: 14px;
+        color: var(--text-bright);
+        padding: 8px 0;
+        border-bottom: 1px dashed color-mix(in srgb, var(--text) 8%, transparent);
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / H.1 -->
@@ -9,10 +44,12 @@
         <div class="topbar-title">
             <i class="fas fa-fire text-warning"></i>
             <span>Kitchen Display System (KDS)</span>
-            <span class="badge bg-warning text-dark rounded-pill ms-2" id="kdsTicketCount" style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Active Tickets</span>
+            <span class="badge bg-warning text-dark rounded-pill ms-2" id="kdsTicketCount"
+                style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Active Tickets</span>
         </div>
         <div class="topbar-actions">
-            <button type="button" class="btn btn-secondary-glass" onclick="fetchKitchenTickets()" style="font-size: 13px; padding: 8px 16px;">
+            <button type="button" class="btn btn-secondary-glass" onclick="fetchKitchenTickets()"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-sync-alt me-1"></i> Refresh
             </button>
             <a href="/staff/kitchen/menu" class="btn btn-secondary-glass" style="font-size: 13px; padding: 8px 16px;">
@@ -28,7 +65,8 @@
     <div class="screen-filterbar">
         <span style="font-size: 13px; color: var(--text-secondary); font-family: 'Cinzel', serif;">Ticket Status:</span>
         <div class="filter-pills">
-            <button type="button" class="filter-pill active" data-filter="all" onclick="filterKds('all', this)">All Active</button>
+            <button type="button" class="filter-pill active" data-filter="all" onclick="filterKds('all', this)">All
+                Active</button>
             <button type="button" class="filter-pill" data-filter="received" onclick="filterKds('received', this)">
                 <i class="fas fa-inbox text-secondary me-1"></i> Received
             </button>
@@ -48,114 +86,87 @@
     <div class="row g-3 mt-1" id="kdsGrid"></div>
 </div>
 
-<style>
-.kds-card {
-    background: rgba(22, 34, 54, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.25);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    transition: all 0.2s ease;
-}
-.kds-card.urgent {
-    border-left: 5px solid var(--danger-color, #c70039);
-}
-.kds-card.preparing {
-    border-left: 5px solid var(--warning-color, #ff8c00);
-}
-.kds-card.ready {
-    border-left: 5px solid var(--success-color, #008670);
-}
-.ticket-item {
-    font-size: 14px;
-    color: var(--text-bright);
-    padding: 8px 0;
-    border-bottom: 1px dashed rgba(255,255,255,0.08);
-}
-</style>
+
 {% endblock %}
 
 {% block extra_js %}
 <script>
-let tickets = [];
-let kdsFilter = 'all';
+    let tickets = [];
+    let kdsFilter = 'all';
 
-async function fetchKitchenTickets() {
-    const grid = document.getElementById('kdsGrid');
-    if (window.AppConventions && AppConventions.AppStates) {
-        AppConventions.AppStates.renderLoading(grid, { count: 3, type: 'card' });
-    }
-
-    try {
-        const res = await fetch('/api/kitchen/orders');
-        const json = await res.json();
-        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
-            tickets = json.data;
-        } else {
-            tickets = [
-                {
-                    order_id: 'ord_771',
-                    room_number: '204',
-                    items: [
-                        { name: 'Royal Dum Biryani Bowl', qty: 2 },
-                        { name: 'Cold Brew Specialty Coffee', qty: 2 }
-                    ],
-                    status: 'preparing',
-                    delivery_notes: 'Extra fragrant basmati, mild spice level.',
-                    created_at: '2026-09-13T19:42:00Z'
-                },
-                {
-                    order_id: 'ord_772',
-                    room_number: '305',
-                    items: [
-                        { name: 'Club Sandwich & Truffle Fries', qty: 1 }
-                    ],
-                    status: 'received',
-                    delivery_notes: 'Serve with artisanal mayonnaise.',
-                    created_at: '2026-09-13T20:01:00Z'
-                },
-                {
-                    order_id: 'ord_773',
-                    room_number: 'Table 4 (Restaurant)',
-                    items: [
-                        { name: 'Belgian Dark Chocolate Soufflé', qty: 2 }
-                    ],
-                    status: 'ready',
-                    delivery_notes: 'Plated with warm vanilla berry coulis.',
-                    created_at: '2026-09-13T19:25:00Z'
-                }
-            ];
+    async function fetchKitchenTickets() {
+        const grid = document.getElementById('kdsGrid');
+        if (window.AppConventions && AppConventions.AppStates) {
+            AppConventions.AppStates.renderLoading(grid, { count: 3, type: 'card' });
         }
-        renderKds();
-    } catch (e) {
-        console.error(e);
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load kitchen tickets');
+
+        try {
+            const res = await fetch('/api/kitchen/orders');
+            const json = await res.json();
+            if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+                tickets = json.data;
+            } else {
+                tickets = [
+                    {
+                        order_id: 'ord_771',
+                        room_number: '204',
+                        items: [
+                            { name: 'Royal Dum Biryani Bowl', qty: 2 },
+                            { name: 'Cold Brew Specialty Coffee', qty: 2 }
+                        ],
+                        status: 'preparing',
+                        delivery_notes: 'Extra fragrant basmati, mild spice level.',
+                        created_at: '2026-09-13T19:42:00Z'
+                    },
+                    {
+                        order_id: 'ord_772',
+                        room_number: '305',
+                        items: [
+                            { name: 'Club Sandwich & Truffle Fries', qty: 1 }
+                        ],
+                        status: 'received',
+                        delivery_notes: 'Serve with artisanal mayonnaise.',
+                        created_at: '2026-09-13T20:01:00Z'
+                    },
+                    {
+                        order_id: 'ord_773',
+                        room_number: 'Table 4 (Restaurant)',
+                        items: [
+                            { name: 'Belgian Dark Chocolate Soufflé', qty: 2 }
+                        ],
+                        status: 'ready',
+                        delivery_notes: 'Plated with warm vanilla berry coulis.',
+                        created_at: '2026-09-13T19:25:00Z'
+                    }
+                ];
+            }
+            renderKds();
+        } catch (e) {
+            console.error(e);
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load kitchen tickets');
+        }
     }
-}
 
-function filterKds(filter, btn) {
-    kdsFilter = filter;
-    document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    renderKds();
-}
+    function filterKds(filter, btn) {
+        kdsFilter = filter;
+        document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderKds();
+    }
 
-function renderKds() {
-    const grid = document.getElementById('kdsGrid');
-    grid.innerHTML = '';
+    function renderKds() {
+        const grid = document.getElementById('kdsGrid');
+        grid.innerHTML = '';
 
-    const filtered = kdsFilter === 'all' 
-        ? tickets 
-        : tickets.filter(t => (t.status || 'received').toLowerCase() === kdsFilter.toLowerCase());
+        const filtered = kdsFilter === 'all'
+            ? tickets
+            : tickets.filter(t => (t.status || 'received').toLowerCase() === kdsFilter.toLowerCase());
 
-    const activeTickets = tickets.filter(t => t.status !== 'delivered');
-    document.getElementById('kdsTicketCount').textContent = `${activeTickets.length} Active Tickets`;
+        const activeTickets = tickets.filter(t => t.status !== 'delivered');
+        document.getElementById('kdsTicketCount').textContent = `${activeTickets.length} Active Tickets`;
 
-    if (filtered.length === 0) {
-        grid.innerHTML = `
+        if (filtered.length === 0) {
+            grid.innerHTML = `
             <div class="col-12">
                 <div class="ui-empty-state">
                     <div class="ui-empty-icon"><i class="fas fa-fire"></i></div>
@@ -164,30 +175,30 @@ function renderKds() {
                 </div>
             </div>
         `;
-        return;
-    }
+            return;
+        }
 
-    filtered.forEach(ticket => {
-        const col = document.createElement('div');
-        col.className = 'col-12 col-md-6 col-xl-4';
+        filtered.forEach(ticket => {
+            const col = document.createElement('div');
+            col.className = 'col-12 col-md-6 col-xl-4';
 
-        const statusClass = ticket.status === 'ready' ? 'ready' : (ticket.status === 'preparing' ? 'preparing' : 'urgent');
-        const tid = ticket.id || ticket.order_no || ticket.order_id;
+            const statusClass = ticket.status === 'ready' ? 'ready' : (ticket.status === 'preparing' ? 'preparing' : 'urgent');
+            const tid = ticket.id || ticket.order_no || ticket.order_id;
 
-        const destBadge = ticket.table_number 
-            ? `<span class="badge bg-primary text-white fw-bold px-2 py-1 rounded" style="font-size: 13px;"><i class="fas fa-chair me-1"></i>Table ${ticket.table_number}</span>`
-            : `<span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded" style="font-size: 13px;"><i class="fas fa-bed me-1"></i>Room ${ticket.room_number || '204'}</span>`;
+            const destBadge = ticket.table_number
+                ? `<span class="badge bg-primary text-white fw-bold px-2 py-1 rounded" style="font-size: 13px;"><i class="fas fa-chair me-1"></i>Table ${ticket.table_number}</span>`
+                : `<span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded" style="font-size: 13px;"><i class="fas fa-bed me-1"></i>Room ${ticket.room_number || '204'}</span>`;
 
-        const itemsHtml = (ticket.items || []).map(i => `
+            const itemsHtml = (ticket.items || []).map(i => `
             <div class="ticket-item d-flex justify-content-between align-items-center">
                 <span><i class="fas fa-circle text-warning me-2" style="font-size: 8px;"></i>${i.name}</span>
                 <span class="badge bg-warning text-dark fw-bold px-2 py-1">${i.qty}x</span>
             </div>
         `).join('');
 
-        col.innerHTML = `
+            col.innerHTML = `
             <div class="kds-card ${statusClass}">
-                <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.2) !important;">
+                <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom" style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                     <div class="d-flex align-items-center gap-2">
                         ${destBadge}
                         <span style="color: var(--text-secondary); font-size: 12px;">#${ticket.order_no || ticket.order_id || tid}</span>
@@ -201,15 +212,15 @@ function renderKds() {
                     <div class="small text-secondary mb-2"><i class="fas fa-user me-1"></i> Guest: <strong class="text-light">${ticket.guest_name || 'Guest'}</strong></div>
                     ${itemsHtml}
                     ${ticket.delivery_notes || ticket.notes ? `
-                        <div class="mt-2 p-2 rounded" style="background: rgba(15,26,42,0.8); border: 1px dashed rgba(212,175,55,0.25); font-size: 12px; color: var(--text-secondary);">
+                        <div class="mt-2 p-2 rounded" style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px dashed color-mix(in srgb, var(--teal) 25%, transparent); font-size: 12px; color: var(--text-secondary);">
                             <i class="fas fa-utensils text-warning me-1"></i> Chef note: ${ticket.delivery_notes || ticket.notes}
                         </div>
                     ` : ''}
                 </div>
 
-                <div class="d-flex gap-2 justify-content-between pt-2 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+                <div class="d-flex gap-2 justify-content-between pt-2 border-top" style="border-color: color-mix(in srgb, var(--text) 8%, transparent) !important;">
                     ${ticket.status === 'received' ? `
-                        <button class="btn btn-secondary-glass w-100 fw-bold" onclick="advanceTicket('${tid}', 'preparing')" style="font-size: 12px; padding: 8px 12px; border-color: #fbbc05; color: #fbbc05;">
+                        <button class="btn btn-secondary-glass w-100 fw-bold" onclick="advanceTicket('${tid}', 'preparing')" style="font-size: 12px; padding: 8px 12px; border-color: var(--warn); color: var(--warn);">
                             <i class="fas fa-fire me-1"></i> Start Cooking
                         </button>
                     ` : ''}
@@ -219,44 +230,44 @@ function renderKds() {
                         </button>
                     ` : ''}
                     ${ticket.status === 'ready' ? `
-                        <div class="w-100 text-center py-2 rounded" style="background: rgba(0,134,112,0.25); border: 1px solid #008670; color: #2ee59d; font-size: 13px; font-weight: bold;">
+                        <div class="w-100 text-center py-2 rounded" style="background: color-mix(in srgb, var(--teal) 25%, transparent); border: 1px solid var(--teal); color: var(--teal); font-size: 13px; font-weight: bold;">
                             <i class="fas fa-bell me-1 text-warning"></i> Cooked! Waiter Alerted for Table Pickup
                         </div>
                     ` : ''}
                 </div>
             </div>
         `;
-        grid.appendChild(col);
-    });
-}
-
-async function advanceTicket(orderId, nextStatus) {
-    try {
-        const res = await fetch(`/api/orders/${orderId}/status`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: nextStatus })
+            grid.appendChild(col);
         });
-        const json = await res.json();
-        if (json.ok) {
-            if (window.Toast) {
-                Toast.success(nextStatus === 'ready' ? `Order marked cooked! Waiter notified for table delivery.` : `Order progressed to ${nextStatus}`);
-            } else if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Ticket progressed to ${nextStatus}`);
-            }
-            const t = tickets.find(x => (x.id === orderId || x.order_no === orderId || x.order_id === orderId));
-            if (t) t.status = nextStatus;
-            renderKds();
-        } else {
-            const errMsg = json.message || 'Failed to advance ticket status';
-            if (window.Toast) Toast.error(errMsg);
-            else if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
-        }
-    } catch (e) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error');
     }
-}
 
-document.addEventListener('DOMContentLoaded', fetchKitchenTickets);
+    async function advanceTicket(orderId, nextStatus) {
+        try {
+            const res = await fetch(`/api/orders/${orderId}/status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: nextStatus })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                if (window.Toast) {
+                    Toast.success(nextStatus === 'ready' ? `Order marked cooked! Waiter notified for table delivery.` : `Order progressed to ${nextStatus}`);
+                } else if (window.AppConventions && AppConventions.Toast) {
+                    AppConventions.Toast.success(`Ticket progressed to ${nextStatus}`);
+                }
+                const t = tickets.find(x => (x.id === orderId || x.order_no === orderId || x.order_id === orderId));
+                if (t) t.status = nextStatus;
+                renderKds();
+            } else {
+                const errMsg = json.message || 'Failed to advance ticket status';
+                if (window.Toast) Toast.error(errMsg);
+                else if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+            }
+        } catch (e) {
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchKitchenTickets);
 </script>
 {% endblock %}

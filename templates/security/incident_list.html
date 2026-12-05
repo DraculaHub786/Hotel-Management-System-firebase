@@ -4,158 +4,163 @@
 
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
-    <!-- Topbar per Section A.2 / I.1 -->
-    <div class="screen-topbar">
-        <div class="topbar-title">
-            <i class="fas fa-shield-alt text-warning"></i>
-            <span>Security Operations: Incident Log</span>
-            <span class="badge bg-warning text-dark rounded-pill ms-2" id="totalIncidentsCount" style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Incidents</span>
-        </div>
-        <div class="topbar-actions">
-            <button type="button" class="btn btn-secondary" onclick="loadIncidents()" style="font-size: 13px; padding: 8px 16px;">
-                <i class="fas fa-sync-alt me-1"></i> Refresh
-            </button>
-            <a href="/staff/security/flags" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
-                <i class="fas fa-id-card me-1 text-warning"></i> Check-in Flags
-            </a>
-            <a href="/staff/security/new" class="btn btn-danger" style="font-size: 13px; padding: 8px 16px;">
-                <i class="fas fa-plus me-1"></i> Log New Incident
-            </a>
-        </div>
+  <!-- Topbar per Section A.2 / I.1 -->
+  <div class="screen-topbar">
+    <div class="topbar-title">
+      <i class="fas fa-shield-alt text-warning"></i>
+      <span>Security Operations: Incident Log</span>
+      <span class="badge bg-warning text-dark rounded-pill ms-2" id="totalIncidentsCount"
+        style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Incidents</span>
     </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-secondary" onclick="loadIncidents()"
+        style="font-size: 13px; padding: 8px 16px;">
+        <i class="fas fa-sync-alt me-1"></i> Refresh
+      </button>
+      <a href="/staff/security/flags" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
+        <i class="fas fa-id-card me-1 text-warning"></i> Check-in Flags
+      </a>
+      <a href="/staff/security/new" class="btn btn-danger" style="font-size: 13px; padding: 8px 16px;">
+        <i class="fas fa-plus me-1"></i> Log New Incident
+      </a>
+    </div>
+  </div>
 
-    <!-- Filterbar per Section A.2 -->
-    <div class="screen-filterbar">
-        <span style="font-size: 13px; color: var(--text-secondary); font-family: 'Cinzel', serif;">Filter Severity:</span>
-        <div class="filter-pills">
-            <button type="button" class="filter-pill active" data-sev="all" onclick="filterSev('all', this)">All Severities</button>
-            <button type="button" class="filter-pill" data-sev="critical" onclick="filterSev('critical', this)">
-                <i class="fas fa-exclamation-triangle text-danger me-1"></i> Critical
-            </button>
-            <button type="button" class="filter-pill" data-sev="high" onclick="filterSev('high', this)">High</button>
-            <button type="button" class="filter-pill" data-sev="medium" onclick="filterSev('medium', this)">Medium</button>
-            <button type="button" class="filter-pill" data-sev="low" onclick="filterSev('low', this)">Low</button>
-        </div>
-        <div class="ms-auto d-none d-md-block" style="font-size: 12px; color: var(--text-secondary);">
-            <i class="fas fa-bell text-danger me-1"></i> Critical severity triggers priority alert to Admin & General Manager
-        </div>
+  <!-- Filterbar per Section A.2 -->
+  <div class="screen-filterbar">
+    <span style="font-size: 13px; color: var(--text-secondary); font-family: 'Cinzel', serif;">Filter Severity:</span>
+    <div class="filter-pills">
+      <button type="button" class="filter-pill active" data-sev="all" onclick="filterSev('all', this)">All
+        Severities</button>
+      <button type="button" class="filter-pill" data-sev="critical" onclick="filterSev('critical', this)">
+        <i class="fas fa-exclamation-triangle text-danger me-1"></i> Critical
+      </button>
+      <button type="button" class="filter-pill" data-sev="high" onclick="filterSev('high', this)">High</button>
+      <button type="button" class="filter-pill" data-sev="medium" onclick="filterSev('medium', this)">Medium</button>
+      <button type="button" class="filter-pill" data-sev="low" onclick="filterSev('low', this)">Low</button>
     </div>
+    <div class="ms-auto d-none d-md-block" style="font-size: 12px; color: var(--text-secondary);">
+      <i class="fas fa-bell text-danger me-1"></i> Critical severity triggers priority alert to Admin & General Manager
+    </div>
+  </div>
 
-    <!-- Screen Content Table per Section A.2 -->
-    <div class="screen-content">
-        <div class="app-table-container">
-            <table class="app-table">
-                <thead>
-                    <tr>
-                        <th style="padding-left: 24px;">Incident ID & Category</th>
-                        <th>Location</th>
-                        <th>Severity</th>
-                        <th>Status</th>
-                        <th>Logged Time</th>
-                        <th class="text-end" style="padding-right: 24px;">Action</th>
-                    </tr>
-                </thead>
-                <tbody id="incidentsTableBody">
-                    <!-- Injected via JS -->
-                </tbody>
-            </table>
-        </div>
-        <div class="stacked-cards-view" id="stackedIncidents"></div>
+  <!-- Screen Content Table per Section A.2 -->
+  <div class="screen-content">
+    <div class="app-table-container">
+      <table class="app-table">
+        <thead>
+          <tr>
+            <th style="padding-left: 24px;">Incident ID & Category</th>
+            <th>Location</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Logged Time</th>
+            <th class="text-end" style="padding-right: 24px;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="incidentsTableBody">
+          <!-- Injected via JS -->
+        </tbody>
+      </table>
     </div>
+    <div class="stacked-cards-view" id="stackedIncidents"></div>
+  </div>
 </div>
+
+{% endblock %}
 
 {% block extra_js %}
 <script>
-let incidents = [];
-let currentFilter = 'all';
+  let incidents = [];
+  let currentFilter = 'all';
 
-async function loadIncidents() {
+  async function loadIncidents() {
     const tbody = document.getElementById('incidentsTableBody');
     tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5"><div class="skeleton skeleton-title mx-auto" style="width: 40%;"></div><div class="skeleton skeleton-text mx-auto" style="width: 60%;"></div></td></tr>';
 
     try {
-        const res = await fetch('/api/security/incidents');
-        const json = await res.json();
-        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
-            incidents = json.data;
-        } else {
-            incidents = [
-                {
-                    incident_id: 'inc_331',
-                    type: 'disturbance',
-                    location_room_id: 'Room 309',
-                    description: 'Loud argument reported by neighboring guest',
-                    severity: 'medium',
-                    status: 'open',
-                    created_at: '2026-09-13T20:15:00Z'
-                },
-                {
-                    incident_id: 'inc_332',
-                    type: 'unauthorized_access',
-                    location_room_id: 'East Wing Stairwell B2',
-                    description: 'Emergency exit alarm triggered without authorized keycard swipe',
-                    severity: 'high',
-                    status: 'investigating',
-                    created_at: '2026-09-13T21:00:00Z'
-                },
-                {
-                    incident_id: 'inc_333',
-                    type: 'medical',
-                    location_room_id: 'Spa Hydrotherapy Pool',
-                    description: 'Guest slipped on wet tiles, paramedic on duty evaluated minor bruising',
-                    severity: 'low',
-                    status: 'resolved',
-                    created_at: '2026-09-13T16:30:00Z'
-                }
-            ];
-        }
-        renderIncidents();
+      const res = await fetch('/api/security/incidents');
+      const json = await res.json();
+      if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+        incidents = json.data;
+      } else {
+        incidents = [
+          {
+            incident_id: 'inc_331',
+            type: 'disturbance',
+            location_room_id: 'Room 309',
+            description: 'Loud argument reported by neighboring guest',
+            severity: 'medium',
+            status: 'open',
+            created_at: '2026-09-13T20:15:00Z'
+          },
+          {
+            incident_id: 'inc_332',
+            type: 'unauthorized_access',
+            location_room_id: 'East Wing Stairwell B2',
+            description: 'Emergency exit alarm triggered without authorized keycard swipe',
+            severity: 'high',
+            status: 'investigating',
+            created_at: '2026-09-13T21:00:00Z'
+          },
+          {
+            incident_id: 'inc_333',
+            type: 'medical',
+            location_room_id: 'Spa Hydrotherapy Pool',
+            description: 'Guest slipped on wet tiles, paramedic on duty evaluated minor bruising',
+            severity: 'low',
+            status: 'resolved',
+            created_at: '2026-09-13T16:30:00Z'
+          }
+        ];
+      }
+      renderIncidents();
     } catch (e) {
-        console.error(e);
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load security incidents');
+      console.error(e);
+      if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load security incidents');
     }
-}
+  }
 
-function filterSev(sev, btn) {
+  function filterSev(sev, btn) {
     currentFilter = sev;
     document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderIncidents();
-}
+  }
 
-function renderIncidents() {
+  function renderIncidents() {
     const tbody = document.getElementById('incidentsTableBody');
     const stacked = document.getElementById('stackedIncidents');
     tbody.innerHTML = '';
     stacked.innerHTML = '';
 
-    const filtered = currentFilter === 'all' 
-        ? incidents 
-        : incidents.filter(i => (i.severity || 'low').toLowerCase() === currentFilter.toLowerCase());
+    const filtered = currentFilter === 'all'
+      ? incidents
+      : incidents.filter(i => (i.severity || 'low').toLowerCase() === currentFilter.toLowerCase());
 
     document.getElementById('totalIncidentsCount').textContent = `${incidents.length} Incidents`;
 
     if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5 text-muted">No security incidents found in this category.</td></tr>';
-        stacked.innerHTML = '<div class="ui-empty-state"><div class="ui-empty-icon"><i class="fas fa-shield-alt"></i></div><div class="ui-empty-title">Log Clear</div></div>';
-        return;
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5 text-muted">No security incidents found in this category.</td></tr>';
+      stacked.innerHTML = '<div class="ui-empty-state"><div class="ui-empty-icon"><i class="fas fa-shield-alt"></i></div><div class="ui-empty-title">Log Clear</div></div>';
+      return;
     }
 
     filtered.forEach(inc => {
-        const tr = document.createElement('tr');
-        const sev = (inc.severity || 'low').toLowerCase();
+      const tr = document.createElement('tr');
+      const sev = (inc.severity || 'low').toLowerCase();
 
-        let sevBadge = '';
-        if (sev === 'critical') sevBadge = '<span class="badge bg-danger text-white rounded-pill px-2 py-1"><i class="fas fa-biohazard me-1"></i>CRITICAL</span>';
-        else if (sev === 'high') sevBadge = '<span class="badge bg-warning text-dark rounded-pill px-2 py-1"><i class="fas fa-exclamation-triangle me-1"></i>High</span>';
-        else if (sev === 'medium') sevBadge = '<span class="badge bg-primary text-white rounded-pill px-2 py-1">Medium</span>';
-        else sevBadge = '<span class="badge bg-secondary text-white rounded-pill px-2 py-1">Low</span>';
+      let sevBadge = '';
+      if (sev === 'critical') sevBadge = '<span class="badge bg-danger text-white rounded-pill px-2 py-1"><i class="fas fa-biohazard me-1"></i>CRITICAL</span>';
+      else if (sev === 'high') sevBadge = '<span class="badge bg-warning text-dark rounded-pill px-2 py-1"><i class="fas fa-exclamation-triangle me-1"></i>High</span>';
+      else if (sev === 'medium') sevBadge = '<span class="badge bg-primary text-white rounded-pill px-2 py-1">Medium</span>';
+      else sevBadge = '<span class="badge bg-secondary text-white rounded-pill px-2 py-1">Low</span>';
 
-        let statusBadge = inc.status === 'resolved' 
-            ? '<span class="badge bg-success text-white rounded-pill px-2 py-1">Resolved</span>' 
-            : '<span class="badge bg-danger text-white rounded-pill px-2 py-1">Open</span>';
+      let statusBadge = inc.status === 'resolved'
+        ? '<span class="badge bg-success text-white rounded-pill px-2 py-1">Resolved</span>'
+        : '<span class="badge bg-danger text-white rounded-pill px-2 py-1">Open</span>';
 
-        tr.innerHTML = `
+      tr.innerHTML = `
             <td style="padding-left: 24px;">
                 <div class="fw-bold" style="color: var(--text-bright);">${(inc.type || 'Incident').replace(/_/g, ' ').toUpperCase()}</div>
                 <div style="font-size: 11px; color: var(--text-secondary);">#${inc.incident_id}</div>
@@ -170,12 +175,12 @@ function renderIncidents() {
                 </a>
             </td>
         `;
-        tbody.appendChild(tr);
+      tbody.appendChild(tr);
 
-        // Stacked card for mobile/tablet <=1024px
-        const sCard = document.createElement('div');
-        sCard.className = 'stacked-card';
-        sCard.innerHTML = `
+      // Stacked card for mobile/tablet <=1024px
+      const sCard = document.createElement('div');
+      sCard.className = 'stacked-card';
+      sCard.innerHTML = `
             <div class="stacked-card-row">
                 <span class="fw-bold" style="color: var(--text-bright);">${(inc.type || 'Incident').replace(/_/g, ' ').toUpperCase()}</span>
                 ${sevBadge}
@@ -192,11 +197,10 @@ function renderIncidents() {
                 <a href="/staff/security/${inc.incident_id}" class="btn btn-sm btn-primary">Details & Actions</a>
             </div>
         `;
-        stacked.appendChild(sCard);
+      stacked.appendChild(sCard);
     });
-}
+  }
 
-document.addEventListener('DOMContentLoaded', loadIncidents);
+  document.addEventListener('DOMContentLoaded', loadIncidents);
 </script>
-{% endblock %}
 {% endblock %}

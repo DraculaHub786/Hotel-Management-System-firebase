@@ -2,6 +2,36 @@
 
 {% block title %}Maintenance Ticket Queue — Nur-e-Haya Luxury Hotel{% endblock %}
 
+{% block extra_css %}
+<style>
+.ticket-card {
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.ticket-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+}
+.ticket-card.prio-high {
+    border-left: 4px solid var(--danger-color, var(--bad));
+}
+.ticket-card.prio-medium {
+    border-left: 4px solid var(--warning-color, var(--warn));
+}
+.ticket-card.prio-low {
+    border-left: 4px solid var(--secondary-color, var(--clay));
+}
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / J.1 -->
@@ -9,13 +39,16 @@
         <div class="topbar-title">
             <i class="fas fa-tools text-warning"></i>
             <span>Engineering & Maintenance Queue</span>
-            <span class="badge bg-warning text-dark rounded-pill ms-2" id="totalTicketsCount" style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Tickets</span>
+            <span class="badge bg-warning text-dark rounded-pill ms-2" id="totalTicketsCount"
+                style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Tickets</span>
         </div>
         <div class="topbar-actions">
-            <button type="button" class="btn btn-secondary-glass" onclick="loadTickets()" style="font-size: 13px; padding: 8px 16px;">
+            <button type="button" class="btn btn-secondary-glass" onclick="loadTickets()"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-sync-alt me-1"></i> Refresh
             </button>
-            <a href="/staff/front-desk/rooms" class="btn btn-secondary-glass" style="font-size: 13px; padding: 8px 16px;">
+            <a href="/staff/front-desk/rooms" class="btn btn-secondary-glass"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-th me-1"></i> Room Board
             </a>
             <a href="/staff/housekeeping" class="btn btn-gold" style="font-size: 13px; padding: 8px 16px;">
@@ -28,14 +61,16 @@
     <div class="screen-filterbar">
         <span style="font-size: 13px; color: var(--text-secondary); font-family: 'Cinzel', serif;">Filter Status:</span>
         <div class="filter-pills">
-            <button type="button" class="filter-pill active" data-status="all" onclick="setFilter('all', this)">All Tickets</button>
+            <button type="button" class="filter-pill active" data-status="all" onclick="setFilter('all', this)">All
+                Tickets</button>
             <button type="button" class="filter-pill" data-status="reported" onclick="setFilter('reported', this)">
                 <i class="fas fa-bell text-danger me-1"></i> Reported (New)
             </button>
             <button type="button" class="filter-pill" data-status="assigned" onclick="setFilter('assigned', this)">
                 <i class="fas fa-user-check text-warning me-1"></i> Assigned
             </button>
-            <button type="button" class="filter-pill" data-status="in_progress" onclick="setFilter('in_progress', this)">
+            <button type="button" class="filter-pill" data-status="in_progress"
+                onclick="setFilter('in_progress', this)">
                 <i class="fas fa-tools text-info me-1"></i> In Progress
             </button>
             <button type="button" class="filter-pill" data-status="resolved" onclick="setFilter('resolved', this)">
@@ -43,7 +78,8 @@
             </button>
         </div>
         <div class="ms-auto d-none d-md-block" style="font-size: 12px; color: var(--text-secondary);">
-            <i class="fas fa-door-open text-warning me-1"></i> Resolving a ticket auto-clears the maintenance block on the room
+            <i class="fas fa-door-open text-warning me-1"></i> Resolving a ticket auto-clears the maintenance block on
+            the room
         </div>
     </div>
 
@@ -51,111 +87,87 @@
     <div class="row g-3 mt-1" id="ticketsGrid"></div>
 </div>
 
-<style>
-.ticket-card {
-    background: rgba(22, 34, 54, 0.8);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    transition: all 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-.ticket-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
-}
-.ticket-card.prio-high {
-    border-left: 4px solid var(--danger-color, #c70039);
-}
-.ticket-card.prio-medium {
-    border-left: 4px solid var(--warning-color, #ff8c00);
-}
-.ticket-card.prio-low {
-    border-left: 4px solid var(--secondary-color, #104e8b);
-}
-</style>
+
+
+{% endblock %}
 
 {% block extra_js %}
 <script>
-let tickets = [];
-let activeFilter = 'all';
+    let tickets = [];
+    let activeFilter = 'all';
 
-async function loadTickets() {
-    const grid = document.getElementById('ticketsGrid');
-    if (window.AppConventions && AppConventions.AppStates) {
-        AppConventions.AppStates.renderLoading(grid, { count: 3, type: 'card' });
-    }
-
-    try {
-        const res = await fetch('/api/maintenance/tickets');
-        const json = await res.json();
-        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
-            tickets = json.data;
-        } else {
-            tickets = [
-                {
-                    ticket_id: 'tkt_4432',
-                    room_id: '204',
-                    issue_type: 'ac_heating',
-                    description: 'AC unit leaking water near window and making vibrating compressor noise',
-                    priority: 'high',
-                    status: 'reported',
-                    assigned_to: 'Vikram (HVAC Tech)',
-                    created_at: '2026-09-13T19:20:00Z'
-                },
-                {
-                    ticket_id: 'tkt_4433',
-                    room_id: '305',
-                    issue_type: 'plumbing',
-                    description: 'Bathroom sink drain draining slowly, suspected hair clog',
-                    priority: 'medium',
-                    status: 'in_progress',
-                    assigned_to: 'Ramesh (Plumbing Specialist)',
-                    created_at: '2026-09-13T18:10:00Z'
-                },
-                {
-                    ticket_id: 'tkt_4430',
-                    room_id: '101',
-                    issue_type: 'electrical',
-                    description: 'Balcony ambient light bulb flicker repaired with high-efficiency warm LED',
-                    priority: 'low',
-                    status: 'resolved',
-                    resolution_note: 'Installed new 12W LED warm bulb and secured fixture sealing.',
-                    assigned_to: 'Dev (Electrician)',
-                    created_at: '2026-09-13T14:00:00Z'
-                }
-            ];
+    async function loadTickets() {
+        const grid = document.getElementById('ticketsGrid');
+        if (window.AppConventions && AppConventions.AppStates) {
+            AppConventions.AppStates.renderLoading(grid, { count: 3, type: 'card' });
         }
-        renderTickets();
-    } catch (e) {
-        console.error(e);
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load maintenance tickets');
+
+        try {
+            const res = await fetch('/api/maintenance/tickets');
+            const json = await res.json();
+            if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+                tickets = json.data;
+            } else {
+                tickets = [
+                    {
+                        ticket_id: 'tkt_4432',
+                        room_id: '204',
+                        issue_type: 'ac_heating',
+                        description: 'AC unit leaking water near window and making vibrating compressor noise',
+                        priority: 'high',
+                        status: 'reported',
+                        assigned_to: 'Vikram (HVAC Tech)',
+                        created_at: '2026-09-13T19:20:00Z'
+                    },
+                    {
+                        ticket_id: 'tkt_4433',
+                        room_id: '305',
+                        issue_type: 'plumbing',
+                        description: 'Bathroom sink drain draining slowly, suspected hair clog',
+                        priority: 'medium',
+                        status: 'in_progress',
+                        assigned_to: 'Ramesh (Plumbing Specialist)',
+                        created_at: '2026-09-13T18:10:00Z'
+                    },
+                    {
+                        ticket_id: 'tkt_4430',
+                        room_id: '101',
+                        issue_type: 'electrical',
+                        description: 'Balcony ambient light bulb flicker repaired with high-efficiency warm LED',
+                        priority: 'low',
+                        status: 'resolved',
+                        resolution_note: 'Installed new 12W LED warm bulb and secured fixture sealing.',
+                        assigned_to: 'Dev (Electrician)',
+                        created_at: '2026-09-13T14:00:00Z'
+                    }
+                ];
+            }
+            renderTickets();
+        } catch (e) {
+            console.error(e);
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load maintenance tickets');
+        }
     }
-}
 
-function setFilter(filter, btn) {
-    activeFilter = filter;
-    document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    renderTickets();
-}
+    function setFilter(filter, btn) {
+        activeFilter = filter;
+        document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderTickets();
+    }
 
-function renderTickets() {
-    const grid = document.getElementById('ticketsGrid');
-    grid.innerHTML = '';
+    function renderTickets() {
+        const grid = document.getElementById('ticketsGrid');
+        grid.innerHTML = '';
 
-    const filtered = activeFilter === 'all' 
-        ? tickets 
-        : tickets.filter(t => (t.status || 'reported').toLowerCase() === activeFilter.toLowerCase());
+        const filtered = activeFilter === 'all'
+            ? tickets
+            : tickets.filter(t => (t.status || 'reported').toLowerCase() === activeFilter.toLowerCase());
 
-    document.getElementById('totalTicketsCount').textContent = `${tickets.length} Tickets`;
+        document.getElementById('totalTicketsCount').textContent = `${tickets.length} Tickets`;
 
-    if (filtered.length === 0) {
-        grid.innerHTML = `
+        if (filtered.length === 0) {
+            grid.innerHTML = `
             <div class="col-12">
                 <div class="ui-empty-state">
                     <div class="ui-empty-icon"><i class="fas fa-tools"></i></div>
@@ -164,23 +176,23 @@ function renderTickets() {
                 </div>
             </div>
         `;
-        return;
-    }
+            return;
+        }
 
-    filtered.forEach(ticket => {
-        const col = document.createElement('div');
-        col.className = 'col-12 col-md-6 col-xl-4';
+        filtered.forEach(ticket => {
+            const col = document.createElement('div');
+            col.className = 'col-12 col-md-6 col-xl-4';
 
-        const prio = (ticket.priority || 'medium').toLowerCase();
-        let statusBadge = '';
-        if (ticket.status === 'resolved') statusBadge = '<span class="badge bg-success text-white rounded-pill px-2 py-1">Resolved</span>';
-        else if (ticket.status === 'in_progress') statusBadge = '<span class="badge bg-warning text-dark rounded-pill px-2 py-1"><i class="fas fa-spinner fa-spin me-1"></i>In Progress</span>';
-        else if (ticket.status === 'assigned') statusBadge = '<span class="badge bg-info text-dark rounded-pill px-2 py-1">Assigned</span>';
-        else statusBadge = '<span class="badge bg-danger text-white rounded-pill px-2 py-1">Reported</span>';
+            const prio = (ticket.priority || 'medium').toLowerCase();
+            let statusBadge = '';
+            if (ticket.status === 'resolved') statusBadge = '<span class="badge bg-success text-white rounded-pill px-2 py-1">Resolved</span>';
+            else if (ticket.status === 'in_progress') statusBadge = '<span class="badge bg-warning text-dark rounded-pill px-2 py-1"><i class="fas fa-spinner fa-spin me-1"></i>In Progress</span>';
+            else if (ticket.status === 'assigned') statusBadge = '<span class="badge bg-info text-dark rounded-pill px-2 py-1">Assigned</span>';
+            else statusBadge = '<span class="badge bg-danger text-white rounded-pill px-2 py-1">Reported</span>';
 
-        col.innerHTML = `
+            col.innerHTML = `
             <div class="ticket-card prio-${prio}">
-                <div class="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.2) !important;">
+                <div class="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom" style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                     <div>
                         <span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded me-1" style="font-size: 12px;">Room ${ticket.room_id || 'Premises'}</span>
                         <h6 class="fw-bold m-0 mt-1 text-capitalize" style="color: var(--text-bright);">${(ticket.issue_type || 'Defect').replace(/_/g, ' ')}</h6>
@@ -199,14 +211,14 @@ function renderTickets() {
                         <i class="fas fa-user-cog me-1"></i> Assigned: <strong style="color: var(--text-bright);">${ticket.assigned_to || 'Unassigned'}</strong>
                     </div>
                     ${ticket.resolution_note ? `
-                        <div class="mt-2 p-2 rounded small" style="background: rgba(0,134,112,0.15); border: 1px solid rgba(0,134,112,0.3); color: #2ee59d;">
+                        <div class="mt-2 p-2 rounded small" style="background: color-mix(in srgb, var(--teal) 15%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); color: var(--teal);">
                             <i class="fas fa-check-circle me-1"></i> ${ticket.resolution_note}
                         </div>
                     ` : ''}
                 </div>
 
-                <div class="d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
-                    <span class="badge rounded-pill" style="background: rgba(255,255,255,0.1); color: var(--text-secondary); font-size: 10px;">
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: color-mix(in srgb, var(--text) 8%, transparent) !important;">
+                    <span class="badge rounded-pill" style="background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text-secondary); font-size: 10px;">
                         PRIORITY: ${prio.toUpperCase()}
                     </span>
                     <a href="/staff/maintenance/tickets/${ticket.ticket_id}" class="btn btn-gold btn-sm" style="font-size: 12px; padding: 6px 14px;">
@@ -215,11 +227,10 @@ function renderTickets() {
                 </div>
             </div>
         `;
-        grid.appendChild(col);
-    });
-}
+            grid.appendChild(col);
+        });
+    }
 
-document.addEventListener('DOMContentLoaded', loadTickets);
+    document.addEventListener('DOMContentLoaded', loadTickets);
 </script>
-{% endblock %}
 {% endblock %}

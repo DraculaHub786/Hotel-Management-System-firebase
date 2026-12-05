@@ -2,494 +2,83 @@
 
 {% block title %}Revenue & Power BI Intelligence — Admin — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block content %}
-<div class="screen-shell" style="max-width: 1480px; margin: 0 auto; padding: 25px 20px 60px;">
-    <!-- Topbar per Reference 4: Power BI / Revenue Dashboard -->
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom" style="border-color: rgba(212, 175, 55, 0.18) !important;">
-        <div>
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-1" style="background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.3); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--primary-color); font-weight: 700;">
-                <i class="fas fa-chart-pie"></i> Executive Power BI Intelligence
-            </div>
-            <h1 style="font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; color: var(--text-bright); margin: 0;">
-                Revenue &amp; Operational Analytics
-            </h1>
-        </div>
-
-        <!-- Search Bar with ⌘K & Time Filter Pills -->
-        <div class="d-flex flex-wrap align-items-center gap-3">
-            <div class="bi-search-pill" style="position: relative; min-width: 240px;">
-                <i class="fas fa-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 12px;"></i>
-                <input type="text" placeholder="Search analytics, wings..." style="width: 100%; padding: 7px 55px 7px 34px; border-radius: 999px; background: rgba(16, 28, 46, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); color: #fff9e6; font-size: 12.5px; outline: none;">
-                <span style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; font-size: 10px; padding: 2px 6px; color: var(--text-secondary); font-weight: 700;">⌘K</span>
-            </div>
-
-            <div class="filter-pills d-flex gap-1" id="revenueRangePills">
-                <button type="button" class="filter-pill" data-range="today" onclick="fetchRevenue('today', this)">Today</button>
-                <button type="button" class="filter-pill" data-range="7d" onclick="fetchRevenue('7d', this)">7 Days</button>
-                <button type="button" class="filter-pill active" data-range="30d" onclick="fetchRevenue('30d', this)">30 Days</button>
-                <button type="button" class="filter-pill" data-range="custom" onclick="fetchRevenue('custom', this)">Custom</button>
-            </div>
-
-            <button type="button" class="btn btn-secondary-glass btn-sm" onclick="fetchRevenue('30d')" style="border-radius: 999px; padding: 7px 16px;">
-                <i class="fas fa-sync-alt me-1"></i> Refresh
-            </button>
-        </div>
-    </div>
-
-    <!-- 4 Top KPI Metric Cards per Reference 4 -->
-    <div class="row g-3 mb-4">
-        <!-- KPI 1: New Booking -->
-        <div class="col-12 col-sm-6 col-lg-3">
-            <div class="bi-kpi-card p-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="bi-kpi-label">New booking</span>
-                    <i class="fas fa-user-plus text-primary-light" style="font-size: 14px; opacity: 0.8;"></i>
-                </div>
-                <div class="bi-kpi-figure" id="kpiBookings">845</div>
-                <div class="bi-kpi-trend trend-up">
-                    <i class="fas fa-arrow-up me-1"></i> 8.70% from last week
-                </div>
-            </div>
-        </div>
-
-        <!-- KPI 2: Check In -->
-        <div class="col-12 col-sm-6 col-lg-3">
-            <div class="bi-kpi-card p-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="bi-kpi-label">Check In</span>
-                    <i class="fas fa-sign-in-alt text-info" style="font-size: 14px; opacity: 0.8;"></i>
-                </div>
-                <div class="bi-kpi-figure" id="kpiCheckIn">221</div>
-                <div class="bi-kpi-trend trend-up" style="color: #9d7bff;">
-                    <i class="fas fa-arrow-up me-1"></i> 8.70% from last week
-                </div>
-            </div>
-        </div>
-
-        <!-- KPI 3: Checked Out -->
-        <div class="col-12 col-sm-6 col-lg-3">
-            <div class="bi-kpi-card p-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="bi-kpi-label">Checked out</span>
-                    <i class="fas fa-sign-out-alt text-danger" style="font-size: 14px; opacity: 0.8;"></i>
-                </div>
-                <div class="bi-kpi-figure" id="kpiCheckOut">150</div>
-                <div class="bi-kpi-trend trend-down">
-                    <i class="fas fa-arrow-down me-1"></i> 8.70% from last week
-                </div>
-            </div>
-        </div>
-
-        <!-- KPI 4: Revenue -->
-        <div class="col-12 col-sm-6 col-lg-3">
-            <div class="bi-kpi-card p-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="bi-kpi-label">Total Revenue</span>
-                    <i class="fas fa-wallet text-warning" style="font-size: 14px; opacity: 0.8;"></i>
-                </div>
-                <div class="bi-kpi-figure" id="kpiRevenue" style="color: var(--primary-color);">₹8,12,400</div>
-                <div class="bi-kpi-trend trend-up">
-                    <i class="fas fa-arrow-up me-1"></i> 8.70% from last week
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Grid: 70% Analytics & Visuals (Left) + 30% Calendar & Tasks (Right) -->
-    <div class="row g-4">
-        <!-- LEFT 70% COLUMN -->
-        <div class="col-12 col-xl-8">
-            <!-- Row: Occupancy Area Chart & Platform Donut Chart per Reference 4 -->
-            <div class="row g-3 mb-3">
-                <!-- Occupancy Chart Card -->
-                <div class="col-12 col-lg-7">
-                    <div class="bi-card p-4 h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div>
-                                <h3 class="bi-card-title m-0">Occupancy</h3>
-                                <span class="text-secondary small">Real-time room occupancy curve</span>
-                            </div>
-                            <div class="dropdown">
-                                <span class="bi-select-pill">Week <i class="fas fa-chevron-down ms-1" style="font-size: 10px;"></i></span>
-                            </div>
-                        </div>
-
-                        <!-- Smooth Wave Area Chart SVG with Interactive Badge 46% +5% -->
-                        <div style="position: relative; height: 180px;" class="mt-2">
-                            <svg viewBox="0 0 500 160" class="w-100 h-100" style="overflow: visible;">
-                                <defs>
-                                    <linearGradient id="occupancyGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#b692fe" stop-opacity="0.45" />
-                                        <stop offset="100%" stop-color="#b692fe" stop-opacity="0.0" />
-                                    </linearGradient>
-                                </defs>
-                                <!-- Area Fill -->
-                                <path d="M 10,130 C 70,130 90,60 150,60 C 200,60 220,105 260,85 C 310,60 340,30 400,30 C 450,30 470,60 490,60 L 490,150 L 10,150 Z" fill="url(#occupancyGrad)" />
-                                <!-- Stroke Line -->
-                                <path d="M 10,130 C 70,130 90,60 150,60 C 200,60 220,105 260,85 C 310,60 340,30 400,30 C 450,30 470,60 490,60" fill="none" stroke="#a47cf3" stroke-width="3" stroke-linecap="round" />
-                                <!-- Highlight Point at center -->
-                                <circle cx="260" cy="85" r="5" fill="#fff" stroke="#a47cf3" stroke-width="3" />
-                            </svg>
-                            <!-- Tooltip Badge 46% +5% per Reference 4 -->
-                            <div style="position: absolute; top: 46px; left: 47%; transform: translateX(-50%); background: #16243a; border: 1px solid rgba(212,175,55,0.4); border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: #fff9e6; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
-                                46% <span style="color: #2ee59d; font-size: 10px;">+5%</span>
-                            </div>
-                        </div>
-
-                        <!-- Weekday markers 0 S M T W T F S -->
-                        <div class="d-flex justify-content-between text-secondary pt-2 border-top" style="border-color: rgba(212,175,55,0.12) !important; font-size: 11px;">
-                            <span>0</span><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Booking by Platform Donut Chart Card per Reference 4 -->
-                <div class="col-12 col-lg-5">
-                    <div class="bi-card p-4 h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h3 class="bi-card-title m-0">Booking by platform</h3>
-                            <span class="text-secondary" style="cursor: pointer;"><i class="fas fa-ellipsis-h"></i></span>
-                        </div>
-
-                        <!-- Donut Chart & Legend -->
-                        <div class="d-flex align-items-center justify-content-center my-2" style="height: 140px;">
-                            <svg viewBox="0 0 100 100" style="width: 130px; height: 130px; transform: rotate(-90deg);">
-                                <!-- Circle 1: Direct 61% (#6875f5) -->
-                                <circle cx="50" cy="50" r="38" fill="transparent" stroke="#6875f5" stroke-width="15" stroke-dasharray="238.7" stroke-dashoffset="93" />
-                                <!-- Circle 2: Booking.com 13% (#38bdf8) -->
-                                <circle cx="50" cy="50" r="38" fill="transparent" stroke="#38bdf8" stroke-width="15" stroke-dasharray="238.7" stroke-dashoffset="207" />
-                                <!-- Circle 3: Airbnb 11% (#f472b6) -->
-                                <circle cx="50" cy="50" r="38" fill="transparent" stroke="#f472b6" stroke-width="15" stroke-dasharray="238.7" stroke-dashoffset="212" />
-                                <!-- Circle 4: Social 6% (#f59e0b) -->
-                                <circle cx="50" cy="50" r="38" fill="transparent" stroke="#d4af37" stroke-width="15" stroke-dasharray="238.7" stroke-dashoffset="224" />
-                            </svg>
-                        </div>
-
-                        <!-- Legend items with dots -->
-                        <div class="d-flex flex-column gap-1" style="font-size: 11.5px;">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <span class="d-flex align-items-center gap-2"><span class="bi-dot" style="background: #6875f5;"></span> 61% direct booking</span>
-                                <strong style="color: #fff9e6;">61%</strong>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between">
-                                <span class="d-flex align-items-center gap-2"><span class="bi-dot" style="background: #38bdf8;"></span> 13% Booking.red.com</span>
-                                <strong style="color: #fff9e6;">13%</strong>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between">
-                                <span class="d-flex align-items-center gap-2"><span class="bi-dot" style="background: #f472b6;"></span> 11% Air BnB</span>
-                                <strong style="color: #fff9e6;">11%</strong>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between">
-                                <span class="d-flex align-items-center gap-2"><span class="bi-dot" style="background: #d4af37;"></span> 6% Social &amp; Others</span>
-                                <strong style="color: #fff9e6;">15%</strong>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Row: Revenue Overview, 7-Day Bar Chart & Live Arrivals per Reference 4 -->
-            <div class="row g-3">
-                <!-- Revenue Overview Card with Progress Bars -->
-                <div class="col-12 col-lg-6">
-                    <div class="bi-card p-4 h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h3 class="bi-card-title m-0">Revenue overview</h3>
-                            <span class="bi-select-pill">30 days <i class="fas fa-chevron-down ms-1" style="font-size: 10px;"></i></span>
-                        </div>
-                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">Total revenue</div>
-                        <div style="font-family: 'Cinzel', serif; font-size: 24px; font-weight: 800; color: var(--text-bright); margin-bottom: 14px;">
-                            $41,23,457
-                        </div>
-
-                        <!-- Offline vs Platform revenue split -->
-                        <div class="d-flex justify-content-between mb-3 pb-3 border-bottom" style="border-color: rgba(212,175,55,0.12) !important;">
-                            <div>
-                                <div style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-edit me-1 text-warning"></i> Offline revenue</div>
-                                <strong style="color: #fff9e6; font-size: 14px;">$31,23,457</strong>
-                            </div>
-                            <div>
-                                <div style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-desktop me-1 text-info"></i> Platform revenue</div>
-                                <strong style="color: #fff9e6; font-size: 14px;">$10,000</strong>
-                            </div>
-                        </div>
-
-                        <!-- Channel Progress Bars per Reference 4 -->
-                        <div class="d-flex flex-column gap-2" style="font-size: 12px;">
-                            <div>
-                                <div class="d-flex justify-content-between mb-1">
-                                    <span style="color: #cbd5e0;">Booking.red.com</span>
-                                    <strong style="color: #fff9e6;">76%</strong>
-                                </div>
-                                <div class="progress" style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 999px;">
-                                    <div class="progress-bar" style="width: 76%; background: #38bdf8; border-radius: 999px;"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="d-flex justify-content-between mb-1">
-                                    <span style="color: #cbd5e0;">Airbnb</span>
-                                    <strong style="color: #fff9e6;">76%</strong>
-                                </div>
-                                <div class="progress" style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 999px;">
-                                    <div class="progress-bar" style="width: 76%; background: #a47cf3; border-radius: 999px;"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="d-flex justify-content-between mb-1">
-                                    <span style="color: #cbd5e0;">Social media</span>
-                                    <strong style="color: #fff9e6;">76%</strong>
-                                </div>
-                                <div class="progress" style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 999px;">
-                                    <div class="progress-bar" style="width: 76%; background: var(--primary-color); border-radius: 999px;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 7-Day Reservation Bar Chart & Arrivals Table -->
-                <div class="col-12 col-lg-6">
-                    <div class="bi-card p-4 mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h3 class="bi-card-title m-0">Reservation</h3>
-                            <span class="bi-select-pill">Last 7 days <i class="fas fa-chevron-down ms-1" style="font-size: 10px;"></i></span>
-                        </div>
-                        <!-- Capsule Bars SVG per Reference 4 (10 Jan - 16 Jan) -->
-                        <div style="height: 120px;" class="mt-2">
-                            <svg viewBox="0 0 350 110" class="w-100 h-100">
-                                <!-- Horizontal guide lines -->
-                                <line x1="20" y1="20" x2="340" y2="20" stroke="rgba(255,255,255,0.05)" />
-                                <line x1="20" y1="55" x2="340" y2="55" stroke="rgba(255,255,255,0.05)" />
-                                <line x1="20" y1="90" x2="340" y2="90" stroke="rgba(255,255,255,0.05)" />
-
-                                <!-- Bars for 7 days -->
-                                <rect x="35" y="45" width="14" height="45" rx="7" fill="#bca1ff" opacity="0.85" />
-                                <rect x="80" y="25" width="14" height="65" rx="7" fill="#bca1ff" opacity="0.9" />
-                                <rect x="125" y="40" width="14" height="50" rx="7" fill="#bca1ff" opacity="0.85" />
-                                <rect x="170" y="30" width="14" height="60" rx="7" fill="#bca1ff" opacity="0.9" />
-                                <rect x="215" y="55" width="14" height="35" rx="7" fill="#bca1ff" opacity="0.85" />
-                                <rect x="260" y="22" width="14" height="68" rx="7" fill="#bca1ff" opacity="0.9" />
-                                <rect x="305" y="35" width="14" height="55" rx="7" fill="#bca1ff" opacity="0.85" />
-
-                                <!-- Labels -->
-                                <text x="32" y="105" font-size="9" fill="#9c9281">10 Jan</text>
-                                <text x="77" y="105" font-size="9" fill="#9c9281">11 Jan</text>
-                                <text x="122" y="105" font-size="9" fill="#9c9281">12 Jan</text>
-                                <text x="167" y="105" font-size="9" fill="#9c9281">13 Jan</text>
-                                <text x="212" y="105" font-size="9" fill="#9c9281">14 Jan</text>
-                                <text x="257" y="105" font-size="9" fill="#9c9281">15 Jan</text>
-                                <text x="302" y="105" font-size="9" fill="#9c9281">16 Jan</text>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <!-- New Arrival Table per Reference 4 -->
-                    <div class="bi-card p-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h4 style="font-size: 13px; font-weight: 700; color: #fff9e6; margin: 0;">New arrival</h4>
-                            <a href="/admin/bookings" style="font-size: 11px; color: var(--primary-color); text-decoration: none;">View all</a>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-borderless table-sm m-0" style="font-size: 12px; color: #d0c8b6;">
-                                <thead style="color: #8c8272; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 11px;">
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Name</th>
-                                        <th>Time</th>
-                                        <th class="text-end">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="text-secondary">#1234</td>
-                                        <td>
-                                            <span class="d-inline-flex align-items-center gap-1">
-                                                <span class="bi-avatar-mini" style="background: #e28743;">CT</span>
-                                                <span style="color: #fff;">Cs Tariqui</span>
-                                            </span>
-                                        </td>
-                                        <td class="text-secondary">16 minutes ago</td>
-                                        <td class="text-end"><i class="fas fa-ellipsis-h text-secondary" style="cursor: pointer;"></i></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-secondary">#1230</td>
-                                        <td>
-                                            <span class="d-inline-flex align-items-center gap-1">
-                                                <span class="bi-avatar-mini" style="background: #2563eb;">RN</span>
-                                                <span style="color: #fff;">Ronessence</span>
-                                            </span>
-                                        </td>
-                                        <td class="text-secondary">1 hour ago</td>
-                                        <td class="text-end"><i class="fas fa-ellipsis-h text-secondary" style="cursor: pointer;"></i></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-secondary">#1231</td>
-                                        <td>
-                                            <span class="d-inline-flex align-items-center gap-1">
-                                                <span class="bi-avatar-mini" style="background: #059669;">SB</span>
-                                                <span style="color: #fff;">Sabbir</span>
-                                            </span>
-                                        </td>
-                                        <td class="text-secondary">2 hours ago</td>
-                                        <td class="text-end"><i class="fas fa-ellipsis-h text-secondary" style="cursor: pointer;"></i></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT 30% COLUMN: Calendar & Task Widgets per Reference 4 -->
-        <div class="col-12 col-xl-4">
-            <!-- Calendar Widget -->
-            <div class="bi-card p-4 mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="bi-card-title m-0"><i class="fas fa-calendar-alt text-warning me-2"></i>Calender</h3>
-                    <span class="bi-select-pill">Week 4 <i class="fas fa-chevron-down ms-1" style="font-size: 10px;"></i></span>
-                </div>
-
-                <!-- Room tier tabs: Suites, Deluxe, Single, Double -->
-                <div class="d-flex gap-1 mb-3 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.12) !important;">
-                    <button class="bi-room-tab active">Suites</button>
-                    <button class="bi-room-tab">Deluxe</button>
-                    <button class="bi-room-tab">Single</button>
-                    <button class="bi-room-tab">Double</button>
-                </div>
-
-                <!-- Day-by-Day Booking schedule per Reference 4 -->
-                <div class="d-flex flex-column gap-2">
-                    <div class="bi-cal-day-row">
-                        <div class="bi-cal-date"><strong>20</strong><small>Mon</small></div>
-                        <div class="bi-cal-pill pill-booked">3 Bookings</div>
-                        <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
-                    </div>
-                    <div class="bi-cal-day-row">
-                        <div class="bi-cal-date"><strong>21</strong><small>Tue</small></div>
-                        <div class="bi-cal-pill pill-booked">2 Bookings</div>
-                        <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
-                    </div>
-                    <div class="bi-cal-day-row">
-                        <div class="bi-cal-date"><strong>22</strong><small>Wed</small></div>
-                        <div class="bi-cal-pill pill-avail">Available room</div>
-                        <i class="fas fa-plus-circle text-info ms-auto" style="cursor: pointer;"></i>
-                    </div>
-                    <div class="bi-cal-day-row">
-                        <div class="bi-cal-date"><strong>23</strong><small>Thu</small></div>
-                        <div class="bi-cal-pill pill-booked">2 Bookings</div>
-                        <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
-                    </div>
-                    <div class="bi-cal-day-row">
-                        <div class="bi-cal-date"><strong>24</strong><small>Fri</small></div>
-                        <div class="bi-cal-pill pill-booked">3 Bookings</div>
-                        <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
-                    </div>
-                    <div class="bi-cal-day-row">
-                        <div class="bi-cal-date"><strong>25</strong><small>Sat</small></div>
-                        <div class="bi-cal-pill pill-avail">Available room</div>
-                        <i class="fas fa-plus-circle text-info ms-auto" style="cursor: pointer;"></i>
-                    </div>
-                    <div class="bi-cal-day-row">
-                        <div class="bi-cal-date"><strong>26</strong><small>Sun</small></div>
-                        <div class="bi-cal-pill pill-booked">2 Bookings</div>
-                        <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Operational Task Directives Widget per Reference 4 -->
-            <div class="bi-card p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="bi-card-title m-0"><i class="fas fa-tasks text-warning me-2"></i>Staff Task</h3>
-                    <i class="fas fa-ellipsis-h text-secondary" style="cursor: pointer;"></i>
-                </div>
-
-                <div class="d-flex flex-column gap-3">
-                    <div class="bi-task-item p-3 rounded-3" style="background: rgba(16, 28, 46, 0.7); border: 1px solid rgba(212, 175, 55, 0.15);">
-                        <div style="font-size: 11px; color: var(--primary-color); font-weight: 700; margin-bottom: 4px;">June 17, 2026</div>
-                        <div style="font-size: 13px; color: #fff9e6; font-weight: 500;">Setup conference room A for 10 am meeting</div>
-                    </div>
-                    <div class="bi-task-item p-3 rounded-3" style="background: rgba(16, 28, 46, 0.7); border: 1px solid rgba(212, 175, 55, 0.15);">
-                        <div style="font-size: 11px; color: var(--primary-color); font-weight: 700; margin-bottom: 4px;">June 17, 2026</div>
-                        <div style="font-size: 13px; color: #fff9e6; font-weight: 500;">VIP Presidential Suite 402 arrival protocol</div>
-                    </div>
-                    <div class="bi-task-item p-3 rounded-3" style="background: rgba(16, 28, 46, 0.7); border: 1px solid rgba(212, 175, 55, 0.15);">
-                        <div style="font-size: 11px; color: var(--primary-color); font-weight: 700; margin-bottom: 4px;">June 18, 2026</div>
-                        <div style="font-size: 13px; color: #fff9e6; font-weight: 500;">Grand ballroom audio-visual calibration</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
+{% block extra_css %}
 <style>
-/* Power BI Reference 4 Styles */
-.bi-kpi-card {
-    background: #111e30;
-    border: 1px solid rgba(212, 175, 55, 0.22);
+  /* Power BI Reference 4 Styles */
+  .bi-kpi-card {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent);
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.bi-kpi-card:hover {
+  }
+
+  .bi-kpi-card:hover {
     transform: translateY(-3px);
     border-color: var(--primary-color);
-}
-.bi-kpi-label {
+  }
+
+  .bi-kpi-label {
     font-size: 12px;
     color: var(--text-secondary);
     font-weight: 600;
-}
-.bi-kpi-figure {
+  }
+
+  .bi-kpi-figure {
     font-size: 28px;
     font-weight: 800;
     color: var(--text-bright);
     font-family: 'Cinzel', serif;
     margin: 4px 0;
-}
-.bi-kpi-trend {
+  }
+
+  .bi-kpi-trend {
     font-size: 11px;
     font-weight: 600;
     display: flex;
     align-items: center;
-}
-.trend-up {
-    color: #2ee59d;
-}
-.trend-down {
-    color: #ff6b6b;
-}
+  }
 
-.bi-card {
-    background: #111e30;
-    border: 1px solid rgba(212, 175, 55, 0.22);
+  .trend-up {
+    color: var(--teal);
+  }
+
+  .trend-down {
+    color: var(--bad);
+  }
+
+  .bi-card {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent);
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-}
-.bi-card-title {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .bi-card-title {
     font-size: 16px;
     font-weight: 700;
     color: var(--text-bright);
     font-family: 'Cinzel', serif;
-}
-.bi-select-pill {
-    background: rgba(16, 28, 46, 0.9);
-    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .bi-select-pill {
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
     color: var(--text-secondary);
     font-size: 11.5px;
     padding: 4px 10px;
     border-radius: 999px;
     cursor: pointer;
-}
-.bi-dot {
+  }
+
+  .bi-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     display: inline-block;
-}
-.bi-avatar-mini {
+  }
+
+  .bi-avatar-mini {
     width: 22px;
     height: 22px;
     border-radius: 50%;
@@ -498,9 +87,10 @@
     justify-content: center;
     font-size: 9px;
     font-weight: bold;
-    color: #fff;
-}
-.bi-room-tab {
+    color: var(--text);
+  }
+
+  .bi-room-tab {
     background: none;
     border: none;
     color: var(--text-secondary);
@@ -510,76 +100,556 @@
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
-}
-.bi-room-tab.active {
-    background: rgba(212, 175, 55, 0.15);
+  }
+
+  .bi-room-tab.active {
+    background: color-mix(in srgb, var(--teal) 15%, transparent);
     color: var(--primary-color);
-}
-.bi-cal-day-row {
+  }
+
+  .bi-cal-day-row {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 6px 8px;
     border-radius: 8px;
-    background: rgba(16, 28, 46, 0.5);
-    border: 1px solid rgba(212, 175, 55, 0.08);
-}
-.bi-cal-date {
+    background: color-mix(in srgb, var(--surface) 50%, transparent);
+    border: 1px solid color-mix(in srgb, var(--teal) 8%, transparent);
+  }
+
+  .bi-cal-date {
     display: flex;
     align-items: center;
     gap: 4px;
     font-size: 12px;
-    color: #fff9e6;
+    color: var(--text);
     min-width: 45px;
-}
-.bi-cal-date small {
+  }
+
+  .bi-cal-date small {
     color: var(--text-secondary);
     font-size: 10px;
-}
-.bi-cal-pill {
+  }
+
+  .bi-cal-pill {
     padding: 3px 12px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
-}
-.pill-booked {
+  }
+
+  .pill-booked {
     background: rgba(164, 124, 243, 0.2);
     border: 1px solid rgba(164, 124, 243, 0.4);
-    color: #bca1ff;
-}
-.pill-avail {
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #38bdf8;
-}
+    color: var(--clay);
+  }
+
+  .pill-avail {
+    background: color-mix(in srgb, var(--clay) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--clay) 35%, transparent);
+    color: var(--clay);
+  }
 </style>
+{% endblock %}
+
+{% block content %}
+<div class="screen-shell" style="max-width: 1480px; margin: 0 auto; padding: 25px 20px 60px;">
+  <!-- Topbar per Reference 4: Power BI / Revenue Dashboard -->
+  <div
+    class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom"
+    style="border-color: color-mix(in srgb, var(--teal) 18%, transparent) !important;">
+    <div>
+      <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-1"
+        style="background: color-mix(in srgb, var(--teal) 12%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--primary-color); font-weight: 700;">
+        <i class="fas fa-chart-pie"></i> Executive Power BI Intelligence
+      </div>
+      <h1
+        style="font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; color: var(--text-bright); margin: 0;">
+        Revenue &amp; Operational Analytics
+      </h1>
+    </div>
+
+    <!-- Search Bar with ⌘K & Time Filter Pills -->
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <div class="bi-search-pill" style="position: relative; min-width: 240px;">
+        <i class="fas fa-search"
+          style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 12px;"></i>
+        <input type="text" placeholder="Search analytics, wings..."
+          style="width: 100%; padding: 7px 55px 7px 34px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); color: var(--text); font-size: 12.5px; outline: none;">
+        <span
+          style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: color-mix(in srgb, var(--text) 8%, transparent); border: 1px solid color-mix(in srgb, var(--text) 15%, transparent); border-radius: 6px; font-size: 10px; padding: 2px 6px; color: var(--text-secondary); font-weight: 700;">⌘K</span>
+      </div>
+
+      <div class="filter-pills d-flex gap-1" id="revenueRangePills">
+        <button type="button" class="filter-pill" data-range="today"
+          onclick="fetchRevenue('today', this)">Today</button>
+        <button type="button" class="filter-pill" data-range="7d" onclick="fetchRevenue('7d', this)">7 Days</button>
+        <button type="button" class="filter-pill active" data-range="30d" onclick="fetchRevenue('30d', this)">30
+          Days</button>
+        <button type="button" class="filter-pill" data-range="custom"
+          onclick="fetchRevenue('custom', this)">Custom</button>
+      </div>
+
+      <button type="button" class="btn btn-secondary-glass btn-sm" onclick="fetchRevenue('30d')"
+        style="border-radius: 999px; padding: 7px 16px;">
+        <i class="fas fa-sync-alt me-1"></i> Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- 4 Top KPI Metric Cards per Reference 4 -->
+  <div class="row g-3 mb-4">
+    <!-- KPI 1: New Booking -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="bi-kpi-card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="bi-kpi-label">New booking</span>
+          <i class="fas fa-user-plus text-primary-light" style="font-size: 14px; opacity: 0.8;"></i>
+        </div>
+        <div class="bi-kpi-figure" id="kpiBookings">845</div>
+        <div class="bi-kpi-trend trend-up">
+          <i class="fas fa-arrow-up me-1"></i> 8.70% from last week
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI 2: Check In -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="bi-kpi-card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="bi-kpi-label">Check In</span>
+          <i class="fas fa-sign-in-alt text-info" style="font-size: 14px; opacity: 0.8;"></i>
+        </div>
+        <div class="bi-kpi-figure" id="kpiCheckIn">221</div>
+        <div class="bi-kpi-trend trend-up" style="color: #9d7bff;">
+          <i class="fas fa-arrow-up me-1"></i> 8.70% from last week
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI 3: Checked Out -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="bi-kpi-card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="bi-kpi-label">Checked out</span>
+          <i class="fas fa-sign-out-alt text-danger" style="font-size: 14px; opacity: 0.8;"></i>
+        </div>
+        <div class="bi-kpi-figure" id="kpiCheckOut">150</div>
+        <div class="bi-kpi-trend trend-down">
+          <i class="fas fa-arrow-down me-1"></i> 8.70% from last week
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI 4: Revenue -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="bi-kpi-card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="bi-kpi-label">Total Revenue</span>
+          <i class="fas fa-wallet text-warning" style="font-size: 14px; opacity: 0.8;"></i>
+        </div>
+        <div class="bi-kpi-figure" id="kpiRevenue" style="color: var(--primary-color);">₹8,12,400</div>
+        <div class="bi-kpi-trend trend-up">
+          <i class="fas fa-arrow-up me-1"></i> 8.70% from last week
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid: 70% Analytics & Visuals (Left) + 30% Calendar & Tasks (Right) -->
+  <div class="row g-4">
+    <!-- LEFT 70% COLUMN -->
+    <div class="col-12 col-xl-8">
+      <!-- Row: Occupancy Area Chart & Platform Donut Chart per Reference 4 -->
+      <div class="row g-3 mb-3">
+        <!-- Occupancy Chart Card -->
+        <div class="col-12 col-lg-7">
+          <div class="bi-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h3 class="bi-card-title m-0">Occupancy</h3>
+                <span class="text-secondary small">Real-time room occupancy curve</span>
+              </div>
+              <div class="dropdown">
+                <span class="bi-select-pill">Week <i class="fas fa-chevron-down ms-1"
+                    style="font-size: 10px;"></i></span>
+              </div>
+            </div>
+
+            <!-- Smooth Wave Area Chart SVG with Interactive Badge 46% +5% -->
+            <div style="position: relative; height: 180px;" class="mt-2">
+              <svg viewBox="0 0 500 160" class="w-100 h-100" style="overflow: visible;">
+                <defs>
+                  <linearGradient id="occupancyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#b692fe" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#b692fe" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <!-- Area Fill -->
+                <path
+                  d="M 10,130 C 70,130 90,60 150,60 C 200,60 220,105 260,85 C 310,60 340,30 400,30 C 450,30 470,60 490,60 L 490,150 L 10,150 Z"
+                  fill="url(#occupancyGrad)" />
+                <!-- Stroke Line -->
+                <path
+                  d="M 10,130 C 70,130 90,60 150,60 C 200,60 220,105 260,85 C 310,60 340,30 400,30 C 450,30 470,60 490,60"
+                  fill="none" stroke="#a47cf3" stroke-width="3" stroke-linecap="round" />
+                <!-- Highlight Point at center -->
+                <circle cx="260" cy="85" r="5" fill="#fff" stroke="#a47cf3" stroke-width="3" />
+              </svg>
+              <!-- Tooltip Badge 46% +5% per Reference 4 -->
+              <div
+                style="position: absolute; top: 46px; left: 47%; transform: translateX(-50%); background: #16243a; border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: var(--text); box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+                46% <span style="color: var(--teal); font-size: 10px;">+5%</span>
+              </div>
+            </div>
+
+            <!-- Weekday markers 0 S M T W T F S -->
+            <div class="d-flex justify-content-between text-secondary pt-2 border-top"
+              style="border-color: color-mix(in srgb, var(--teal) 12%, transparent) !important; font-size: 11px;">
+              <span>0</span><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking by Platform Donut Chart Card per Reference 4 -->
+        <div class="col-12 col-lg-5">
+          <div class="bi-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h3 class="bi-card-title m-0">Booking by platform</h3>
+              <span class="text-secondary" style="cursor: pointer;"><i class="fas fa-ellipsis-h"></i></span>
+            </div>
+
+            <!-- Donut Chart & Legend -->
+            <div class="d-flex align-items-center justify-content-center my-2" style="height: 140px;">
+              <svg viewBox="0 0 100 100" style="width: 130px; height: 130px; transform: rotate(-90deg);">
+                <!-- Circle 1: Direct 61% (#6875f5) -->
+                <circle cx="50" cy="50" r="38" fill="transparent" stroke="#6875f5" stroke-width="15"
+                  stroke-dasharray="238.7" stroke-dashoffset="93" />
+                <!-- Circle 2: Booking.com 13% (var(--clay)) -->
+                <circle cx="50" cy="50" r="38" fill="transparent" stroke="var(--clay)" stroke-width="15"
+                  stroke-dasharray="238.7" stroke-dashoffset="207" />
+                <!-- Circle 3: Airbnb 11% (var(--clay)) -->
+                <circle cx="50" cy="50" r="38" fill="transparent" stroke="var(--clay)" stroke-width="15"
+                  stroke-dasharray="238.7" stroke-dashoffset="212" />
+                <!-- Circle 4: Social 6% (var(--warn)) -->
+                <circle cx="50" cy="50" r="38" fill="transparent" stroke="var(--teal)" stroke-width="15"
+                  stroke-dasharray="238.7" stroke-dashoffset="224" />
+              </svg>
+            </div>
+
+            <!-- Legend items with dots -->
+            <div class="d-flex flex-column gap-1" style="font-size: 11.5px;">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="d-flex align-items-center gap-2"><span class="bi-dot" style="background: #6875f5;"></span>
+                  61% direct booking</span>
+                <strong style="color: var(--text);">61%</strong>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="d-flex align-items-center gap-2"><span class="bi-dot"
+                    style="background: var(--clay);"></span> 13% Booking.red.com</span>
+                <strong style="color: var(--text);">13%</strong>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="d-flex align-items-center gap-2"><span class="bi-dot"
+                    style="background: var(--clay);"></span> 11% Air BnB</span>
+                <strong style="color: var(--text);">11%</strong>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="d-flex align-items-center gap-2"><span class="bi-dot"
+                    style="background: var(--teal);"></span> 6% Social &amp; Others</span>
+                <strong style="color: var(--text);">15%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Revenue Overview, 7-Day Bar Chart & Live Arrivals per Reference 4 -->
+      <div class="row g-3">
+        <!-- Revenue Overview Card with Progress Bars -->
+        <div class="col-12 col-lg-6">
+          <div class="bi-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="bi-card-title m-0">Revenue overview</h3>
+              <span class="bi-select-pill">30 days <i class="fas fa-chevron-down ms-1"
+                  style="font-size: 10px;"></i></span>
+            </div>
+            <div
+              style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">
+              Total revenue</div>
+            <div
+              style="font-family: 'Cinzel', serif; font-size: 24px; font-weight: 800; color: var(--text-bright); margin-bottom: 14px;">
+              $41,23,457
+            </div>
+
+            <!-- Offline vs Platform revenue split -->
+            <div class="d-flex justify-content-between mb-3 pb-3 border-bottom"
+              style="border-color: color-mix(in srgb, var(--teal) 12%, transparent) !important;">
+              <div>
+                <div style="font-size: 11px; color: var(--text-secondary);"><i
+                    class="fas fa-edit me-1 text-warning"></i> Offline revenue</div>
+                <strong style="color: var(--text); font-size: 14px;">$31,23,457</strong>
+              </div>
+              <div>
+                <div style="font-size: 11px; color: var(--text-secondary);"><i
+                    class="fas fa-desktop me-1 text-info"></i> Platform revenue</div>
+                <strong style="color: var(--text); font-size: 14px;">$10,000</strong>
+              </div>
+            </div>
+
+            <!-- Channel Progress Bars per Reference 4 -->
+            <div class="d-flex flex-column gap-2" style="font-size: 12px;">
+              <div>
+                <div class="d-flex justify-content-between mb-1">
+                  <span style="color: var(--text-2);">Booking.red.com</span>
+                  <strong style="color: var(--text);">76%</strong>
+                </div>
+                <div class="progress"
+                  style="height: 5px; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 999px;">
+                  <div class="progress-bar" style="width: 76%; background: var(--clay); border-radius: 999px;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between mb-1">
+                  <span style="color: var(--text-2);">Airbnb</span>
+                  <strong style="color: var(--text);">76%</strong>
+                </div>
+                <div class="progress"
+                  style="height: 5px; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 999px;">
+                  <div class="progress-bar" style="width: 76%; background: #a47cf3; border-radius: 999px;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between mb-1">
+                  <span style="color: var(--text-2);">Social media</span>
+                  <strong style="color: var(--text);">76%</strong>
+                </div>
+                <div class="progress"
+                  style="height: 5px; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 999px;">
+                  <div class="progress-bar" style="width: 76%; background: var(--primary-color); border-radius: 999px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Day Reservation Bar Chart & Arrivals Table -->
+        <div class="col-12 col-lg-6">
+          <div class="bi-card p-4 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h3 class="bi-card-title m-0">Reservation</h3>
+              <span class="bi-select-pill">Last 7 days <i class="fas fa-chevron-down ms-1"
+                  style="font-size: 10px;"></i></span>
+            </div>
+            <!-- Capsule Bars SVG per Reference 4 (10 Jan - 16 Jan) -->
+            <div style="height: 120px;" class="mt-2">
+              <svg viewBox="0 0 350 110" class="w-100 h-100">
+                <!-- Horizontal guide lines -->
+                <line x1="20" y1="20" x2="340" y2="20" stroke="color-mix(in srgb, var(--text) 5%, transparent)" />
+                <line x1="20" y1="55" x2="340" y2="55" stroke="color-mix(in srgb, var(--text) 5%, transparent)" />
+                <line x1="20" y1="90" x2="340" y2="90" stroke="color-mix(in srgb, var(--text) 5%, transparent)" />
+
+                <!-- Bars for 7 days -->
+                <rect x="35" y="45" width="14" height="45" rx="7" fill="var(--clay)" opacity="0.85" />
+                <rect x="80" y="25" width="14" height="65" rx="7" fill="var(--clay)" opacity="0.9" />
+                <rect x="125" y="40" width="14" height="50" rx="7" fill="var(--clay)" opacity="0.85" />
+                <rect x="170" y="30" width="14" height="60" rx="7" fill="var(--clay)" opacity="0.9" />
+                <rect x="215" y="55" width="14" height="35" rx="7" fill="var(--clay)" opacity="0.85" />
+                <rect x="260" y="22" width="14" height="68" rx="7" fill="var(--clay)" opacity="0.9" />
+                <rect x="305" y="35" width="14" height="55" rx="7" fill="var(--clay)" opacity="0.85" />
+
+                <!-- Labels -->
+                <text x="32" y="105" font-size="9" fill="var(--text-2)">10 Jan</text>
+                <text x="77" y="105" font-size="9" fill="var(--text-2)">11 Jan</text>
+                <text x="122" y="105" font-size="9" fill="var(--text-2)">12 Jan</text>
+                <text x="167" y="105" font-size="9" fill="var(--text-2)">13 Jan</text>
+                <text x="212" y="105" font-size="9" fill="var(--text-2)">14 Jan</text>
+                <text x="257" y="105" font-size="9" fill="var(--text-2)">15 Jan</text>
+                <text x="302" y="105" font-size="9" fill="var(--text-2)">16 Jan</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- New Arrival Table per Reference 4 -->
+          <div class="bi-card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h4 style="font-size: 13px; font-weight: 700; color: var(--text); margin: 0;">New arrival</h4>
+              <a href="/admin/bookings"
+                style="font-size: 11px; color: var(--primary-color); text-decoration: none;">View all</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-borderless table-sm m-0" style="font-size: 12px; color: #d0c8b6;">
+                <thead
+                  style="color: #8c8272; border-bottom: 1px solid color-mix(in srgb, var(--text) 6%, transparent); font-size: 11px;">
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Time</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-secondary">#1234</td>
+                    <td>
+                      <span class="d-inline-flex align-items-center gap-1">
+                        <span class="bi-avatar-mini" style="background: #e28743;">CT</span>
+                        <span style="color: var(--text);">Cs Tariqui</span>
+                      </span>
+                    </td>
+                    <td class="text-secondary">16 minutes ago</td>
+                    <td class="text-end"><i class="fas fa-ellipsis-h text-secondary" style="cursor: pointer;"></i></td>
+                  </tr>
+                  <tr>
+                    <td class="text-secondary">#1230</td>
+                    <td>
+                      <span class="d-inline-flex align-items-center gap-1">
+                        <span class="bi-avatar-mini" style="background: #2563eb;">RN</span>
+                        <span style="color: var(--text);">Ronessence</span>
+                      </span>
+                    </td>
+                    <td class="text-secondary">1 hour ago</td>
+                    <td class="text-end"><i class="fas fa-ellipsis-h text-secondary" style="cursor: pointer;"></i></td>
+                  </tr>
+                  <tr>
+                    <td class="text-secondary">#1231</td>
+                    <td>
+                      <span class="d-inline-flex align-items-center gap-1">
+                        <span class="bi-avatar-mini" style="background: #059669;">SB</span>
+                        <span style="color: var(--text);">Sabbir</span>
+                      </span>
+                    </td>
+                    <td class="text-secondary">2 hours ago</td>
+                    <td class="text-end"><i class="fas fa-ellipsis-h text-secondary" style="cursor: pointer;"></i></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT 30% COLUMN: Calendar & Task Widgets per Reference 4 -->
+    <div class="col-12 col-xl-4">
+      <!-- Calendar Widget -->
+      <div class="bi-card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="bi-card-title m-0"><i class="fas fa-calendar-alt text-warning me-2"></i>Calender</h3>
+          <span class="bi-select-pill">Week 4 <i class="fas fa-chevron-down ms-1" style="font-size: 10px;"></i></span>
+        </div>
+
+        <!-- Room tier tabs: Suites, Deluxe, Single, Double -->
+        <div class="d-flex gap-1 mb-3 pb-2 border-bottom"
+          style="border-color: color-mix(in srgb, var(--teal) 12%, transparent) !important;">
+          <button class="bi-room-tab active">Suites</button>
+          <button class="bi-room-tab">Deluxe</button>
+          <button class="bi-room-tab">Single</button>
+          <button class="bi-room-tab">Double</button>
+        </div>
+
+        <!-- Day-by-Day Booking schedule per Reference 4 -->
+        <div class="d-flex flex-column gap-2">
+          <div class="bi-cal-day-row">
+            <div class="bi-cal-date"><strong>20</strong><small>Mon</small></div>
+            <div class="bi-cal-pill pill-booked">3 Bookings</div>
+            <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
+          </div>
+          <div class="bi-cal-day-row">
+            <div class="bi-cal-date"><strong>21</strong><small>Tue</small></div>
+            <div class="bi-cal-pill pill-booked">2 Bookings</div>
+            <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
+          </div>
+          <div class="bi-cal-day-row">
+            <div class="bi-cal-date"><strong>22</strong><small>Wed</small></div>
+            <div class="bi-cal-pill pill-avail">Available room</div>
+            <i class="fas fa-plus-circle text-info ms-auto" style="cursor: pointer;"></i>
+          </div>
+          <div class="bi-cal-day-row">
+            <div class="bi-cal-date"><strong>23</strong><small>Thu</small></div>
+            <div class="bi-cal-pill pill-booked">2 Bookings</div>
+            <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
+          </div>
+          <div class="bi-cal-day-row">
+            <div class="bi-cal-date"><strong>24</strong><small>Fri</small></div>
+            <div class="bi-cal-pill pill-booked">3 Bookings</div>
+            <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
+          </div>
+          <div class="bi-cal-day-row">
+            <div class="bi-cal-date"><strong>25</strong><small>Sat</small></div>
+            <div class="bi-cal-pill pill-avail">Available room</div>
+            <i class="fas fa-plus-circle text-info ms-auto" style="cursor: pointer;"></i>
+          </div>
+          <div class="bi-cal-day-row">
+            <div class="bi-cal-date"><strong>26</strong><small>Sun</small></div>
+            <div class="bi-cal-pill pill-booked">2 Bookings</div>
+            <i class="fas fa-ellipsis-h text-secondary ms-auto" style="cursor: pointer;"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operational Task Directives Widget per Reference 4 -->
+      <div class="bi-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="bi-card-title m-0"><i class="fas fa-tasks text-warning me-2"></i>Staff Task</h3>
+          <i class="fas fa-ellipsis-h text-secondary" style="cursor: pointer;"></i>
+        </div>
+
+        <div class="d-flex flex-column gap-3">
+          <div class="bi-task-item p-3 rounded-3"
+            style="background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 15%, transparent);">
+            <div style="font-size: 11px; color: var(--primary-color); font-weight: 700; margin-bottom: 4px;">June 17,
+              2026</div>
+            <div style="font-size: 13px; color: var(--text); font-weight: 500;">Setup conference room A for 10 am
+              meeting</div>
+          </div>
+          <div class="bi-task-item p-3 rounded-3"
+            style="background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 15%, transparent);">
+            <div style="font-size: 11px; color: var(--primary-color); font-weight: 700; margin-bottom: 4px;">June 17,
+              2026</div>
+            <div style="font-size: 13px; color: var(--text); font-weight: 500;">VIP Presidential Suite 402 arrival
+              protocol</div>
+          </div>
+          <div class="bi-task-item p-3 rounded-3"
+            style="background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 15%, transparent);">
+            <div style="font-size: 11px; color: var(--primary-color); font-weight: 700; margin-bottom: 4px;">June 18,
+              2026</div>
+            <div style="font-size: 13px; color: var(--text); font-weight: 500;">Grand ballroom audio-visual calibration
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
 
 {% block extra_js %}
 <script>
-async function fetchRevenue(range = '30d', btn = null) {
+  async function fetchRevenue(range = '30d', btn = null) {
     if (btn) {
-        document.querySelectorAll('#revenueRangePills .filter-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+      document.querySelectorAll('#revenueRangePills .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
 
     try {
-        const res = await fetch(`/api/admin/revenue?range=${range}`);
-        const json = await res.json();
-        if (json.ok && json.data) {
-            const d = json.data;
-            document.getElementById('kpiRevenue').textContent = `₹${(d.total_revenue || 812400).toLocaleString('en-IN')}`;
-            document.getElementById('kpiBookings').textContent = d.bookings_count || 845;
-            document.getElementById('kpiCheckIn').textContent = Math.round((d.bookings_count || 845) * 0.26);
-            document.getElementById('kpiCheckOut').textContent = Math.round((d.bookings_count || 845) * 0.18);
+      const res = await fetch(`/api/admin/revenue?range=${range}`);
+      const json = await res.json();
+      if (json.ok && json.data) {
+        const d = json.data;
+        document.getElementById('kpiRevenue').textContent = `₹${(d.total_revenue || 812400).toLocaleString('en-IN')}`;
+        document.getElementById('kpiBookings').textContent = d.bookings_count || 845;
+        document.getElementById('kpiCheckIn').textContent = Math.round((d.bookings_count || 845) * 0.26);
+        document.getElementById('kpiCheckOut').textContent = Math.round((d.bookings_count || 845) * 0.18);
 
-            if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Analytics updated for ${range.toUpperCase()}`);
-            }
+        if (window.AppConventions && AppConventions.Toast) {
+          AppConventions.Toast.success(`Analytics updated for ${range.toUpperCase()}`);
         }
+      }
     } catch (e) {
-        console.error(e);
+      console.error(e);
     }
-}
+  }
 </script>
-{% endblock %}
 {% endblock %}

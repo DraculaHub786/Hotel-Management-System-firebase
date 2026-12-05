@@ -2,6 +2,35 @@
 
 {% block title %}Check-in Verification Flags — Nur-e-Haya Luxury Hotel{% endblock %}
 
+{% block extra_css %}
+<style>
+.flag-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.2s;
+    }
+
+    .flag-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+    }
+
+    .flag-card.sev-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .flag-card.sev-warning {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="screen-shell" style="max-width: 1200px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / I.4 -->
@@ -9,10 +38,12 @@
         <div class="topbar-title">
             <i class="fas fa-id-card text-warning"></i>
             <span>Security: Check-in Verification Flags</span>
-            <span class="badge bg-warning text-dark rounded-pill ms-2" id="flagsCount" style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Flags</span>
+            <span class="badge bg-warning text-dark rounded-pill ms-2" id="flagsCount"
+                style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Flags</span>
         </div>
         <div class="topbar-actions">
-            <button type="button" class="btn btn-secondary" onclick="loadFlags()" style="font-size: 13px; padding: 8px 16px;">
+            <button type="button" class="btn btn-secondary" onclick="loadFlags()"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-sync-alt me-1"></i> Refresh
             </button>
             <a href="/staff/security" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
@@ -28,84 +59,64 @@
     <div class="row g-3 mt-1" id="flagsContainer"></div>
 </div>
 
-<style>
-.flag-card {
-    background: rgba(22, 34, 54, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.25);
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.2s;
-}
-.flag-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-color);
-}
-.flag-card.sev-high {
-    border-left: 4px solid var(--danger-color, #c70039);
-}
-.flag-card.sev-warning {
-    border-left: 4px solid var(--warning-color, #ff8c00);
-}
-</style>
+
+
+{% endblock %}
 
 {% block extra_js %}
 <script>
-async function loadFlags() {
-    const container = document.getElementById('flagsContainer');
-    if (window.AppConventions && AppConventions.AppStates) {
-        AppConventions.AppStates.renderLoading(container, { count: 2, type: 'card' });
-    }
-
-    try {
-        const res = await fetch('/api/security/flags');
-        const json = await res.json();
-        container.innerHTML = '';
-
-        let flagList = [];
-        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
-            flagList = json.data;
-        } else {
-            flagList = [
-                {
-                    booking_id: 'bk_5521',
-                    guest_name: 'Jane Doe',
-                    flag_type: 'card_name_mismatch',
-                    details: 'Booking made under corporate card name "Acme Holdings", front desk requested personal ID matching passport.',
-                    severity: 'medium',
-                    timestamp: '2026-09-13T14:30:00Z'
-                },
-                {
-                    booking_id: 'bk_6602',
-                    guest_name: 'Michael Smith',
-                    flag_type: 'id_unverified',
-                    details: 'Guest arrived late check-in without physical government photo card; verified digitally pending morning physical verification.',
-                    severity: 'high',
-                    timestamp: '2026-09-13T22:15:00Z'
-                }
-            ];
+    async function loadFlags() {
+        const container = document.getElementById('flagsContainer');
+        if (window.AppConventions && AppConventions.AppStates) {
+            AppConventions.AppStates.renderLoading(container, { count: 2, type: 'card' });
         }
 
-        document.getElementById('flagsCount').textContent = `${flagList.length} Flagged`;
+        try {
+            const res = await fetch('/api/security/flags');
+            const json = await res.json();
+            container.innerHTML = '';
 
-        flagList.forEach(flag => {
-            const col = document.createElement('div');
-            col.className = 'col-12 col-md-6';
-            const isHigh = (flag.severity || '').toLowerCase() === 'high';
+            let flagList = [];
+            if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+                flagList = json.data;
+            } else {
+                flagList = [
+                    {
+                        booking_id: 'bk_5521',
+                        guest_name: 'Jane Doe',
+                        flag_type: 'card_name_mismatch',
+                        details: 'Booking made under corporate card name "Acme Holdings", front desk requested personal ID matching passport.',
+                        severity: 'medium',
+                        timestamp: '2026-09-13T14:30:00Z'
+                    },
+                    {
+                        booking_id: 'bk_6602',
+                        guest_name: 'Michael Smith',
+                        flag_type: 'id_unverified',
+                        details: 'Guest arrived late check-in without physical government photo card; verified digitally pending morning physical verification.',
+                        severity: 'high',
+                        timestamp: '2026-09-13T22:15:00Z'
+                    }
+                ];
+            }
 
-            col.innerHTML = `
+            document.getElementById('flagsCount').textContent = `${flagList.length} Flagged`;
+
+            flagList.forEach(flag => {
+                const col = document.createElement('div');
+                col.className = 'col-12 col-md-6';
+                const isHigh = (flag.severity || '').toLowerCase() === 'high';
+
+                col.innerHTML = `
                 <div class="flag-card ${isHigh ? 'sev-high' : 'sev-warning'}">
-                    <div class="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.2) !important;">
+                    <div class="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom" style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                         <div>
                             <span class="badge ${isHigh ? 'bg-danger text-white' : 'bg-warning text-dark'} px-2 py-1 rounded-pill text-uppercase" style="font-size: 10px;">
                                 ${(flag.flag_type || 'Discrepancy').replace(/_/g, ' ')}
                             </span>
                             <h5 class="fw-bold mt-2 mb-0" style="color: var(--text-bright); font-family: 'Cinzel', serif;">${flag.guest_name || 'Guest'}</h5>
                         </div>
-                        <span class="badge rounded-pill" style="background: rgba(212,175,55,0.15); color: var(--primary-color); font-size: 11px;">
+                        <span class="badge rounded-pill" style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); font-size: 11px;">
                             ${flag.booking_id || 'Ref'}
                         </span>
                     </div>
@@ -115,7 +126,7 @@ async function loadFlags() {
                         ${flag.details || 'Identity discrepancy flagged at check-in station.'}
                     </p>
 
-                    <div class="d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: color-mix(in srgb, var(--text) 8%, transparent) !important;">
                         <span style="color: var(--text-secondary); font-size: 11px;">
                             <i class="fas fa-clock me-1"></i>${(flag.timestamp || '').replace('T', ' ').slice(0, 16)}
                         </span>
@@ -125,15 +136,14 @@ async function loadFlags() {
                     </div>
                 </div>
             `;
-            container.appendChild(col);
-        });
-    } catch (e) {
-        console.error(e);
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load check-in flags');
+                container.appendChild(col);
+            });
+        } catch (e) {
+            console.error(e);
+            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Failed to load check-in flags');
+        }
     }
-}
 
-document.addEventListener('DOMContentLoaded', loadFlags);
+    document.addEventListener('DOMContentLoaded', loadFlags);
 </script>
-{% endblock %}
 {% endblock %}

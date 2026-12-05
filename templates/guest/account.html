@@ -6,7 +6,7 @@
 <div class="container py-4" style="max-width: 1200px;">
     <!-- Screen Header -->
     <div class="screen-topbar d-flex justify-content-between align-items-center mb-4">
-        <div class="topbar-title d-flex align-items-center gap-2" style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: #fff9e6;">
+        <div class="topbar-title d-flex align-items-center gap-2" style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--text);">
             <i class="fas fa-user-cog text-warning"></i>
             <span>Profile &amp; Account Settings</span>
         </div>
@@ -25,14 +25,14 @@
     <div class="row g-3 mb-4">
         {% if active_room %}
         <div class="{% if active_dining %}col-md-6{% else %}col-12{% endif %}">
-            <div class="p-3 rounded-3 d-flex align-items-center justify-content-between" style="background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(15,26,42,0.95)); border: 1.5px solid rgba(212,175,55,0.5); box-shadow: 0 4px 18px rgba(0,0,0,0.3);">
+            <div class="p-3 rounded-3 d-flex align-items-center justify-content-between" style="background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 18%, transparent), color-mix(in srgb, var(--surface) 95%, transparent)); border: 1.5px solid color-mix(in srgb, var(--teal) 50%, transparent); box-shadow: 0 4px 18px rgba(0,0,0,0.3);">
                 <div class="d-flex align-items-center gap-3">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(212,175,55,0.2); border: 1px solid var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--primary-color);">
+                    <div style="width: 48px; height: 48px; border-radius: 12px; background: color-mix(in srgb, var(--teal) 20%, transparent); border: 1px solid var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--primary-color);">
                         <i class="fas fa-door-open"></i>
                     </div>
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-color); font-weight: 700;">Active Stay</div>
-                        <div style="font-size: 18px; font-weight: bold; color: #ffffff;">Your Room: {{ active_room.room_number }}</div>
+                        <div style="font-size: 18px; font-weight: bold; color: var(--text);">Your Room: {{ active_room.room_number }}</div>
                         <div style="font-size: 12px; color: var(--text-secondary);">Booking #{{ active_room.booking_no or 'Confirmed' }} &bull; Status: <span class="badge bg-success" style="font-size: 10px;">{{ active_room.status | upper }}</span></div>
                     </div>
                 </div>
@@ -43,14 +43,14 @@
 
         {% if active_dining %}
         <div class="{% if active_room %}col-md-6{% else %}col-12{% endif %}">
-            <div class="p-3 rounded-3 d-flex align-items-center justify-content-between" style="background: linear-gradient(135deg, rgba(66,133,244,0.15), rgba(15,26,42,0.95)); border: 1.5px solid rgba(66,133,244,0.45); box-shadow: 0 4px 18px rgba(0,0,0,0.3);">
+            <div class="p-3 rounded-3 d-flex align-items-center justify-content-between" style="background: linear-gradient(135deg, color-mix(in srgb, var(--clay) 15%, transparent), color-mix(in srgb, var(--surface) 95%, transparent)); border: 1.5px solid color-mix(in srgb, var(--clay) 45%, transparent); box-shadow: 0 4px 18px rgba(0,0,0,0.3);">
                 <div class="d-flex align-items-center gap-3">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(66,133,244,0.2); border: 1px solid #4285f4; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #4285f4;">
+                    <div style="width: 48px; height: 48px; border-radius: 12px; background: color-mix(in srgb, var(--clay) 20%, transparent); border: 1px solid var(--clay); display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--clay);">
                         <i class="fas fa-utensils"></i>
                     </div>
                     <div>
-                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #4285f4; font-weight: 700;">Restaurant Order</div>
-                        <div style="font-size: 18px; font-weight: bold; color: #ffffff;">Your Table: {{ active_dining.table_number }}</div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--clay); font-weight: 700;">Restaurant Order</div>
+                        <div style="font-size: 18px; font-weight: bold; color: var(--text);">Your Table: {{ active_dining.table_number }}</div>
                         <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">
                             Order #{{ active_dining.order_no or 'Active' }} &bull; Status: <span class="badge bg-info text-dark" style="font-size: 10px;">{{ active_dining.status | upper }}</span>
                             {% if active_dining.payment_status in ['paid', 'completed'] or active_dining.status == 'paid' %}
@@ -77,15 +77,15 @@
                 <!-- Avatar -->
                 <div style="position: relative; width: 96px; height: 96px; margin: 0 auto 16px;">
                     {% if user and user.avatar %}
-                    <img src="{{ user.avatar }}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color); box-shadow: 0 0 20px rgba(212,175,55,0.4);">
+                    <img src="{{ user.avatar }}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color); box-shadow: 0 0 20px color-mix(in srgb, var(--teal) 40%, transparent);">
                     {% else %}
-                    <div style="width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: var(--dark-bg); font-family: 'Cinzel', serif; font-size: 38px; font-weight: bold; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.4); box-shadow: 0 0 20px rgba(212,175,55,0.4);">
+                    <div style="width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: var(--dark-bg); font-family: 'Cinzel', serif; font-size: 38px; font-weight: bold; display: flex; align-items: center; justify-content: center; border: 2px solid color-mix(in srgb, var(--text) 40%, transparent); box-shadow: 0 0 20px color-mix(in srgb, var(--teal) 40%, transparent);">
                         {{ (user.name[0] if user and user.name else (session.get('user_name', 'G')[0] if session.get('user_name') else 'G')) | upper }}
                     </div>
                     {% endif %}
                     {% if user and user.google_auth %}
                     <div style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.4);" title="Connected with Google">
-                        <i class="fab fa-google" style="color: #4285f4; font-size: 13px;"></i>
+                        <i class="fab fa-google" style="color: var(--clay); font-size: 13px;"></i>
                     </div>
                     {% endif %}
                 </div>
@@ -98,7 +98,7 @@
                 </div>
 
                 <!-- Membership Badge -->
-                <div style="background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.25); border-radius: 10px; padding: 12px; margin-bottom: 20px; text-align: left;">
+                <div style="background: color-mix(in srgb, var(--teal) 10%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 10px; padding: 12px; margin-bottom: 20px; text-align: left;">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <span style="font-size: 13px; color: var(--primary-color); font-weight: 600;">
                             <i class="fas fa-crown me-1"></i> Tier: <strong>{{ ((user.role if user and user.role else session.get('user_role', 'Guest')) or 'Guest') | upper }}</strong>
@@ -127,7 +127,7 @@
                 <form id="profileForm" novalidate>
                     <!-- SECTION 1: Personal & Account Identity -->
                     <div class="mb-4">
-                        <h4 style="font-size: 16px; color: var(--primary-color); font-family: 'Cinzel', serif; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(212,175,55,0.2); display: flex; align-items: center; gap: 8px;">
+                        <h4 style="font-size: 16px; color: var(--primary-color); font-family: 'Cinzel', serif; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); display: flex; align-items: center; gap: 8px;">
                             <i class="fas fa-id-card"></i> 1. Personal & Contact Information
                         </h4>
 
@@ -178,7 +178,7 @@
 
                     <!-- SECTION 2: Official ID & Residence Address -->
                     <div class="mb-4">
-                        <h4 style="font-size: 16px; color: var(--primary-color); font-family: 'Cinzel', serif; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(212,175,55,0.2); display: flex; align-items: center; gap: 8px;">
+                        <h4 style="font-size: 16px; color: var(--primary-color); font-family: 'Cinzel', serif; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); display: flex; align-items: center; gap: 8px;">
                             <i class="fas fa-passport"></i> 2. Official Identification & Address
                         </h4>
 
@@ -223,7 +223,7 @@
 
                     <!-- SECTION 3: Dining & Stay Preferences & Emergency Contact -->
                     <div class="mb-4">
-                        <h4 style="font-size: 16px; color: var(--primary-color); font-family: 'Cinzel', serif; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(212,175,55,0.2); display: flex; align-items: center; gap: 8px;">
+                        <h4 style="font-size: 16px; color: var(--primary-color); font-family: 'Cinzel', serif; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); display: flex; align-items: center; gap: 8px;">
                             <i class="fas fa-concierge-bell"></i> 3. Hospitality Preferences & Emergency Contact
                         </h4>
 
@@ -259,7 +259,7 @@
                     </div>
 
                     <!-- Submit Button -->
-                    <div class="pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: rgba(212,175,55,0.2) !important;">
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                         <span class="text-secondary small">
                             <i class="fas fa-lock me-1"></i> All guest personal data is encrypted and strictly confidential.
                         </span>

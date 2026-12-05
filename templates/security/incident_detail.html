@@ -4,145 +4,160 @@
 
 {% block content %}
 <div class="container py-4" style="max-width: 850px; padding-top: 30px;">
-    <!-- Breadcrumb -->
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <a href="/staff/security" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
-            <i class="fas fa-arrow-left me-1"></i> Back to Incident Log
-        </a>
-        <span class="badge rounded-pill px-3 py-2" style="background: rgba(212,175,55,0.15); color: var(--primary-color); border: 1px solid rgba(212,175,55,0.3);">
-            Incident Ref: <strong>{{ incident_id }}</strong>
-        </span>
-    </div>
+  <!-- Breadcrumb -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <a href="/staff/security" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">
+      <i class="fas fa-arrow-left me-1"></i> Back to Incident Log
+    </a>
+    <span class="badge rounded-pill px-3 py-2"
+      style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);">
+      Incident Ref: <strong>{{ incident_id }}</strong>
+    </span>
+  </div>
 
-    <!-- Main Card -->
-    <div class="card p-0 overflow-hidden mb-4" style="background: rgba(22, 34, 54, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px;">
-        <div class="p-4 border-bottom" style="border-color: rgba(212, 175, 55, 0.2) !important; background: rgba(15, 26, 42, 0.8);">
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
-                <div>
-                    <span class="badge bg-danger text-white fs-6 px-3 py-1 rounded-pill mb-2 text-uppercase" style="font-size: 11px;">
-                        {{ incident.severity if incident and incident.severity else 'High' }} Severity
-                    </span>
-                    <h3 class="h4 fw-bold mb-1 text-capitalize" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-                        {{ ((incident.type if incident and incident.type else 'Disturbance')|replace('_', ' ')) }}
-                    </h3>
-                    <p class="small mb-0" style="color: var(--text-secondary);">
-                        <i class="fas fa-map-marker-alt text-warning me-1"></i> Location: <strong style="color: var(--text-bright);">{{ incident.location_room_id if incident and incident.location_room_id else 'Premises' }}</strong>
-                    </p>
-                </div>
-                <div class="text-md-end">
-                    <span id="currentStatusBadge" class="badge rounded-pill fs-6 px-3 py-2
+  <!-- Main Card -->
+  <div class="card p-0 overflow-hidden mb-4"
+    style="background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px;">
+    <div class="p-4 border-bottom"
+      style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important; background: color-mix(in srgb, var(--surface) 80%, transparent);">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+          <span class="badge bg-danger text-white fs-6 px-3 py-1 rounded-pill mb-2 text-uppercase"
+            style="font-size: 11px;">
+            {{ incident.severity if incident and incident.severity else 'High' }} Severity
+          </span>
+          <h3 class="h4 fw-bold mb-1 text-capitalize" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+            {{ ((incident.type if incident and incident.type else 'Disturbance')|replace('_', ' ')) }}
+          </h3>
+          <p class="small mb-0" style="color: var(--text-secondary);">
+            <i class="fas fa-map-marker-alt text-warning me-1"></i> Location: <strong
+              style="color: var(--text-bright);">{{ incident.location_room_id if incident and incident.location_room_id
+              else 'Premises' }}</strong>
+          </p>
+        </div>
+        <div class="text-md-end">
+          <span id="currentStatusBadge" class="badge rounded-pill fs-6 px-3 py-2
                         {% if incident and incident.status == 'resolved' %}bg-success text-white
                         {% elif incident and incident.status == 'investigating' %}bg-primary text-white
                         {% else %}bg-danger text-white{% endif %}">
-                        {{ (incident.status or 'open')|title }}
-                    </span>
-                    <div class="small mt-2" style="color: var(--text-secondary);">
-                        Logged: {{ (incident.created_at or 'Recently')|replace('T', ' ')|truncate(16, True, '') }}
-                    </div>
-                </div>
-            </div>
+            {{ (incident.status or 'open')|title }}
+          </span>
+          <div class="small mt-2" style="color: var(--text-secondary);">
+            Logged: {{ (incident.created_at or 'Recently')|replace('T', ' ')|truncate(16, True, '') }}
+          </div>
         </div>
-
-        <div class="p-4">
-            <h6 class="fw-bold mb-2" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-                <i class="fas fa-file-alt text-warning me-2"></i> Narrative & Description
-            </h6>
-            <div class="p-3 rounded-3 mb-4" style="background: rgba(15,26,42,0.8); border: 1px solid rgba(212,175,55,0.2); color: var(--text-primary); font-size: 14px; line-height: 1.6;">
-                {{ incident.description if incident and incident.description else 'Security disturbance reported.' }}
-            </div>
-
-            <!-- Resolution Notes Section -->
-            <div id="existingResolutionSection" class="{% if not (incident and incident.resolution_notes) %}d-none{% endif %} mb-4">
-                <h6 class="fw-bold text-success mb-2" style="font-family: 'Cinzel', serif;">
-                    <i class="fas fa-check-circle me-1"></i> Security Resolution Notes
-                </h6>
-                <div class="p-3 rounded-3" style="background: rgba(0,134,112,0.15); border: 1px solid rgba(0,134,112,0.35); color: #fff9e6;">
-                    <div id="resNotesText">{{ incident.resolution_notes if incident and incident.resolution_notes else '' }}</div>
-                </div>
-            </div>
-
-            <h6 class="fw-bold mb-3" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
-                <i class="fas fa-step-forward text-warning me-2"></i> Update Security Status
-            </h6>
-            <div class="btn-group w-100 mb-2" role="group">
-                <button type="button" class="btn btn-secondary py-2" onclick="patchIncidentStatus('open')">
-                    <i class="fas fa-bell me-1 text-danger"></i> Open
-                </button>
-                <button type="button" class="btn btn-secondary py-2" onclick="patchIncidentStatus('investigating')">
-                    <i class="fas fa-search me-1 text-primary"></i> Investigating
-                </button>
-                <button type="button" class="btn btn-primary py-2" onclick="openResolveModal()">
-                    <i class="fas fa-check-double me-1"></i> Resolve & Close
-                </button>
-            </div>
-        </div>
+      </div>
     </div>
+
+    <div class="p-4">
+      <h6 class="fw-bold mb-2" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+        <i class="fas fa-file-alt text-warning me-2"></i> Narrative & Description
+      </h6>
+      <div class="p-3 rounded-3 mb-4"
+        style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); color: var(--text-primary); font-size: 14px; line-height: 1.6;">
+        {{ incident.description if incident and incident.description else 'Security disturbance reported.' }}
+      </div>
+
+      <!-- Resolution Notes Section -->
+      <div id="existingResolutionSection"
+        class="{% if not (incident and incident.resolution_notes) %}d-none{% endif %} mb-4">
+        <h6 class="fw-bold text-success mb-2" style="font-family: 'Cinzel', serif;">
+          <i class="fas fa-check-circle me-1"></i> Security Resolution Notes
+        </h6>
+        <div class="p-3 rounded-3"
+          style="background: color-mix(in srgb, var(--teal) 15%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent); color: var(--text);">
+          <div id="resNotesText">{{ incident.resolution_notes if incident and incident.resolution_notes else '' }}</div>
+        </div>
+      </div>
+
+      <h6 class="fw-bold mb-3" style="font-family: 'Cinzel', serif; color: var(--text-bright);">
+        <i class="fas fa-step-forward text-warning me-2"></i> Update Security Status
+      </h6>
+      <div class="btn-group w-100 mb-2" role="group">
+        <button type="button" class="btn btn-secondary py-2" onclick="patchIncidentStatus('open')">
+          <i class="fas fa-bell me-1 text-danger"></i> Open
+        </button>
+        <button type="button" class="btn btn-secondary py-2" onclick="patchIncidentStatus('investigating')">
+          <i class="fas fa-search me-1 text-primary"></i> Investigating
+        </button>
+        <button type="button" class="btn btn-primary py-2" onclick="openResolveModal()">
+          <i class="fas fa-check-double me-1"></i> Resolve & Close
+        </button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Modal: Resolve Incident -->
 <div class="app-modal-overlay" id="resolveIncidentModal">
-    <div class="app-modal-card" style="max-width: 500px;">
-        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212,175,55,0.2) !important;">
-            <h5 class="m-0 fw-bold text-success" style="font-family: 'Cinzel', serif;">
-                <i class="fas fa-check-circle me-2"></i> Resolve Security Incident
-            </h5>
-            <button type="button" onclick="closeResolveModal()" style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
-        </div>
-        <form onsubmit="confirmResolveIncident(event)">
-            <div class="form-group mb-3">
-                <label class="form-label required" for="resNotesInput">Remediation & Final Action Taken</label>
-                <textarea class="form-control" id="resNotesInput" rows="3" placeholder="Detail investigation findings, guest conversation, or safety actions taken..." required></textarea>
-            </div>
-            <div class="d-flex justify-content-end gap-2 pt-2 border-top" style="border-color: rgba(212,175,55,0.2) !important;">
-                <button type="button" class="btn btn-secondary" onclick="closeResolveModal()">Cancel</button>
-                <button type="submit" class="btn btn-primary" id="btnConfirmResolve">Save & Close</button>
-            </div>
-        </form>
+  <div class="app-modal-card" style="max-width: 500px;">
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+      style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
+      <h5 class="m-0 fw-bold text-success" style="font-family: 'Cinzel', serif;">
+        <i class="fas fa-check-circle me-2"></i> Resolve Security Incident
+      </h5>
+      <button type="button" onclick="closeResolveModal()"
+        style="background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer;">&times;</button>
     </div>
+    <form onsubmit="confirmResolveIncident(event)">
+      <div class="form-group mb-3">
+        <label class="form-label required" for="resNotesInput">Remediation & Final Action Taken</label>
+        <textarea class="form-control" id="resNotesInput" rows="3"
+          placeholder="Detail investigation findings, guest conversation, or safety actions taken..."
+          required></textarea>
+      </div>
+      <div class="d-flex justify-content-end gap-2 pt-2 border-top"
+        style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
+        <button type="button" class="btn btn-secondary" onclick="closeResolveModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btnConfirmResolve">Save & Close</button>
+      </div>
+    </form>
+  </div>
 </div>
+
+{% endblock %}
 
 {% block extra_js %}
 <script>
-const incId = "{{ incident_id }}";
+  const incId = "{{ incident_id }}";
 
-function openResolveModal() { document.getElementById('resolveIncidentModal').classList.add('active'); }
-function closeResolveModal() { document.getElementById('resolveIncidentModal').classList.remove('active'); }
+  function openResolveModal() { document.getElementById('resolveIncidentModal').classList.add('active'); }
+  function closeResolveModal() { document.getElementById('resolveIncidentModal').classList.remove('active'); }
 
-async function patchIncidentStatus(status, resolutionNotes = "") {
+  async function patchIncidentStatus(status, resolutionNotes = "") {
     try {
-        const payload = { status: status };
-        if (resolutionNotes) payload.resolution_notes = resolutionNotes;
+      const payload = { status: status };
+      if (resolutionNotes) payload.resolution_notes = resolutionNotes;
 
-        const res = await fetch(`/api/security/incidents/${incId}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        if (json.ok) {
-            if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Incident status updated to ${status}`);
-            }
-            setTimeout(() => window.location.reload(), 700);
-        } else {
-            const errMsg = json.message || 'Failed to update status';
-            if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+      const res = await fetch(`/api/security/incidents/${incId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.ok) {
+        if (window.AppConventions && AppConventions.Toast) {
+          AppConventions.Toast.success(`Incident status updated to ${status}`);
         }
+        setTimeout(() => window.location.reload(), 700);
+      } else {
+        const errMsg = json.message || 'Failed to update status';
+        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error(errMsg);
+      }
     } catch (e) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error');
+      if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Network error');
     }
-}
+  }
 
-function confirmResolveIncident(e) {
+  function confirmResolveIncident(e) {
     e.preventDefault();
     const notes = document.getElementById('resNotesInput').value.trim();
     if (!notes) {
-        if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Resolution notes are required.');
-        return;
+      if (window.AppConventions && AppConventions.Toast) AppConventions.Toast.error('Resolution notes are required.');
+      return;
     }
     closeResolveModal();
     patchIncidentStatus('resolved', notes);
-}
+  }
 </script>
-{% endblock %}
 {% endblock %}

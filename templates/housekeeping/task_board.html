@@ -2,6 +2,60 @@
 
 {% block title %}Housekeeping Task Board — Nur-e-Haya Luxury Hotel{% endblock %}
 
+{% block extra_css %}
+<style>
+.kanban-column {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hk-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+        cursor: grab;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hk-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+
+    .hk-card.vip {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .hk-card.guest-waiting {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+
+    .hk-card.standard {
+        border-left: 4px solid var(--secondary-color, var(--clay));
+    }
+
+    .avatar-hk {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: var(--surface);
+        font-weight: bold;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / E.2 -->
@@ -9,16 +63,20 @@
         <div class="topbar-title">
             <i class="fas fa-broom text-warning"></i>
             <span>Housekeeping: Task Board</span>
-            <span class="badge bg-warning text-dark rounded-pill ms-2" id="totalTasksCount" style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Tasks</span>
+            <span class="badge bg-warning text-dark rounded-pill ms-2" id="totalTasksCount"
+                style="font-size: 12px; font-family: 'Raleway', sans-serif;">0 Tasks</span>
         </div>
         <div class="topbar-actions">
-            <button type="button" class="btn btn-secondary-glass" onclick="loadTasks()" style="font-size: 13px; padding: 8px 16px;">
+            <button type="button" class="btn btn-secondary-glass" onclick="loadTasks()"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-sync-alt me-1"></i> Refresh
             </button>
-            <a href="/staff/front-desk/rooms" class="btn btn-secondary-glass" style="font-size: 13px; padding: 8px 16px;">
+            <a href="/staff/front-desk/rooms" class="btn btn-secondary-glass"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-th me-1"></i> Room Board
             </a>
-            <button type="button" class="btn btn-gold" onclick="openNewTaskModal()" style="font-size: 13px; padding: 8px 16px;">
+            <button type="button" class="btn btn-gold" onclick="openNewTaskModal()"
+                style="font-size: 13px; padding: 8px 16px;">
                 <i class="fas fa-plus me-1"></i> New Task
             </button>
         </div>
@@ -28,17 +86,21 @@
     <div class="screen-filterbar">
         <span style="font-size: 13px; color: var(--text-secondary); font-family: 'Cinzel', serif;">Priority:</span>
         <div class="filter-pills">
-            <button type="button" class="filter-pill active" data-priority="all" onclick="filterPriority('all', this)">All Priorities</button>
-            <button type="button" class="filter-pill" data-priority="dining-tables" onclick="filterPriority('dining-tables', this)">
+            <button type="button" class="filter-pill active" data-priority="all"
+                onclick="filterPriority('all', this)">All Priorities</button>
+            <button type="button" class="filter-pill" data-priority="dining-tables"
+                onclick="filterPriority('dining-tables', this)">
                 <i class="fas fa-chair text-warning me-1"></i> Dining Tables (<span id="countDiningTables">0</span>)
             </button>
             <button type="button" class="filter-pill" data-priority="vip" onclick="filterPriority('vip', this)">
                 <i class="fas fa-star text-danger me-1"></i> VIP Urgent
             </button>
-            <button type="button" class="filter-pill" data-priority="guest-waiting" onclick="filterPriority('guest-waiting', this)">
+            <button type="button" class="filter-pill" data-priority="guest-waiting"
+                onclick="filterPriority('guest-waiting', this)">
                 <i class="fas fa-clock text-warning me-1"></i> Guest Waiting
             </button>
-            <button type="button" class="filter-pill" data-priority="standard" onclick="filterPriority('standard', this)">
+            <button type="button" class="filter-pill" data-priority="standard"
+                onclick="filterPriority('standard', this)">
                 <i class="fas fa-circle text-info me-1" style="font-size: 8px;"></i> Standard
             </button>
         </div>
@@ -54,15 +116,18 @@
     <div class="row g-3 mt-1" id="kanbanContainer">
         <!-- Column 1: Pending -->
         <div class="col-12 col-lg-4">
-            <div class="card p-3 h-100" style="background: rgba(18, 28, 45, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212, 175, 55, 0.2) !important;">
+            <div class="card p-3 h-100"
+                style="background: rgba(18, 28, 45, 0.85); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+                    style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                     <div class="d-flex align-items-center gap-2">
                         <span class="badge bg-danger text-white rounded-pill px-2 py-1">Pending</span>
                         <span class="fw-bold" id="pendingCount" style="color: var(--text-bright);">0</span>
                     </div>
                     <span style="color: var(--text-secondary); font-size: 13px;"><i class="fas fa-inbox"></i></span>
                 </div>
-                <div class="kanban-column" id="pendingCol" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'pending')">
+                <div class="kanban-column" id="pendingCol" ondragover="allowDrop(event)"
+                    ondrop="handleDrop(event, 'pending')">
                     <!-- Cards injected via JS -->
                 </div>
             </div>
@@ -70,15 +135,19 @@
 
         <!-- Column 2: In Progress -->
         <div class="col-12 col-lg-4">
-            <div class="card p-3 h-100" style="background: rgba(18, 28, 45, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212, 175, 55, 0.2) !important;">
+            <div class="card p-3 h-100"
+                style="background: rgba(18, 28, 45, 0.85); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+                    style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                     <div class="d-flex align-items-center gap-2">
                         <span class="badge bg-warning text-dark rounded-pill px-2 py-1">In Progress</span>
                         <span class="fw-bold" id="inProgressCount" style="color: var(--text-bright);">0</span>
                     </div>
-                    <span style="color: var(--text-secondary); font-size: 13px;"><i class="fas fa-spinner fa-spin"></i></span>
+                    <span style="color: var(--text-secondary); font-size: 13px;"><i
+                            class="fas fa-spinner fa-spin"></i></span>
                 </div>
-                <div class="kanban-column" id="inProgressCol" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'in_progress')">
+                <div class="kanban-column" id="inProgressCol" ondragover="allowDrop(event)"
+                    ondrop="handleDrop(event, 'in_progress')">
                     <!-- Cards injected via JS -->
                 </div>
             </div>
@@ -86,15 +155,19 @@
 
         <!-- Column 3: Done -->
         <div class="col-12 col-lg-4">
-            <div class="card p-3 h-100" style="background: rgba(18, 28, 45, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212, 175, 55, 0.2) !important;">
+            <div class="card p-3 h-100"
+                style="background: rgba(18, 28, 45, 0.85); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"
+                    style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
                     <div class="d-flex align-items-center gap-2">
                         <span class="badge bg-success text-white rounded-pill px-2 py-1">Done</span>
                         <span class="fw-bold" id="doneCount" style="color: var(--text-bright);">0</span>
                     </div>
-                    <span style="color: var(--text-secondary); font-size: 13px;"><i class="fas fa-check-circle"></i></span>
+                    <span style="color: var(--text-secondary); font-size: 13px;"><i
+                            class="fas fa-check-circle"></i></span>
                 </div>
-                <div class="kanban-column" id="doneCol" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'done')">
+                <div class="kanban-column" id="doneCol" ondragover="allowDrop(event)"
+                    ondrop="handleDrop(event, 'done')">
                     <!-- Cards injected via JS -->
                 </div>
             </div>
@@ -102,110 +175,66 @@
     </div>
 </div>
 
-<style>
-.kanban-column {
-    min-height: 480px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.hk-card {
-    background: rgba(15, 26, 42, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 10px;
-    padding: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s ease;
-    cursor: grab;
-    position: relative;
-    overflow: hidden;
-}
-.hk-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-color);
-    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
-}
-.hk-card.vip {
-    border-left: 4px solid var(--danger-color, #c70039);
-}
-.hk-card.guest-waiting {
-    border-left: 4px solid var(--warning-color, #ff8c00);
-}
-.hk-card.standard {
-    border-left: 4px solid var(--secondary-color, #104e8b);
-}
-.avatar-hk {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    color: #0f1a2a;
-    font-weight: bold;
-    font-size: 11px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-</style>
+
 {% endblock %}
 
 {% block extra_js %}
 <script>
-let allTasks = [];
-let busingTables = [];
-let currentFilter = 'all';
+    let allTasks = [];
+    let busingTables = [];
+    let currentFilter = 'all';
 
-async function loadTasks() {
-    const pCol = document.getElementById('pendingCol');
-    const ipCol = document.getElementById('inProgressCol');
-    const dCol = document.getElementById('doneCol');
+    async function loadTasks() {
+        const pCol = document.getElementById('pendingCol');
+        const ipCol = document.getElementById('inProgressCol');
+        const dCol = document.getElementById('doneCol');
 
-    // Show loading skeleton
-    if (window.AppConventions && AppConventions.AppStates && allTasks.length === 0) {
-        AppConventions.AppStates.renderLoading(pCol, { count: 2, type: 'card' });
-        AppConventions.AppStates.renderLoading(ipCol, { count: 2, type: 'card' });
-        AppConventions.AppStates.renderLoading(dCol, { count: 2, type: 'card' });
-    }
-
-    try {
-        const [tasksRes, tablesRes] = await Promise.all([
-            fetch('/api/housekeeping/tasks'),
-            fetch('/api/dining/tables')
-        ]);
-        const tasksJson = await tasksRes.json();
-        const tablesJson = await tablesRes.json();
-
-        if (tasksJson.ok && Array.isArray(tasksJson.data)) {
-            allTasks = tasksJson.data;
+        // Show loading skeleton
+        if (window.AppConventions && AppConventions.AppStates && allTasks.length === 0) {
+            AppConventions.AppStates.renderLoading(pCol, { count: 2, type: 'card' });
+            AppConventions.AppStates.renderLoading(ipCol, { count: 2, type: 'card' });
+            AppConventions.AppStates.renderLoading(dCol, { count: 2, type: 'card' });
         }
 
-        if (tablesJson.ok && Array.isArray(tablesJson.data)) {
-            busingTables = tablesJson.data.filter(t => t.status === 'busing');
-        } else {
-            busingTables = [];
+        try {
+            const [tasksRes, tablesRes] = await Promise.all([
+                fetch('/api/housekeeping/tasks'),
+                fetch('/api/dining/tables')
+            ]);
+            const tasksJson = await tasksRes.json();
+            const tablesJson = await tablesRes.json();
+
+            if (tasksJson.ok && Array.isArray(tasksJson.data)) {
+                allTasks = tasksJson.data;
+            }
+
+            if (tablesJson.ok && Array.isArray(tablesJson.data)) {
+                busingTables = tablesJson.data.filter(t => t.status === 'busing');
+            } else {
+                busingTables = [];
+            }
+        } catch (e) {
+            console.error('Error fetching housekeeping tasks / tables', e);
         }
-    } catch (e) {
-        console.error('Error fetching housekeeping tasks / tables', e);
+
+        renderBusingTablesAlert();
+        renderBoard();
     }
 
-    renderBusingTablesAlert();
-    renderBoard();
-}
+    function renderBusingTablesAlert() {
+        const alertDiv = document.getElementById('diningTableCleaningAlert');
+        const badgeCount = document.getElementById('countDiningTables');
+        if (badgeCount) badgeCount.textContent = busingTables.length;
 
-function renderBusingTablesAlert() {
-    const alertDiv = document.getElementById('diningTableCleaningAlert');
-    const badgeCount = document.getElementById('countDiningTables');
-    if (badgeCount) badgeCount.textContent = busingTables.length;
+        if (!alertDiv) return;
 
-    if (!alertDiv) return;
+        if (busingTables.length === 0) {
+            alertDiv.innerHTML = '';
+            return;
+        }
 
-    if (busingTables.length === 0) {
-        alertDiv.innerHTML = '';
-        return;
-    }
-
-    alertDiv.innerHTML = `
-        <div class="p-3 rounded-3 mb-3" style="background: linear-gradient(135deg, rgba(199,0,57,0.3), rgba(22,34,54,0.95)); border: 2px solid #c70039; box-shadow: 0 4px 20px rgba(199,0,57,0.35);">
+        alertDiv.innerHTML = `
+        <div class="p-3 rounded-3 mb-3" style="background: linear-gradient(135deg, color-mix(in srgb, var(--bad) 30%, transparent), color-mix(in srgb, var(--surface) 95%, transparent)); border: 2px solid var(--bad); box-shadow: 0 4px 20px color-mix(in srgb, var(--bad) 35%, transparent);">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
                     <div class="badge bg-danger text-white mb-1"><i class="fas fa-broom me-1"></i>RESTAURANT TABLE TURNOVER REQUIRED</div>
@@ -224,95 +253,95 @@ function renderBusingTablesAlert() {
             </div>
         </div>
     `;
-}
-
-function filterPriority(prio, btn) {
-    currentFilter = prio;
-    document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    renderBoard();
-}
-
-function renderBoard() {
-    const pCol = document.getElementById('pendingCol');
-    const ipCol = document.getElementById('inProgressCol');
-    const dCol = document.getElementById('doneCol');
-
-    pCol.innerHTML = '';
-    ipCol.innerHTML = '';
-    dCol.innerHTML = '';
-
-    let filtered = allTasks;
-    if (currentFilter === 'dining-tables') {
-        filtered = allTasks.filter(t => t.table_number || (t.room_number || '').startsWith('Table') || t.category === 'dining_table');
-    } else if (currentFilter !== 'all') {
-        filtered = allTasks.filter(t => (t.priority || 'standard').toLowerCase() === currentFilter.toLowerCase());
     }
 
-    let pCount = 0, ipCount = 0, dCount = 0;
+    function filterPriority(prio, btn) {
+        currentFilter = prio;
+        document.querySelectorAll('.filter-pills .filter-pill').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderBoard();
+    }
 
-    filtered.forEach(task => {
-        const card = createCardEl(task);
-        if (task.status === 'in_progress') {
-            ipCol.appendChild(card);
-            ipCount++;
-        } else if (task.status === 'done') {
-            dCol.appendChild(card);
-            dCount++;
-        } else {
-            pCol.appendChild(card);
-            pCount++;
+    function renderBoard() {
+        const pCol = document.getElementById('pendingCol');
+        const ipCol = document.getElementById('inProgressCol');
+        const dCol = document.getElementById('doneCol');
+
+        pCol.innerHTML = '';
+        ipCol.innerHTML = '';
+        dCol.innerHTML = '';
+
+        let filtered = allTasks;
+        if (currentFilter === 'dining-tables') {
+            filtered = allTasks.filter(t => t.table_number || (t.room_number || '').startsWith('Table') || t.category === 'dining_table');
+        } else if (currentFilter !== 'all') {
+            filtered = allTasks.filter(t => (t.priority || 'standard').toLowerCase() === currentFilter.toLowerCase());
         }
-    });
 
-    document.getElementById('pendingCount').textContent = pCount;
-    document.getElementById('inProgressCount').textContent = ipCount;
-    document.getElementById('doneCount').textContent = dCount;
-    document.getElementById('totalTasksCount').textContent = `${allTasks.length} Tasks`;
+        let pCount = 0, ipCount = 0, dCount = 0;
 
-    if (pCount === 0) {
-        pCol.innerHTML = `<div class="ui-empty-state" style="padding: 30px 15px; margin: 10px 0;"><div class="ui-empty-icon" style="font-size: 28px;"><i class="fas fa-check-double"></i></div><div class="ui-empty-title" style="font-size: 14px;">No Pending Tasks</div><div class="ui-empty-message" style="font-size: 12px; margin-bottom: 0;">Turnovers are currently up to date.</div></div>`;
-    }
-    if (ipCount === 0) {
-        ipCol.innerHTML = `<div class="ui-empty-state" style="padding: 30px 15px; margin: 10px 0;"><div class="ui-empty-icon" style="font-size: 28px;"><i class="fas fa-coffee"></i></div><div class="ui-empty-title" style="font-size: 14px;">None In Progress</div><div class="ui-empty-message" style="font-size: 12px; margin-bottom: 0;">No cleaning tasks actively running.</div></div>`;
-    }
-    if (dCount === 0) {
-        dCol.innerHTML = `<div class="ui-empty-state" style="padding: 30px 15px; margin: 10px 0;"><div class="ui-empty-icon" style="font-size: 28px;"><i class="fas fa-bed"></i></div><div class="ui-empty-title" style="font-size: 14px;">No Completed Tasks</div><div class="ui-empty-message" style="font-size: 12px; margin-bottom: 0;">Completed turnover cards will display here.</div></div>`;
-    }
-}
+        filtered.forEach(task => {
+            const card = createCardEl(task);
+            if (task.status === 'in_progress') {
+                ipCol.appendChild(card);
+                ipCount++;
+            } else if (task.status === 'done') {
+                dCol.appendChild(card);
+                dCount++;
+            } else {
+                pCol.appendChild(card);
+                pCount++;
+            }
+        });
 
-function createCardEl(task) {
-    const div = document.createElement('div');
-    const priority = (task.priority || 'standard').toLowerCase();
-    div.className = `hk-card ${priority}`;
-    div.draggable = true;
-    div.id = `card_${task.task_id}`;
-    div.ondragstart = (e) => { e.dataTransfer.setData("taskId", task.task_id); };
+        document.getElementById('pendingCount').textContent = pCount;
+        document.getElementById('inProgressCount').textContent = ipCount;
+        document.getElementById('doneCount').textContent = dCount;
+        document.getElementById('totalTasksCount').textContent = `${allTasks.length} Tasks`;
 
-    let badgePriority = '';
-    if (priority === 'vip') {
-        badgePriority = `<span class="badge bg-danger text-white rounded-pill" style="font-size: 10px;"><i class="fas fa-star me-1"></i>VIP</span>`;
-    } else if (priority === 'guest-waiting') {
-        badgePriority = `<span class="badge bg-warning text-dark rounded-pill" style="font-size: 10px;"><i class="fas fa-clock me-1"></i>Guest Waiting</span>`;
-    } else if (priority === 'urgent') {
-        badgePriority = `<span class="badge bg-danger text-white rounded-pill" style="font-size: 10px;"><i class="fas fa-exclamation me-1"></i>Urgent</span>`;
-    } else {
-        badgePriority = `<span class="badge rounded-pill" style="background: rgba(255,255,255,0.1); color: var(--text-secondary); font-size: 10px;">Standard</span>`;
+        if (pCount === 0) {
+            pCol.innerHTML = `<div class="ui-empty-state" style="padding: 30px 15px; margin: 10px 0;"><div class="ui-empty-icon" style="font-size: 28px;"><i class="fas fa-check-double"></i></div><div class="ui-empty-title" style="font-size: 14px;">No Pending Tasks</div><div class="ui-empty-message" style="font-size: 12px; margin-bottom: 0;">Turnovers are currently up to date.</div></div>`;
+        }
+        if (ipCount === 0) {
+            ipCol.innerHTML = `<div class="ui-empty-state" style="padding: 30px 15px; margin: 10px 0;"><div class="ui-empty-icon" style="font-size: 28px;"><i class="fas fa-coffee"></i></div><div class="ui-empty-title" style="font-size: 14px;">None In Progress</div><div class="ui-empty-message" style="font-size: 12px; margin-bottom: 0;">No cleaning tasks actively running.</div></div>`;
+        }
+        if (dCount === 0) {
+            dCol.innerHTML = `<div class="ui-empty-state" style="padding: 30px 15px; margin: 10px 0;"><div class="ui-empty-icon" style="font-size: 28px;"><i class="fas fa-bed"></i></div><div class="ui-empty-title" style="font-size: 14px;">No Completed Tasks</div><div class="ui-empty-message" style="font-size: 12px; margin-bottom: 0;">Completed turnover cards will display here.</div></div>`;
+        }
     }
 
-    const isTableTask = Boolean(task.table_number || (task.room_number || '').startsWith('Table') || task.category === 'dining_table');
-    const tblNo = task.table_number || (task.room_number || '').replace('Table ', '');
-    const locationBadge = isTableTask
-        ? `<span class="badge bg-primary text-white fw-bold px-2 py-1 rounded" style="font-size: 12px;"><i class="fas fa-chair me-1"></i>Table ${tblNo}</span>`
-        : `<span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded" style="font-size: 12px;"><i class="fas fa-door-open me-1"></i>Room ${task.room_id || task.room_number || 'N/A'}</span>`;
+    function createCardEl(task) {
+        const div = document.createElement('div');
+        const priority = (task.priority || 'standard').toLowerCase();
+        div.className = `hk-card ${priority}`;
+        div.draggable = true;
+        div.id = `card_${task.task_id}`;
+        div.ondragstart = (e) => { e.dataTransfer.setData("taskId", task.task_id); };
 
-    const typeBadge = (task.type || 'turnover_clean').replace(/_/g, ' ').toUpperCase();
+        let badgePriority = '';
+        if (priority === 'vip') {
+            badgePriority = `<span class="badge bg-danger text-white rounded-pill" style="font-size: 10px;"><i class="fas fa-star me-1"></i>VIP</span>`;
+        } else if (priority === 'guest-waiting') {
+            badgePriority = `<span class="badge bg-warning text-dark rounded-pill" style="font-size: 10px;"><i class="fas fa-clock me-1"></i>Guest Waiting</span>`;
+        } else if (priority === 'urgent') {
+            badgePriority = `<span class="badge bg-danger text-white rounded-pill" style="font-size: 10px;"><i class="fas fa-exclamation me-1"></i>Urgent</span>`;
+        } else {
+            badgePriority = `<span class="badge rounded-pill" style="background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text-secondary); font-size: 10px;">Standard</span>`;
+        }
 
-    div.innerHTML = `
+        const isTableTask = Boolean(task.table_number || (task.room_number || '').startsWith('Table') || task.category === 'dining_table');
+        const tblNo = task.table_number || (task.room_number || '').replace('Table ', '');
+        const locationBadge = isTableTask
+            ? `<span class="badge bg-primary text-white fw-bold px-2 py-1 rounded" style="font-size: 12px;"><i class="fas fa-chair me-1"></i>Table ${tblNo}</span>`
+            : `<span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded" style="font-size: 12px;"><i class="fas fa-door-open me-1"></i>Room ${task.room_id || task.room_number || 'N/A'}</span>`;
+
+        const typeBadge = (task.type || 'turnover_clean').replace(/_/g, ' ').toUpperCase();
+
+        div.innerHTML = `
         <div class="d-flex justify-content-between align-items-center mb-2">
             <div class="d-flex align-items-center gap-1">
                 ${locationBadge}
-                <span class="badge rounded-pill" style="background: rgba(212,175,55,0.15); color: var(--primary-color); font-size: 10px;">${typeBadge}</span>
+                <span class="badge rounded-pill" style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); font-size: 10px;">${typeBadge}</span>
             </div>
             ${badgePriority}
         </div>
@@ -325,7 +354,7 @@ function createCardEl(task) {
                 <i class="fas fa-check-circle me-1"></i> Cleaned &amp; Reset Table ${tblNo}
             </button>
         ` : ''}
-        <div class="d-flex justify-content-between align-items-center pt-2 mt-2 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+        <div class="d-flex justify-content-between align-items-center pt-2 mt-2 border-top" style="border-color: color-mix(in srgb, var(--text) 8%, transparent) !important;">
             <div class="d-flex align-items-center gap-2 small">
                 <div class="avatar-hk">${(task.assigned_to || (isTableTask ? 'Waitstaff' : 'HK'))[0].toUpperCase()}</div>
                 <span style="color: var(--text-primary); font-size: 12px;">${task.assigned_to || (isTableTask ? 'Dining Staff' : 'Housekeeping')}</span>
@@ -342,87 +371,87 @@ function createCardEl(task) {
             </div>
         </div>
     `;
-    return div;
-}
+        return div;
+    }
 
-async function markTableCleaned(tableId, tableNo, taskId) {
-    try {
-        const res = await fetch(`/api/dining/tables/${tableId}/status`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: 'available' })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            if (taskId) {
-                await fetch(`/api/housekeeping/tasks/${taskId}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ status: 'done' })
-                });
+    async function markTableCleaned(tableId, tableNo, taskId) {
+        try {
+            const res = await fetch(`/api/dining/tables/${tableId}/status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'available' })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                if (taskId) {
+                    await fetch(`/api/housekeeping/tasks/${taskId}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ status: 'done' })
+                    });
+                }
+                if (window.Toast) {
+                    Toast.success(`Table ${tableNo} marked cleaned and reset to Available!`);
+                }
+                loadTasks();
+            } else {
+                if (window.Toast) Toast.error(json.message || 'Failed to update table');
             }
-            if (window.Toast) {
-                Toast.success(`Table ${tableNo} marked cleaned and reset to Available!`);
-            }
-            loadTasks();
-        } else {
-            if (window.Toast) Toast.error(json.message || 'Failed to update table');
+        } catch (e) {
+            console.error('Error cleaning table:', e);
         }
-    } catch (e) {
-        console.error('Error cleaning table:', e);
     }
-}
 
-function allowDrop(e) {
-    e.preventDefault();
-}
-
-async function handleDrop(e, newStatus) {
-    e.preventDefault();
-    const taskId = e.dataTransfer.getData("taskId");
-    if (taskId) {
-        await updateTaskStatus(taskId, newStatus);
+    function allowDrop(e) {
+        e.preventDefault();
     }
-}
 
-async function updateTaskStatus(taskId, newStatus) {
-    try {
-        const res = await fetch(`/api/housekeeping/tasks/${taskId}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: newStatus })
-        });
-        const json = await res.json();
-        if (json.ok) {
-            if (window.Toast) {
-                Toast.success(`Task marked as ${newStatus.replace(/_/g, ' ')}`);
-            } else if (window.AppConventions && AppConventions.Toast) {
-                AppConventions.Toast.success(`Task ${taskId} marked as ${newStatus.replace(/_/g, ' ')}`);
-            }
-            const task = allTasks.find(x => x.task_id === taskId);
-            if (task) task.status = newStatus;
-            renderBoard();
-        } else {
-            const errMsg = json.message || (json.errors ? Object.values(json.errors).join(', ') : 'Failed to update task status');
-            if (window.Toast) Toast.error(errMsg);
+    async function handleDrop(e, newStatus) {
+        e.preventDefault();
+        const taskId = e.dataTransfer.getData("taskId");
+        if (taskId) {
+            await updateTaskStatus(taskId, newStatus);
         }
-    } catch (e) {
-        console.error(e);
-        if (window.Toast) Toast.error('Network error updating task status');
     }
-}
 
-function openNewTaskModal() {
-    if (window.Toast) {
-        Toast.info('Turnover tasks are automatically scheduled from front desk checkouts and dining departures.');
-    } else if (window.AppConventions && AppConventions.Toast) {
-        AppConventions.Toast.info('Turnover tasks are automatically scheduled from front desk checkouts and daily schedules.');
+    async function updateTaskStatus(taskId, newStatus) {
+        try {
+            const res = await fetch(`/api/housekeeping/tasks/${taskId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                if (window.Toast) {
+                    Toast.success(`Task marked as ${newStatus.replace(/_/g, ' ')}`);
+                } else if (window.AppConventions && AppConventions.Toast) {
+                    AppConventions.Toast.success(`Task ${taskId} marked as ${newStatus.replace(/_/g, ' ')}`);
+                }
+                const task = allTasks.find(x => x.task_id === taskId);
+                if (task) task.status = newStatus;
+                renderBoard();
+            } else {
+                const errMsg = json.message || (json.errors ? Object.values(json.errors).join(', ') : 'Failed to update task status');
+                if (window.Toast) Toast.error(errMsg);
+            }
+        } catch (e) {
+            console.error(e);
+            if (window.Toast) Toast.error('Network error updating task status');
+        }
     }
-}
 
-document.addEventListener('DOMContentLoaded', () => {
-    loadTasks();
-    setInterval(loadTasks, 10000); // 10s auto-refresh for live turnover tasks
-});
+    function openNewTaskModal() {
+        if (window.Toast) {
+            Toast.info('Turnover tasks are automatically scheduled from front desk checkouts and dining departures.');
+        } else if (window.AppConventions && AppConventions.Toast) {
+            AppConventions.Toast.info('Turnover tasks are automatically scheduled from front desk checkouts and daily schedules.');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadTasks();
+        setInterval(loadTasks, 10000); // 10s auto-refresh for live turnover tasks
+    });
 </script>
 {% endblock %}

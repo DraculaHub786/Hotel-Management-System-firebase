@@ -5,9 +5,9 @@
 {% block content %}
 <div class="screen-shell" style="max-width: 1440px; margin: 0 auto; padding: 25px 20px 60px;">
     <!-- Topbar Header -->
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom" style="border-color: rgba(212, 175, 55, 0.18) !important;">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom" style="border-color: color-mix(in srgb, var(--teal) 18%, transparent) !important;">
         <div>
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-1" style="background: rgba(46, 229, 157, 0.12); border: 1px solid rgba(46, 229, 157, 0.35); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #2ee59d; font-weight: 700;">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-1" style="background: color-mix(in srgb, var(--teal) 12%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--teal); font-weight: 700;">
                 <i class="fas fa-file-contract"></i> Regulatory Audit &bull; SCR-69 Compliance
             </div>
             <h1 style="font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; color: var(--text-bright); margin: 0;">
@@ -36,7 +36,7 @@
     <div class="row g-3 mb-4">
         <!-- KPI 1: Total Audited Bookings -->
         <div class="col-12 col-sm-6 col-lg-3">
-            <div class="p-4 rounded-4 h-100" style="background: #111e30; border: 1px solid rgba(212, 175, 55, 0.22); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+            <div class="p-4 rounded-4 h-100" style="background: var(--surface); border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <span style="font-size: 11.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Audited Bookings</span>
                     <i class="fas fa-clipboard-check text-warning" style="font-size: 14px;"></i>
@@ -52,15 +52,15 @@
 
         <!-- KPI 2: Reconciliation Rate -->
         <div class="col-12 col-sm-6 col-lg-3">
-            <div class="p-4 rounded-4 h-100" style="background: #111e30; border: 1px solid rgba(46, 229, 157, 0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+            <div class="p-4 rounded-4 h-100" style="background: var(--surface); border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <span style="font-size: 11.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Reconciliation Status</span>
                     <i class="fas fa-check-double text-success" style="font-size: 14px;"></i>
                 </div>
-                <div style="font-family: 'Cinzel', serif; font-size: 28px; font-weight: 800; color: #2ee59d;">
+                <div style="font-family: 'Cinzel', serif; font-size: 28px; font-weight: 800; color: var(--teal);">
                     100% Balanced
                 </div>
-                <div class="small mt-1" style="color: #2ee59d; font-size: 11.5px;">
+                <div class="small mt-1" style="color: var(--teal); font-size: 11.5px;">
                     Zero discrepancies in guest ledger
                 </div>
             </div>
@@ -68,15 +68,15 @@
 
         <!-- KPI 3: KYC & Identity Verification -->
         <div class="col-12 col-sm-6 col-lg-3">
-            <div class="p-4 rounded-4 h-100" style="background: #111e30; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+            <div class="p-4 rounded-4 h-100" style="background: var(--surface); border: 1px solid color-mix(in srgb, var(--clay) 35%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <span style="font-size: 11.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">KYC Compliance</span>
                     <i class="fas fa-id-card text-info" style="font-size: 14px;"></i>
                 </div>
-                <div style="font-family: 'Cinzel', serif; font-size: 28px; font-weight: 800; color: #38bdf8;">
+                <div style="font-family: 'Cinzel', serif; font-size: 28px; font-weight: 800; color: var(--clay);">
                     99.4% Verified
                 </div>
-                <div class="small mt-1" style="color: #38bdf8; font-size: 11.5px;">
+                <div class="small mt-1" style="color: var(--clay); font-size: 11.5px;">
                     Government photo ID matched on check-in
                 </div>
             </div>
@@ -84,7 +84,7 @@
 
         <!-- KPI 4: Security Audit Rating -->
         <div class="col-12 col-sm-6 col-lg-3">
-            <div class="p-4 rounded-4 h-100" style="background: #111e30; border: 1px solid rgba(212, 175, 55, 0.22); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+            <div class="p-4 rounded-4 h-100" style="background: var(--surface); border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <span style="font-size: 11.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Standards Grade</span>
                     <i class="fas fa-shield-alt text-warning" style="font-size: 14px;"></i>
@@ -110,13 +110,13 @@
 
         <div style="position: relative; min-width: 280px;">
             <i class="fas fa-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 12px;"></i>
-            <input type="text" id="auditSearchInput" oninput="searchAuditTable()" placeholder="Filter by guest name, booking #, room..." style="width: 100%; padding: 8px 16px 8px 36px; border-radius: 999px; background: rgba(16, 28, 46, 0.85); border: 1px solid rgba(212, 175, 55, 0.25); color: #fff9e6; font-size: 12.5px; outline: none;">
+            <input type="text" id="auditSearchInput" oninput="searchAuditTable()" placeholder="Filter by guest name, booking #, room..." style="width: 100%; padding: 8px 16px 8px 36px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); color: var(--text); font-size: 12.5px; outline: none;">
         </div>
     </div>
 
     <!-- Audit Ledger Table Card -->
-    <div class="p-4 rounded-4" style="background: #111e30; border: 1px solid rgba(212, 175, 55, 0.22); box-shadow: 0 12px 35px rgba(0,0,0,0.4);">
-        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: rgba(212, 175, 55, 0.15) !important;">
+    <div class="p-4 rounded-4" style="background: var(--surface); border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent); box-shadow: 0 12px 35px rgba(0,0,0,0.4);">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: color-mix(in srgb, var(--teal) 15%, transparent) !important;">
             <div>
                 <h3 style="font-family: 'Cinzel', serif; font-size: 18px; color: var(--text-bright); margin: 0;">
                     <i class="fas fa-list-ol text-warning me-2"></i> Official Guest Stay &amp; Fiscal Ledger
@@ -127,8 +127,8 @@
         </div>
 
         <div class="table-responsive">
-            <table class="table table-borderless align-middle m-0" style="color: #e6dfd3;">
-                <thead style="border-bottom: 1px solid rgba(212, 175, 55, 0.2); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-secondary);">
+            <table class="table table-borderless align-middle m-0" style="color: var(--text);">
+                <thead style="border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-secondary);">
                     <tr>
                         <th style="padding-left: 12px;">Booking / Audit #</th>
                         <th>Guest Identity</th>
@@ -142,22 +142,22 @@
                 <tbody id="auditTableBody">
                     {% if bookings and bookings | length > 0 %}
                     {% for b in bookings %}
-                    <tr class="audit-row" data-status="{{ (b.status or 'pending') | lower }}" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.2s;">
+                    <tr class="audit-row" data-status="{{ (b.status or 'pending') | lower }}" style="border-bottom: 1px solid color-mix(in srgb, var(--text) 5%, transparent); transition: background 0.2s;">
                         <td style="padding-left: 12px;">
-                            <span class="badge" style="background: rgba(212, 175, 55, 0.15); border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px;">
+                            <span class="badge" style="background: color-mix(in srgb, var(--teal) 15%, transparent); border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px;">
                                 {{ b.booking_no or ('NH-' ~ b.id[:8] if b.id else 'NH-2026-001') }}
                             </span>
                         </td>
                         <td>
-                            <div style="font-weight: 600; color: #fff9e6; font-size: 13.5px;">{{ b.guest_name or 'Distinguished Guest' }}</div>
+                            <div style="font-weight: 600; color: var(--text); font-size: 13.5px;">{{ b.guest_name or 'Distinguished Guest' }}</div>
                             <div style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-check-circle text-success me-1"></i> ID &amp; KYC Verified</div>
                         </td>
                         <td>
-                            <span class="badge rounded-pill px-3 py-1" style="background: rgba(16, 28, 46, 0.9); border: 1px solid rgba(212, 175, 55, 0.25); color: #fff9e6; font-size: 11.5px;">
+                            <span class="badge rounded-pill px-3 py-1" style="background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); color: var(--text); font-size: 11.5px;">
                                 <i class="fas fa-door-closed text-warning me-1"></i> Room {{ b.room_number or '101' }}
                             </span>
                         </td>
-                        <td style="font-size: 12px; color: #cbd5e0;">
+                        <td style="font-size: 12px; color: var(--text-2);">
                             <div><strong>Check In:</strong> {{ b.check_in or '2026-10-21' }}</div>
                             <div><strong>Check Out:</strong> {{ b.check_out or '2026-10-23' }}</div>
                         </td>
@@ -168,15 +168,15 @@
                         </td>
                         <td>
                             {% if b.status in ['paid', 'confirmed', 'completed'] %}
-                            <span class="badge rounded-pill px-3 py-1" style="background: rgba(46, 229, 157, 0.2); color: #2ee59d; border: 1px solid rgba(46, 229, 157, 0.4); font-size: 11px;">
+                            <span class="badge rounded-pill px-3 py-1" style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); font-size: 11px;">
                                 <i class="fas fa-check-circle me-1"></i> {{ (b.status or 'Paid') | upper }}
                             </span>
                             {% elif b.status == 'active' %}
-                            <span class="badge rounded-pill px-3 py-1" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); font-size: 11px;">
-                                <span class="pulse-dot" style="background: #38bdf8;"></span> Checked-In
+                            <span class="badge rounded-pill px-3 py-1" style="background: color-mix(in srgb, var(--clay) 20%, transparent); color: var(--clay); border: 1px solid color-mix(in srgb, var(--clay) 40%, transparent); font-size: 11px;">
+                                <span class="pulse-dot" style="background: var(--clay);"></span> Checked-In
                             </span>
                             {% else %}
-                            <span class="badge rounded-pill px-3 py-1" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 11px;">
+                            <span class="badge rounded-pill px-3 py-1" style="background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); font-size: 11px;">
                                 {{ (b.status or 'Pending') | upper }}
                             </span>
                             {% endif %}
@@ -190,22 +190,22 @@
                     {% endfor %}
                     {% else %}
                     <!-- Demo Seed Rows if no live bookings in test environment -->
-                    <tr class="audit-row" data-status="paid" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
-                        <td style="padding-left: 12px;"><span class="badge" style="background: rgba(212, 175, 55, 0.15); border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px;">NH-2026-881</span></td>
-                        <td><div style="font-weight: 600; color: #fff9e6; font-size: 13.5px;">Lord Arthur Sterling</div><div style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-check-circle text-success me-1"></i> Passport Verified</div></td>
-                        <td><span class="badge rounded-pill px-3 py-1" style="background: rgba(16, 28, 46, 0.9); border: 1px solid rgba(212, 175, 55, 0.25); color: #fff9e6; font-size: 11.5px;"><i class="fas fa-door-closed text-warning me-1"></i> Room 402</span></td>
-                        <td style="font-size: 12px; color: #cbd5e0;"><div><strong>Check In:</strong> 2026-10-20</div><div><strong>Check Out:</strong> 2026-10-23</div></td>
+                    <tr class="audit-row" data-status="paid" style="border-bottom: 1px solid color-mix(in srgb, var(--text) 5%, transparent);">
+                        <td style="padding-left: 12px;"><span class="badge" style="background: color-mix(in srgb, var(--teal) 15%, transparent); border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px;">NH-2026-881</span></td>
+                        <td><div style="font-weight: 600; color: var(--text); font-size: 13.5px;">Lord Arthur Sterling</div><div style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-check-circle text-success me-1"></i> Passport Verified</div></td>
+                        <td><span class="badge rounded-pill px-3 py-1" style="background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); color: var(--text); font-size: 11.5px;"><i class="fas fa-door-closed text-warning me-1"></i> Room 402</span></td>
+                        <td style="font-size: 12px; color: var(--text-2);"><div><strong>Check In:</strong> 2026-10-20</div><div><strong>Check Out:</strong> 2026-10-23</div></td>
                         <td><span style="font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--primary-color);">₹37,000</span></td>
-                        <td><span class="badge rounded-pill px-3 py-1" style="background: rgba(46, 229, 157, 0.2); color: #2ee59d; border: 1px solid rgba(46, 229, 157, 0.4); font-size: 11px;"><i class="fas fa-check-circle me-1"></i> PAID &bull; SETTLED</span></td>
+                        <td><span class="badge rounded-pill px-3 py-1" style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); font-size: 11px;"><i class="fas fa-check-circle me-1"></i> PAID &bull; SETTLED</span></td>
                         <td class="text-end" style="padding-right: 12px;"><span class="text-success small fw-semibold" style="font-size: 11.5px;"><i class="fas fa-shield-alt text-success me-1"></i> Hash Verified</span></td>
                     </tr>
-                    <tr class="audit-row" data-status="active" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
-                        <td style="padding-left: 12px;"><span class="badge" style="background: rgba(212, 175, 55, 0.15); border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px;">NH-2026-882</span></td>
-                        <td><div style="font-weight: 600; color: #fff9e6; font-size: 13.5px;">Elena Petrova</div><div style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-check-circle text-success me-1"></i> Digital Biometric KYC</div></td>
-                        <td><span class="badge rounded-pill px-3 py-1" style="background: rgba(16, 28, 46, 0.9); border: 1px solid rgba(212, 175, 55, 0.25); color: #fff9e6; font-size: 11.5px;"><i class="fas fa-door-closed text-warning me-1"></i> Room 204</span></td>
-                        <td style="font-size: 12px; color: #cbd5e0;"><div><strong>Check In:</strong> 2026-10-21</div><div><strong>Check Out:</strong> 2026-10-24</div></td>
+                    <tr class="audit-row" data-status="active" style="border-bottom: 1px solid color-mix(in srgb, var(--text) 5%, transparent);">
+                        <td style="padding-left: 12px;"><span class="badge" style="background: color-mix(in srgb, var(--teal) 15%, transparent); border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px;">NH-2026-882</span></td>
+                        <td><div style="font-weight: 600; color: var(--text); font-size: 13.5px;">Elena Petrova</div><div style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-check-circle text-success me-1"></i> Digital Biometric KYC</div></td>
+                        <td><span class="badge rounded-pill px-3 py-1" style="background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); color: var(--text); font-size: 11.5px;"><i class="fas fa-door-closed text-warning me-1"></i> Room 204</span></td>
+                        <td style="font-size: 12px; color: var(--text-2);"><div><strong>Check In:</strong> 2026-10-21</div><div><strong>Check Out:</strong> 2026-10-24</div></td>
                         <td><span style="font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--primary-color);">₹19,500</span></td>
-                        <td><span class="badge rounded-pill px-3 py-1" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); font-size: 11px;"><span class="pulse-dot" style="background: #38bdf8;"></span> ACTIVE STAY</span></td>
+                        <td><span class="badge rounded-pill px-3 py-1" style="background: color-mix(in srgb, var(--clay) 20%, transparent); color: var(--clay); border: 1px solid color-mix(in srgb, var(--clay) 40%, transparent); font-size: 11px;"><span class="pulse-dot" style="background: var(--clay);"></span> ACTIVE STAY</span></td>
                         <td class="text-end" style="padding-right: 12px;"><span class="text-success small fw-semibold" style="font-size: 11.5px;"><i class="fas fa-shield-alt text-success me-1"></i> Hash Verified</span></td>
                     </tr>
                     {% endif %}

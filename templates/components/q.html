@@ -1,0 +1,22 @@
+{# Quiet UI macros.  Usage:  {% from "components/q.html" import head, strip, pill, row_link, empty %} #}
+{% macro head(title, sub='', crumb='') -%}
+<div class="q-head"><div>{% if crumb %}<div class="q-crumb">{{ crumb }}</div>{% endif %}<h1>{{ title }}</h1>{% if sub %}<p>{{ sub }}</p>{% endif %}</div>
+<div class="d-flex gap-2 flex-wrap">{% if caller %}{{ caller() }}{% endif %}</div></div>
+{%- endmacro %}
+
+{# items: list of (label, value, note, tone)  tone: '' | 'up' | 'dn' #}
+{% macro strip(items) -%}
+<section class="q-strip">{% for label, value, note, tone in items %}<div><div class="k">{{ label }}</div><div class="v num">{{ value }}</div><div class="d {{ tone }}">{{ note }}</div></div>{% endfor %}</section>
+{%- endmacro %}
+
+{# tone: '' | ok | warn | bad | vip #}
+{% macro pill(text, tone='') -%}<span class="q-pill {{ tone }}">{{ text }}</span>{%- endmacro %}
+
+{# a hairline list row that links somewhere #}
+{% macro row_link(href, icon, title, sub='', right='') -%}
+<a href="{{ href }}" class="q-row-link"><i class="fas {{ icon }}"></i><span class="grow"><b>{{ title }}</b>{% if sub %}<small>{{ sub }}</small>{% endif %}</span>{% if right %}<span class="r">{{ right|safe }}</span>{% endif %}<i class="fas fa-chevron-right c"></i></a>
+{%- endmacro %}
+
+{% macro empty(icon, title, text='') -%}
+<div class="empty-state"><i class="fas {{ icon }}"></i><h3>{{ title }}</h3>{% if text %}<p>{{ text }}</p>{% endif %}</div>
+{%- endmacro %}

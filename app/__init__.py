@@ -31,6 +31,47 @@ def create_app(config_class=None):
 
     app = Flask(__name__, template_folder='../templates', static_folder='../static')
     app.config.from_object(config_class)
+    app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 3600
+
+    # Cache-bust static URLs by mtime so browser caches static assets at 0ms while edits take effect immediately
+    @app.url_defaults
+    def _static_cache_buster(endpoint, values):
+        if endpoint == 'static' and 'filename' in values and 'v' not in values:
+            filepath = os.path.join(app.static_folder, values['filename'])
+            try:
+                values['v'] = int(os.stat(filepath).st_mtime)
+            except OSError:
+                pass
+
+    import gzip
+    @app.after_request
+    def _compress_response(response):
+        if (
+            response.direct_passthrough
+            or response.status_code < 200
+            or response.status_code >= 300
+            or 'Content-Encoding' in response.headers
+            or response.mimetype == 'text/event-stream'
+            or 'gzip' not in request.headers.get('Accept-Encoding', '').lower()
+        ):
+            return response
+        data = response.get_data()
+        if len(data) < 1024:
+            return response
+        ct = (response.content_type or '').lower()
+        if not any(t in ct for t in ('text/', 'application/json', 'application/javascript', 'image/svg+xml')):
+            return response
+        compressed = gzip.compress(data, compresslevel=5)
+        if len(compressed) < len(data):
+            response.set_data(compressed)
+            response.headers['Content-Encoding'] = 'gzip'
+            response.headers['Content-Length'] = len(compressed)
+            vary = response.headers.get('Vary')
+            if not vary:
+                response.headers['Vary'] = 'Accept-Encoding'
+            elif 'accept-encoding' not in vary.lower():
+                response.headers['Vary'] = f"{vary}, Accept-Encoding"
+        return response
 
     # Configure restricted CORS per Security Fix 5
     raw_origins = os.getenv('ALLOWED_ORIGINS', '')
