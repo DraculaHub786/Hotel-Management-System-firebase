@@ -292,9 +292,9 @@
                 <!-- Stroke Line -->
                 <path
                   d="M 10,130 C 70,130 90,60 150,60 C 200,60 220,105 260,85 C 310,60 340,30 400,30 C 450,30 470,60 490,60"
-                  fill="none" stroke="#a47cf3" stroke-width="3" stroke-linecap="round" />
+                  fill="none" stroke="var(--clay)" stroke-width="3" stroke-linecap="round" />
                 <!-- Highlight Point at center -->
-                <circle cx="260" cy="85" r="5" fill="#fff" stroke="#a47cf3" stroke-width="3" />
+                <circle cx="260" cy="85" r="5" fill="#fff" stroke="var(--clay)" stroke-width="3" />
               </svg>
               <!-- Tooltip Badge 46% +5% per Reference 4 -->
               <div
@@ -322,8 +322,8 @@
             <!-- Donut Chart & Legend -->
             <div class="d-flex align-items-center justify-content-center my-2" style="height: 140px;">
               <svg viewBox="0 0 100 100" style="width: 130px; height: 130px; transform: rotate(-90deg);">
-                <!-- Circle 1: Direct 61% (#6875f5) -->
-                <circle cx="50" cy="50" r="38" fill="transparent" stroke="#6875f5" stroke-width="15"
+                <!-- Circle 1: Direct 61% (var(--clay)) -->
+                <circle cx="50" cy="50" r="38" fill="transparent" stroke="var(--clay)" stroke-width="15"
                   stroke-dasharray="238.7" stroke-dashoffset="93" />
                 <!-- Circle 2: Booking.com 13% (var(--clay)) -->
                 <circle cx="50" cy="50" r="38" fill="transparent" stroke="var(--clay)" stroke-width="15"
@@ -340,7 +340,8 @@
             <!-- Legend items with dots -->
             <div class="d-flex flex-column gap-1" style="font-size: 11.5px;">
               <div class="d-flex align-items-center justify-content-between">
-                <span class="d-flex align-items-center gap-2"><span class="bi-dot" style="background: #6875f5;"></span>
+                <span class="d-flex align-items-center gap-2"><span class="bi-dot"
+                    style="background: var(--clay);"></span>
                   61% direct booking</span>
                 <strong style="color: var(--text);">61%</strong>
               </div>
@@ -416,7 +417,7 @@
                 </div>
                 <div class="progress"
                   style="height: 5px; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 999px;">
-                  <div class="progress-bar" style="width: 76%; background: #a47cf3; border-radius: 999px;"></div>
+                  <div class="progress-bar" style="width: 76%; background: var(--clay); border-radius: 999px;"></div>
                 </div>
               </div>
               <div>

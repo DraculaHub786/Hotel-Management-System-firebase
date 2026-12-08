@@ -331,7 +331,7 @@ button.chat-bubble i.fa-robot { font-size: 24px; color: var(--teal-ink); }
 button.chat-bubble .chat-badge {
     position: absolute; top: -4px; left: -4px; width: 22px; height: 22px;
     background: var(--bad); border-radius: 50%; display: flex; align-items: center;
-    justify-content: center; font-size: 11px; font-weight: 700; color: #fff; border: 2px solid var(--surface);
+    justify-content: center; font-size: 11px; font-weight: 700; color: var(--text); border: 2px solid var(--surface);
 }
 .chat-window {
     position: fixed; bottom: 92px; right: 25px; width: 370px; max-width: calc(100vw - 32px);
@@ -456,7 +456,7 @@ button.chat-bubble .chat-badge {
                                 <div class="text-secondary mt-2">Booking #{{ active_room.booking_no or 'Confirmed' }}</div></div>
                                 <div class="d-flex gap-2 flex-wrap"><a href="/my-bookings" class="btn btn-primary"><i class="fas fa-key"></i> Open digital key</a><a href="/menu" class="btn"><i class="fas fa-utensils"></i> Order food</a></div>
                             </div>
-                            <div class="q-hero-photo" style="background-image:url('{{ url_for('static', filename='images/luxury-room.jpg') }}')"></div>
+                            <div class="q-hero-photo q-hero-luxury"></div>
                         </div>
                     </div>
                     {% endif %}
@@ -482,7 +482,7 @@ button.chat-bubble .chat-badge {
                             <div><div class="q-over">Plan your stay</div><h2>Where to next?</h2><div class="text-secondary mt-2">Rooms from ₹3,800 a night. Your key lives on your phone.</div></div>
                             <div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" onclick="showNewBooking()">Reserve a room</button><a href="/rooms" class="btn">Browse rooms</a></div>
                         </div>
-                        <div class="q-hero-photo" style="background-image:url('{{ url_for('static', filename='images/luxury-room.jpg') }}')"></div>
+                        <div class="q-hero-photo q-hero-luxury"></div>
                     </div>
                 {% endif %}
             </div>
@@ -3298,10 +3298,10 @@ function toggleHighContrast() {
     } else {
         document.documentElement.style.setProperty('--primary-color', 'var(--teal)');
         document.documentElement.style.setProperty('--text-primary', 'var(--text)');
-        document.documentElement.style.setProperty('--text-secondary', '#b0b0b0');
+        document.documentElement.style.setProperty('--text-secondary', 'var(--text-2)');
         document.documentElement.style.setProperty('--dark-bg', 'var(--bg)');
-        document.documentElement.style.setProperty('--dark-surface', '#1a1a1a');
-        document.documentElement.style.setProperty('--medium-surface', '#2a2a2a');
+        document.documentElement.style.setProperty('--dark-surface', 'var(--bg)');
+        document.documentElement.style.setProperty('--medium-surface', 'var(--surface-2)');
         localStorage.setItem('highContrast', 'false');
         NotificationSystem.success('High contrast mode disabled', 'Accessibility');
     }
@@ -3313,10 +3313,10 @@ function toggleDarkMode() {
     if (isDarkMode) {
         // Dark mode (current default)
         document.documentElement.style.setProperty('--dark-bg', 'var(--bg)');
-        document.documentElement.style.setProperty('--dark-surface', '#1a1a1a');
-        document.documentElement.style.setProperty('--medium-surface', '#2a2a2a');
+        document.documentElement.style.setProperty('--dark-surface', 'var(--bg)');
+        document.documentElement.style.setProperty('--medium-surface', 'var(--surface-2)');
         document.documentElement.style.setProperty('--text-primary', 'var(--text)');
-        document.documentElement.style.setProperty('--text-secondary', '#b0b0b0');
+        document.documentElement.style.setProperty('--text-secondary', 'var(--text-2)');
         document.documentElement.style.setProperty('--text-bright', '#ffffff');
         document.body.style.backgroundColor = 'var(--bg)';
         localStorage.setItem('darkMode', 'true');
@@ -3326,7 +3326,7 @@ function toggleDarkMode() {
         document.documentElement.style.setProperty('--dark-bg', '#f5f5f5');
         document.documentElement.style.setProperty('--dark-surface', '#ffffff');
         document.documentElement.style.setProperty('--medium-surface', '#e8e8e8');
-        document.documentElement.style.setProperty('--text-primary', '#2a2a2a');
+        document.documentElement.style.setProperty('--text-primary', 'var(--surface-2)');
         document.documentElement.style.setProperty('--text-secondary', '#666666');
         document.documentElement.style.setProperty('--text-bright', '#000000');
         document.body.style.backgroundColor = '#f5f5f5';
@@ -3342,9 +3342,9 @@ function resetAccessibility() {
     document.documentElement.style.fontSize = '16px';
     document.documentElement.style.setProperty('--primary-color', 'var(--teal)');
     document.documentElement.style.setProperty('--text-primary', 'var(--text)');
-    document.documentElement.style.setProperty('--text-secondary', '#b0b0b0');
+    document.documentElement.style.setProperty('--text-secondary', 'var(--text-2)');
     document.documentElement.style.setProperty('--dark-bg', 'var(--bg)');
-    document.documentElement.style.setProperty('--dark-surface', '#1a1a1a');
+    document.documentElement.style.setProperty('--dark-surface', 'var(--bg)');
     
     NotificationSystem.success('Accessibility settings reset to default', 'Accessibility');
 }
@@ -4526,7 +4526,7 @@ async function openGuestOrderModal(orderRef) {
         } else {
             if (body) {
                 body.innerHTML = `
-                    <div style="text-align: center; padding: 30px; color: #fc8181;">
+                    <div style="text-align: center; padding: 30px; color: var(--bad);">
                         <i class="fas fa-exclamation-circle" style="font-size: 32px; margin-bottom: 10px;"></i>
                         <p>${data.message || 'Unable to load order details.'}</p>
                         <a href="/dining/order/active" class="btn btn-sm btn-outline-warning mt-2">Open Full Page Tracker</a>
@@ -4537,7 +4537,7 @@ async function openGuestOrderModal(orderRef) {
     } catch (err) {
         if (body) {
             body.innerHTML = `
-                <div style="text-align: center; padding: 30px; color: #fc8181;">
+                <div style="text-align: center; padding: 30px; color: var(--bad);">
                     <i class="fas fa-wifi" style="font-size: 32px; margin-bottom: 10px;"></i>
                     <p>Network error loading order.</p>
                 </div>

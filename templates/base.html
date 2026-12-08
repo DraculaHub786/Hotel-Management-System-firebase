@@ -34,6 +34,7 @@
 </head>
 
 <body>
+    <a class="q-skip" href="#q-main-content">Skip to main content</a>
     <div class="toast-container" id="toast-container"></div>
 
     {% macro mark() %}<svg class="q-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -112,8 +113,9 @@
     {% set uname = session.get('user_name') or session.get('user_email', 'User') %}
 
     <div class="q-app">
-        <aside class="q-side" id="appSidebar">
-            <a href="/" class="q-brand">{{ mark() }}<b>Nur-e-Haya</b></a>
+        <aside class="q-side" id="appSidebar" aria-label="Sidebar">
+            <div class="q-side-head"><a href="/" class="q-brand" aria-label="Nur-e-Haya home">{{ mark() }}<b>Nur-e-Haya</b></a>
+                <button class="q-ib q-close" type="button" data-close-sidebar aria-label="Close menu"><i class="fas fa-xmark"></i></button></div>
             <div class="q-portal">
                 <span class="q-av teal" style="width:30px;height:30px">{{ (PORTAL.get(role,'G'))[0] }}</span>
                 <div class="grow flex-grow-1">
@@ -128,7 +130,7 @@
                 <div class="q-nav-g">
                     {% if title %}<div class="q-nav-t">{{ title }}</div>{% endif %}
                     {% for href, icon, label in items %}
-                    <a href="{{ href }}" class="{% if href == ns.best %}on{% endif %}" {% if href==ns.best
+                    <a href="{{ href }}" class="{% if href == ns.best %}on{% endif %}" title="{{ label }}" {% if href==ns.best
                         %}aria-current="page" {% endif %}><i class="fas {{ icon }}"></i><span>{{ label }}</span></a>
                     {% endfor %}
                 </div>
@@ -141,40 +143,65 @@
                     <div class="text-truncate" style="font-size:13px;font-weight:500">{{ uname }}</div>
                     <div style="font-size:11.5px;color:var(--text-2)">{{ role|replace('_',' ')|capitalize }}</div>
                 </div>
-                <a href="/logout" class="q-ib" style="width:32px;height:32px;background:transparent" title="Sign out"
+                <a href="/logout" class="q-ib q-logout" data-logout title="Sign out"
                     aria-label="Sign out"><i class="fas fa-arrow-right-from-bracket"></i></a>
             </div>
         </aside>
+        <div class="q-backdrop" id="sidebarBackdrop" hidden></div>
 
         <div class="q-main app-main">
-            <header class="q-top">
-                <button class="q-ib d-md-none" type="button" data-toggle-sidebar aria-label="Menu"><i
-                        class="fas fa-bars"></i></button>
-                <label class="q-search mb-0" for="topbarSearch"><i class="fas fa-magnifying-glass"
-                        style="font-size:13px"></i><input type="text" id="topbarSearch"
-                        placeholder="Search rooms, guests, tasks" autocomplete="off"><kbd>⌘K</kbd></label>
-                <div class="flex-grow-1"></div>
+            <header class="q-top" id="qTop">
+                <button class="q-ib q-menu-btn" type="button" data-toggle-sidebar aria-label="Open menu"
+                    aria-controls="appSidebar" aria-expanded="false"><i class="fas fa-bars"></i></button>
+                <button class="q-ib q-search-btn" type="button" id="searchToggle" aria-label="Search"
+                    aria-controls="qSearch" aria-expanded="false"><i class="fas fa-magnifying-glass"></i></button>
+                <label class="q-search mb-0" id="qSearch" for="topbarSearch"><i class="fas fa-magnifying-glass"
+                        style="font-size:13px" aria-hidden="true"></i><input type="search" id="topbarSearch"
+                        placeholder="Search rooms, guests, tasks" autocomplete="off" enterkeyhint="search"><kbd>⌘K</kbd></label>
+                <div class="flex-grow-1 q-spacer"></div>
                 {% if role in STAFF %}
                 <div class="q-shift d-none d-lg-flex"><i class="d" id="shiftDot"></i><span id="shiftStatusLabel">On
-                        duty</span><button class="btn btn-sm" type="button" onclick="toggleShift(this)">Clock
+                        duty</span><button class="btn btn-sm js-shift-btn" type="button" onclick="toggleShift(this)">Clock
                         out</button></div>
                 {% endif %}
-                {{ theme_toggle() }}
+                <div class="q-theme-top">{{ theme_toggle() }}</div>
                 <div class="dropdown">
                     <button class="q-ib" data-bs-toggle="dropdown" data-bs-auto-close="outside"
-                        aria-label="Notifications"><i class="fas fa-bell"></i><i class="dot d-none"
+                        aria-label="Notifications" aria-haspopup="true"><i class="fas fa-bell"></i><i class="dot d-none"
                             id="notificationBadge"></i></button>
                     <div class="dropdown-menu dropdown-menu-end q-notif">
                         <div class="d-flex justify-content-between align-items-center px-2 pb-2"><strong
                                 style="font-size:14px">Announcements</strong><span class="q-pill ok">Live</span></div>
-                        <div id="notificationsList">
+                        <div id="notificationsList" aria-live="polite">
                             <div class="px-2 py-3 text-center" style="color:var(--text-3);font-size:13px">Loading…</div>
                         </div>
                     </div>
                 </div>
+                <div class="dropdown">
+                    <button class="q-ib q-acct" id="acctBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                        aria-label="Account menu" aria-haspopup="true"><span class="q-av clay"
+                            style="width:100%;height:100%">{{ uname[0]|upper }}</span></button>
+                    <div class="dropdown-menu dropdown-menu-end q-acct-menu" aria-labelledby="acctBtn">
+                        <div class="q-acct-head"><span class="q-av clay">{{ uname[0]|upper }}</span>
+                            <div style="min-width:0"><div class="text-truncate" style="font-weight:600">{{ uname }}</div>
+                                <div class="text-truncate" style="font-size:12px;color:var(--text-2)">{{ role|replace('_',' ')|capitalize }}</div></div></div>
+                        <div class="q-acct-sec"><div class="q-acct-lbl">Appearance</div>
+                            <div class="q-theme q-theme3" role="group" aria-label="Theme">
+                                <button type="button" data-theme-set="light" aria-label="Light theme"><i class="fas fa-sun"></i> Light</button>
+                                <button type="button" data-theme-set="dark" aria-label="Dark theme"><i class="fas fa-moon"></i> Dark</button>
+                                <button type="button" data-theme-set="system" aria-label="Match device theme"><i class="fas fa-circle-half-stroke"></i> Auto</button>
+                            </div></div>
+                        {% if role in STAFF %}
+                        <div class="q-acct-sec"><div class="q-acct-lbl">Shift</div>
+                            <button class="btn w-100 js-shift-btn" type="button" onclick="toggleShift(this)">Clock out</button></div>
+                        {% endif %}
+                        {% if role in ['guest','member','vip','user'] %}<a class="dropdown-item" href="/account"><i class="fas fa-user me-2"></i>Account</a>{% endif %}
+                        <a class="dropdown-item q-signout" href="/logout" data-logout><i class="fas fa-arrow-right-from-bracket me-2"></i>Sign out</a>
+                    </div>
+                </div>
             </header>
 
-            <main class="q-content app-content-area">
+            <main class="q-content app-content-area" id="q-main-content" tabindex="-1">
                 <div id="urgentBroadcastBanner"
                     class="alert alert-warning d-none align-items-center justify-content-between mb-3" role="alert">
                     <div class="d-flex align-items-center gap-2"><i class="fas fa-bullhorn"></i>
@@ -196,7 +223,7 @@
             onDuty = !onDuty;
             document.getElementById('shiftStatusLabel').textContent = onDuty ? 'On duty' : 'Off duty';
             document.getElementById('shiftDot').style.background = onDuty ? 'var(--teal)' : 'var(--text-3)';
-            btn.textContent = onDuty ? 'Clock out' : 'Clock in';
+            document.querySelectorAll('.js-shift-btn').forEach(b => { b.textContent = onDuty ? 'Clock out' : 'Clock in'; });
             if (window.AppConventions && AppConventions.Toast) (onDuty ? AppConventions.Toast.success('Clocked in to active shift') : AppConventions.Toast.info('Shift ended & logged'));
         }
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -232,6 +259,7 @@
         document.addEventListener('DOMContentLoaded', () => { loadLiveAnnouncements(); setInterval(loadLiveAnnouncements, 30000); });
     </script>
     {% else %}
+    <div class="q-auth-theme">{{ theme_toggle() }}</div>
     <nav class="q-pnav" aria-label="Main">
         <a href="/" class="q-brand" style="padding:0">{{ mark() }}<b>Nur-e-Haya</b></a>
         <div class="lk">
@@ -253,6 +281,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/quiet.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/adapt.js') }}"></script>
     <script src="{{ url_for('static', filename='js/conventions.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script src="{{ url_for('static', filename='js/sync.js') }}"></script>

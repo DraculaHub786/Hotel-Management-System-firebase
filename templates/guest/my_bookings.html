@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (b.status === 'confirmed') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Confirmed</span>';
             else if (b.status === 'checked_in') statusBadge = '<span style="background: color-mix(in srgb, var(--clay) 20%, transparent); color: #4da3ff; border: 1px solid var(--clay); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked In</span>';
             else if (b.status === 'checked_out') statusBadge = '<span style="background: color-mix(in srgb, var(--text) 10%, transparent); color: #ccc; border: 1px solid #555; padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked Out</span>';
-            else statusBadge = '<span style="background: color-mix(in srgb, var(--bad) 20%, transparent); color: #ff7b92; border: 1px solid var(--bad); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Cancelled</span>';
+            else statusBadge = '<span style="background: color-mix(in srgb, var(--bad) 20%, transparent); color: var(--bad); border: 1px solid var(--bad); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Cancelled</span>';
 
             const totalAmt = b.total_price || b.total_paid || b.total || 0;
             const refCode = b.booking_no || b.confirmation_code || b.id;
@@ -389,7 +389,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <div style="font-size: 12px; color: var(--text-secondary);"><i class="fas fa-user-md me-1 text-warning"></i>${practitioner}</div>
                     </td>
                     <td>
-                        <div style="font-size: 13px; color: #e2e8f0;"><i class="far fa-calendar-alt me-1 text-warning"></i>${dateStr}</div>
+                        <div style="font-size: 13px; color: var(--text);"><i class="far fa-calendar-alt me-1 text-warning"></i>${dateStr}</div>
                         <div style="font-size: 12px; color: var(--warn); font-weight: 500;"><i class="far fa-clock me-1"></i>${slotStr}</div>
                     </td>
                     <td>

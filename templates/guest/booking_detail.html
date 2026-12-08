@@ -51,7 +51,7 @@
                     {% if booking and booking.status == 'confirmed' %}
                         <span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 4px 12px; border-radius: 12px; font-size: 12px;">Confirmed</span>
                     {% elif booking and booking.status == 'cancelled' %}
-                        <span style="background: color-mix(in srgb, var(--bad) 20%, transparent); color: #ff7b92; border: 1px solid var(--bad); padding: 4px 12px; border-radius: 12px; font-size: 12px;">Cancelled</span>
+                        <span style="background: color-mix(in srgb, var(--bad) 20%, transparent); color: var(--bad); border: 1px solid var(--bad); padding: 4px 12px; border-radius: 12px; font-size: 12px;">Cancelled</span>
                     {% else %}
                         <span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 4px 12px; border-radius: 12px; font-size: 12px;">Confirmed</span>
                     {% endif %}

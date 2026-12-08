@@ -3,7 +3,7 @@
  * Implements master_plan.md Phase 1: api(), toasts, modals, polling
  */
 
-(function() {
+(function () {
   'use strict';
 
   // 1. Toast Notification Container Setup
@@ -14,10 +14,10 @@
     document.body.appendChild(toastContainer);
   }
 
-  window.showToast = function(message, type = 'info', duration = 3500) {
+  window.showToast = function (message, type = 'info', duration = 3500) {
     const toast = document.createElement('div');
     toast.className = `nh-toast toast-${type}`;
-    
+
     let iconClass = 'fa-info-circle';
     if (type === 'success') iconClass = 'fa-check-circle';
     else if (type === 'error') iconClass = 'fa-exclamation-circle';
@@ -44,7 +44,7 @@
   };
 
   // 2. Apple Style Confirmation Modal
-  window.showModal = function({ title, message, htmlContent, confirmText = 'Confirm', cancelText = 'Cancel', isDanger = false, onConfirm = null }) {
+  window.showModal = function ({ title, message, htmlContent, confirmText = 'Confirm', cancelText = 'Cancel', isDanger = false, onConfirm = null }) {
     let modalOverlay = document.getElementById('nh-active-modal');
     if (modalOverlay) modalOverlay.remove();
 
@@ -84,7 +84,7 @@
 
   // 2.5 Global CSRF Interceptor for same-origin state-changing fetches
   const originalFetch = window.fetch;
-  window.fetch = function(resource, init = {}) {
+  window.fetch = function (resource, init = {}) {
     try {
       const method = ((init && init.method) || 'GET').toUpperCase();
       if (!['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
@@ -111,7 +111,7 @@
   };
 
   // 3. Unified API Fetch Wrapper
-  window.api = async function(url, options = {}) {
+  window.api = async function (url, options = {}) {
     const csrfMeta = document.querySelector('meta[name="csrf-token"]');
     const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '';
     const headers = {
@@ -151,7 +151,7 @@
   };
 
   // 4. Live Polling Engine (e.g. 3-5s for task boards)
-  window.startPolling = function(url, onData, intervalMs = 3000) {
+  window.startPolling = function (url, onData, intervalMs = 3000) {
     let isRunning = true;
     let timerId = null;
 
@@ -166,16 +166,24 @@
         console.warn('Polling error:', e);
       } finally {
         if (isRunning) {
-          timerId = setTimeout(poll, intervalMs);
+          // Adapt to the device: slow down in background tabs and on slow / data-saver connections (saves battery + data on phones)
+          const conn = navigator.connection || {};
+          const slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+          const delay = document.hidden ? Math.max(intervalMs * 10, 30000) : (slow ? intervalMs * 4 : intervalMs);
+          timerId = setTimeout(poll, delay);
         }
       }
     }
+
+    const onVisible = () => { if (!document.hidden && isRunning) { clearTimeout(timerId); poll(); } };
+    document.addEventListener('visibilitychange', onVisible);
 
     poll();
 
     return {
       stop: () => {
         isRunning = false;
+        document.removeEventListener('visibilitychange', onVisible);
         if (timerId) clearTimeout(timerId);
       }
     };

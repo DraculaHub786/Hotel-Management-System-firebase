@@ -57,7 +57,9 @@
 </div>
 
 <script>
-// Start 3-second live polling per master_plan.md Phase 5
+// Start 3-second live polling per master_plan.md Phase 5.
+// Wrapped in DOMContentLoaded: main.js (which defines startPolling) loads after this inline script.
+document.addEventListener('DOMContentLoaded', () => {
 const poller = window.startPolling('/api/service-requests', (data) => {
   if (Array.isArray(data) && data.length > 0) {
     const tbody = document.getElementById('requestsTable');
@@ -73,5 +75,7 @@ const poller = window.startPolling('/api/service-requests', (data) => {
     `).join('');
   }
 }, 3000);
+window.addEventListener('pagehide', () => { if (poller && poller.stop) poller.stop(); });
+});
 </script>
 {% endblock %}

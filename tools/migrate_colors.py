@@ -27,6 +27,8 @@ HEX = {
  '#c70039':'var(--bad)','#ff6b6b':'var(--bad)',
  '#4285f4':'var(--clay)','#38bdf8':'var(--clay)','#8ab4f8':'var(--clay)','#3b82f6':'var(--clay)','#2196f3':'var(--clay)','#104e8b':'var(--clay)',
  '#bca1ff':'var(--clay)','#f472b6':'var(--clay)',
+ '#6875f5':'var(--clay)','#a47cf3':'var(--clay)','#34a853':'var(--teal)','#ef4444':'var(--bad)','#fc8181':'var(--bad)','#ff7b92':'var(--bad)','#ff5e7e':'var(--bad)',
+ '#e2e8f0':'var(--text)','#b0b0b0':'var(--text-2)','#2a2a2a':'var(--surface-2)','#1a1a1a':'var(--bg)',
 }
 RGB = {  # (r,g,b) -> token
  (212,175,55):'var(--teal)',(46,229,157):'var(--teal)',(0,134,112):'var(--teal)',
@@ -41,7 +43,7 @@ rgba_re = re.compile(r'rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([0-9.]+
 white_text_re = re.compile(r'(color\s*:\s*)(#fff(?:fff)?)\b', re.I)
 
 def sub_rgba(m):
-    key = tuple(int(m.group(i)) for i in (1,2,3))
+    key = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
     tok = RGB.get(key)
     if not tok: return m.group(0)
     a = m.group(4)
