@@ -245,4 +245,4 @@ python test_section_b.py
 ## 📄 License
 This project is open-source under the [MIT License](LICENSE).
 
-## [Live Link](https://hotel-management-system-lp6b.onrender.com).
+[Live Link](https://hotel-management-system-lp6b.onrender.com).
