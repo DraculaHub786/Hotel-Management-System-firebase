@@ -307,8 +307,7 @@
                     </div>
                     <div class="d-flex justify-content-between py-2 mt-2 border-top border-secondary border-opacity-25">
                         <span class="fw-bold" style="font-size: 15px; color: var(--text-bright);">GRAND TOTAL:</span>
-                        <span class="fw-bold" style="font-size: 20px; color: var(--primary-color);">₹{{ order.total
-                            }}</span>
+                        <span class="fw-bold" style="font-size: 20px; color: var(--primary-color);">₹{{ order.total|inr }}</span>
                     </div>
                 </div>
             </div>
@@ -340,7 +339,7 @@
                     <i class="fas fa-credit-card me-1"></i> Settle Dining Bill
                 </div>
                 <h4 class="mb-1" style="font-family: 'Cinzel', serif; color: var(--text);">
-                    Amount Payable: ₹{{ order.total }}
+                    Amount Payable: ₹{{ order.total|inr }}
                 </h4>
                 <p class="text-secondary small mb-0">Complete phone OTP verification and simulated QR checkout.</p>
             </div>
@@ -348,7 +347,7 @@
                 <button type="button" class="btn btn-primary pulse-effect" id="btnPayBill"
                     onclick="payThisOrder('{{ order.order_no or order.id }}')"
                     style="padding: 10px 24px; font-weight: 700; border-radius: 25px;">
-                    <i class="fas fa-lock me-1"></i> PAY BILL NOW (₹{{ order.total }})
+                    <i class="fas fa-lock me-1"></i> PAY BILL NOW (₹{{ order.total|inr }})
                 </button>
             </div>
         </div>

@@ -30,7 +30,7 @@
         <div class="col-md-6 col-lg-4">
           <div class="nh-card nh-card-hover h-100 d-flex flex-column justify-content-between p-0 overflow-hidden" style="border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);">
             <div style="height: 160px; background: url('{{ itm.img }}') center/cover; position: relative;">
-              <span class="badge position-absolute top-0 end-0 m-2 px-2 py-1 fw-bold text-warning" style="background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--primary-color);">₹{{ itm.price }}</span>
+              <span class="badge position-absolute top-0 end-0 m-2 px-2 py-1 fw-bold text-warning" style="background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--primary-color);">₹{{ itm.price|inr }}</span>
               <span class="badge-pill priority-low position-absolute bottom-0 start-0 m-2" style="font-size: 11px;">{{ itm.stock }}</span>
             </div>
             <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
@@ -39,7 +39,7 @@
                 <p class="text-secondary small mb-3">Category: {{ itm.category }}</p>
               </div>
               <div class="d-flex justify-content-between align-items-center pt-3 border-top" style="border-color: color-mix(in srgb, var(--text) 8%, transparent) !important;">
-                <span class="fw-bold fs-5 text-primary">₹{{ itm.price }}</span>
+                <span class="fw-bold fs-5 text-primary">₹{{ itm.price|inr }}</span>
                 <button class="btn-nh btn-nh-primary btn-nh-sm" onclick="chargeMiniBar('{{ itm.name }}', {{ itm.price }})">
                   <i class="fas fa-plus me-1"></i> Log Consumption
                 </button>

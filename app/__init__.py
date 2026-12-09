@@ -1,3 +1,4 @@
+import hmac
 import os
 import sys
 import logging
@@ -11,6 +12,29 @@ os.environ['PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION'] = 'python'
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+
+def format_inr(value, decimals=None):
+    """Indian digit grouping (12,34,567.50). Non-numbers are returned unchanged. Whole amounts drop the '.0'."""
+    from jinja2 import Undefined
+    if isinstance(value, Undefined):
+        return ''                     # a missing field prints nothing, exactly as before the filter existed
+    try:
+        n = float(value)
+    except (TypeError, ValueError):
+        return value
+    neg, n = n < 0, abs(n)
+    if decimals is None:
+        decimals = 0 if abs(n - round(n)) < 0.005 else 2
+    whole, _, frac = f"{n:.{decimals}f}".partition('.')
+    if len(whole) > 3:
+        head, tail, groups = whole[:-3], whole[-3:], []
+        while len(head) > 2:
+            groups.insert(0, head[-2:]); head = head[:-2]
+        if head:
+            groups.insert(0, head)
+        whole = ','.join(groups + [tail])
+    return ('-' if neg else '') + whole + ('.' + frac if frac else '')
 
 def create_app(config_class=None):
     if config_class is None:
@@ -93,18 +117,21 @@ def create_app(config_class=None):
     def validate_csrf():
         if request.method in ('GET', 'HEAD', 'OPTIONS', 'TRACE'):
             return
-        if app.config.get('TESTING'):
+        if app.config.get('TESTING') or app.config.get('CSRF_TEST_BYPASS'):
             return
         if request.path.startswith(('/api/auth/invite/accept', '/api/invite/', '/api/login', '/api/register', '/api/google-auth', '/api/auth/google')):
             return
-        if session.get('user_email') and '_csrf_token' in session:
+        # Every logged-in state-changing request needs the token. Previously the check was skipped when the session
+        # had not yet been given a token (`'_csrf_token' in session`), which left a gap for token-less sessions.
+        if session.get('user_email'):
             token = request.headers.get('X-CSRF-Token')
             if not token and request.form:
                 token = request.form.get('csrf_token')
             if not token and request.is_json:
                 data = request.get_json(silent=True) or {}
                 token = data.get('csrf_token')
-            if not token or token != session['_csrf_token']:
+            expected = session.get('_csrf_token')
+            if not token or not expected or not hmac.compare_digest(str(token), str(expected)):
                 if request.path.startswith('/api/'):
                     return jsonify({"ok": False, "message": "Invalid or missing CSRF token."}), 403
                 return render_template('permission_denied.html', message="Invalid or missing CSRF token.", user_role=session.get('user_role', 'guest')), 403
@@ -113,7 +140,7 @@ def create_app(config_class=None):
     db = get_db()
 
     # Register Blueprints
-    from app.auth.routes import auth_bp, init_seed_users
+    from app.auth.routes import auth_bp, init_seed_users, bootstrap_admin
     from app.core.routes import core_bp
     from app.frontdesk.routes import frontdesk_bp
     from app.dining.routes import dining_bp
@@ -141,11 +168,22 @@ def create_app(config_class=None):
     app.register_blueprint(admin_bp)
     app.register_blueprint(crm_bp)
 
-    # Initialize seeds
+    # Demo accounts exist only in demo mode (in-memory DB); real deployments get an optional env-based first admin.
+    from app import demo_mode as _dm
+    _dm.validate()
     try:
-        init_seed_users()
+        init_seed_users()      # no-op unless demo mode + in-memory DB
+        bootstrap_admin()      # no-op unless BOOTSTRAP_ADMIN_* are set
     except Exception as e:
         logger.warning(f"Initial seed execution deferred: {e}")
+
+    app.jinja_env.filters['inr'] = format_inr
+
+    @app.context_processor
+    def _inject_demo_mode():
+        return {'demo_mode': _dm.demo_mode(), 'demo_password': _dm.demo_password(),
+                'support_email': os.getenv('SUPPORT_EMAIL', 'support@nur-e-haya.com'),
+                'support_phone': os.getenv('SUPPORT_PHONE', '+91 80105 72845')}
 
     # Root route
     @app.route('/')

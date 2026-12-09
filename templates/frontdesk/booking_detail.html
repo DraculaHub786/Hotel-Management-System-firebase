@@ -65,7 +65,7 @@
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
                 <div style="color: var(--text-bright);"><strong>Guest:</strong> {{ booking.user_email if booking else 'Jane Doe' }}</div>
                 <div style="color: var(--text-primary);"><strong>Stay Window:</strong> {{ booking.check_in if booking else '2026-09-20' }} &rarr; {{ booking.check_out if booking else '2026-09-22' }}</div>
-                <div style="color: var(--text-primary);"><strong>Total Paid:</strong> ₹{{ booking.total_paid if booking else 8815 }}</div>
+                <div style="color: var(--text-primary);"><strong>Total Paid:</strong> ₹{{ (booking.total_paid if booking else 8815)|inr }}</div>
                 <div style="color: var(--text-secondary); margin-top: 10px; font-size: 12px; line-height: 1.4;">
                     <i class="fas fa-info-circle"></i> Once confirmed, the assigned room status switches to <strong>Occupied</strong> and the electronic door lock code is activated.
                 </div>

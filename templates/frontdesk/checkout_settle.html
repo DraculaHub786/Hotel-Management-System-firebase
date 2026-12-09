@@ -47,7 +47,7 @@
             <td class="fw-bold" style="color: var(--primary-color); font-family: monospace;">{{ b.booking_no or b.id }}</td>
             <td>{{ (b.check_in or '')[:10] }}</td>
             <td>{{ (b.check_out or '')[:10] }}</td>
-            <td class="fw-bold text-success">₹{{ b.total_price or b.total or 3500 }}</td>
+            <td class="fw-bold text-success">₹{{ (b.total_price or b.total or 3500)|inr }}</td>
             <td><span class="badge bg-success">In House</span></td>
             <td style="text-align: right;">
               <button type="button" class="btn btn-danger btn-sm px-3" onclick="performCheckout('{{ b.id or b.booking_no }}', '{{ b.room_number or '101' }}', '{{ b.total_price or 3500 }}')">

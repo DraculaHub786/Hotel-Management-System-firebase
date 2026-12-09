@@ -53,7 +53,7 @@
           <label class="form-label small fw-semibold">Assign Available Room</label>
           <select id="roomNumber" class="form-select" required>
             {% for r in available_rooms %}
-            <option value="{{ r.number }}">Room {{ r.number }} ({{ r.type }} - ₹{{ r.price or 3500 }})</option>
+            <option value="{{ r.number }}">Room {{ r.number }} ({{ r.type }} - ₹{{ (r.price or 3500)|inr }})</option>
             {% else %}
             <option value="101">Room 101 (Deluxe - ₹3500)</option>
             <option value="102">Room 102 (Suite - ₹5000)</option>

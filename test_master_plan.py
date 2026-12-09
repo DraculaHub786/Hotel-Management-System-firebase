@@ -107,7 +107,14 @@ class TestMasterPlan(unittest.TestCase):
         order_id = odata.get('data', {}).get('order_id')
         self.assertIsNotNone(order_id)
 
-        # Transition status to preparing
+        # A guest must NOT be able to start preparation (kitchen work) ...
+        resp_denied = self.client.patch(f'/api/orders/{order_id}/status', json={'status': 'preparing'})
+        self.assertEqual(resp_denied.status_code, 403)
+
+        # ... the kitchen does, so transition status to preparing as kitchen staff
+        with self.client.session_transaction() as sess:
+            sess['user_role'] = 'kitchen'
+            sess['staff_role'] = 'kitchen'
         resp_status = self.client.patch(f'/api/orders/{order_id}/status', json={'status': 'preparing'})
         self.assertEqual(resp_status.status_code, 200)
 

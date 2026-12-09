@@ -9,7 +9,7 @@
 
 {{ strip([
   ('Occupancy', stats.occupancy_pct ~ '%', 'Live room load', 'up'),
-  ("Today's revenue", '₹' ~ stats.today_revenue, 'Daily ledger', 'up'),
+  ("Today's revenue", '₹' ~ (stats.today_revenue|inr), 'Daily ledger', 'up'),
   ('Housekeeping queue', stats.active_hsk_tasks, 'Active turnovers', ''),
   ('Open work orders', stats.active_maint_tasks, 'Under repair', 'dn')
 ]) }}
@@ -18,7 +18,7 @@
   <div class="col-lg-8"><div class="q-card h-100">
     <div class="d-flex justify-content-between align-items-center mb-2"><h3 class="m-0" style="font-size:17px">Needs attention</h3><a href="/manager/tasks/assign" class="btn btn-sm">Assign tasks</a></div>
     <div class="q-links">
-      {{ row_link('/staff/housekeeping','fa-bed','Rooms in turnover cleaning','', pill(stats.cleaning_rooms ~ ' rooms','warn')) }}
+      {{ row_link('/staff/housekeeping','fa-bed','Rooms in turnover cleaning','', pill(stats.cleaning_rooms ~ (' room' if stats.cleaning_rooms == 1 else ' rooms'),'warn')) }}
       {{ row_link('/staff/maintenance','fa-screwdriver-wrench','Maintenance tickets under repair','', pill(stats.active_maint_tasks ~ ' open','bad')) }}
       {{ row_link('/accounts/qr-verify','fa-qrcode','Unreconciled QR payments','', pill(stats.pending_payments ~ ' pending','')) }}
     </div>

@@ -192,7 +192,7 @@
             const itemsHtml = (ticket.items || []).map(i => `
             <div class="ticket-item d-flex justify-content-between align-items-center">
                 <span><i class="fas fa-circle text-warning me-2" style="font-size: 8px;"></i>${i.name}</span>
-                <span class="badge bg-warning text-dark fw-bold px-2 py-1">${i.qty}x</span>
+                <span class="badge bg-warning text-dark fw-bold px-2 py-1">${i.qty ?? i.quantity ?? 1}x</span>
             </div>
         `).join('');
 

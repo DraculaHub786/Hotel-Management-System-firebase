@@ -1,12 +1,16 @@
+import hashlib
+import re
 import io
 import csv
 import logging
 from datetime import datetime
 from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for, Response
 from app.firebase_db import (
+    newsletter_col,
     reviews_col, loyalty_points_log_col, users_col, settings_col
 )
-from app.auth.decorators import login_required, role_required
+from app import demo_mode as _dm
+from app.auth.decorators import login_required, role_required, access
 from api_utils import api_success, api_error, permission_denied
 
 logger = logging.getLogger(__name__)
@@ -131,10 +135,11 @@ def api_upgrade_tier():
 
 # SCR-89: Reviews & Feedback (with moderation)
 @crm_bp.route('/crm/reviews', methods=['GET', 'POST'])
+@access(read='public', write=None)
 def reviews_view():
     if request.method == 'GET':
         revs = [d.to_dict() for d in reviews_col().where('status', '==', 'approved').stream()]
-        if not revs:
+        if not revs and _dm.demo_mode():     # invented sample reviews are for the demo only, never on a real site
             revs = [
                 {"guest_name": "Aarav Mehta", "rating": 5, "comment": "Unmatched hospitality, stunning sea views, and world-class dining!", "date": "2026-09-10"},
                 {"guest_name": "Claire Dupont", "rating": 5, "comment": "The Ayur Spa and personalized concierge made our anniversary truly unforgettable.", "date": "2026-09-08"}
@@ -165,43 +170,74 @@ def moderate_review(id):
     return api_error(message="Review not found", status=404)
 
 # SCR-90: Newsletter & Campaigns
+def _subscriber_id(email: str) -> str:
+    return hashlib.sha256(email.strip().lower().encode()).hexdigest()[:24]
+
+
+_EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$')
+
+
+def _csv_safe(v):
+    """Neutralise spreadsheet formula injection (cells starting with = + - @ are executed by Excel/Sheets)."""
+    v = '' if v is None else str(v)
+    return "'" + v if v[:1] in ('=', '+', '-', '@', '\t', '\r') else v
+
+
 @crm_bp.route('/admin/newsletter', methods=['GET'])
 @role_required('admin', 'super_admin')
 def admin_newsletter():
-    stats = {
-        "total": 348,
-        "active": 336,
-        "unsubscribed": 12
-    }
-    subscribers = [
-        {"email": "vip.guest@gmail.com", "subscribed_at": "2026-09-01 10:30", "status": "active", "source": "Checkout Modal"},
-        {"email": "corporate.travel@tcs.com", "subscribed_at": "2026-08-25 14:15", "status": "active", "source": "Homepage Banner"},
-        {"email": "leisure.stay@outlook.com", "subscribed_at": "2026-08-10 09:45", "status": "unsubscribed", "source": "Dining Feedback"}
-    ]
-    return render_template('admin_newsletter.html', stats=stats, subscribers=subscribers)
+    subs = []
+    for d in newsletter_col().stream():
+        x = d.to_dict() or {}
+        subs.append({"email": x.get('email', ''), "subscribed_at": (x.get('subscribed_at') or '')[:16].replace('T', ' '),
+                     "status": x.get('status', 'active'), "source": x.get('source', '')})
+    subs.sort(key=lambda r: r['subscribed_at'], reverse=True)
+    active = sum(1 for r in subs if r['status'] == 'active')
+    stats = {"total": len(subs), "active": active, "unsubscribed": len(subs) - active}
+    return render_template('admin_newsletter.html', stats=stats, subscribers=subs)
 
 @crm_bp.route('/api/newsletter/subscribe', methods=['POST'])
 def api_newsletter_subscribe():
-    data = request.get_json() or {}
-    email = data.get('email', '').strip().lower()
-    if not email:
-        return api_error(message="Email is required", status=400)
+    data = request.get_json(silent=True) or {}
+    email = str(data.get('email', '')).strip().lower()
+    if not email or len(email) > 254 or not _EMAIL_RE.match(email):
+        return api_error(message="A valid email is required", status=400)
+    now = datetime.utcnow().isoformat() + "Z"
+    ref = newsletter_col().document(_subscriber_id(email))
+    existing = ref.get()
+    first = (existing.to_dict() or {}).get('subscribed_at') if existing.exists else None
+    ref.set({"email": email, "status": "active", "subscribed_at": first or now, "updated_at": now,
+             "source": str(data.get('source', 'website'))[:60]}, merge=True)
     return api_success({"message": "Successfully subscribed to our newsletter!"})
 
 @crm_bp.route('/api/newsletter/unsubscribe', methods=['POST'])
 def api_newsletter_unsubscribe():
-    return api_success({"message": "Successfully unsubscribed."})
+    data = request.get_json(silent=True) or {}
+    email = str(data.get('email') or session.get('user_email') or '').strip().lower()
+    if email:
+        ref = newsletter_col().document(_subscriber_id(email))
+        if ref.get().exists:
+            ref.set({"status": "unsubscribed", "updated_at": datetime.utcnow().isoformat() + "Z"}, merge=True)
+    return api_success({"message": "Successfully unsubscribed."})   # same answer either way: no account enumeration
 
 @crm_bp.route('/api/newsletter/check-subscription', methods=['GET'])
 def api_check_subscription():
-    return api_success({"subscribed": True})
+    """Only reports the SIGNED-IN user's own subscription. Never answers for an arbitrary email (that allowed
+    enumeration of guest/staff addresses); the old version also returned subscribed=true for everyone."""
+    email = (session.get('user_email') or '').strip().lower()
+    if not email:
+        return api_success({"subscribed": False})
+    doc = newsletter_col().document(_subscriber_id(email)).get()
+    return api_success({"subscribed": bool(doc.exists and (doc.to_dict() or {}).get('status') == 'active')})
 
 @crm_bp.route('/api/newsletter/export', methods=['GET'])
 @role_required('admin', 'super_admin')
 def export_newsletter():
     output = io.StringIO()
     writer = csv.writer(output)
-    writer.writerow(['Email', 'Subscribed At'])
-    writer.writerow(['guest@example.com', '2026-09-01T12:00:00Z'])
+    writer.writerow(['Email', 'Status', 'Subscribed At', 'Source'])
+    for d in newsletter_col().stream():
+        x = d.to_dict() or {}
+        writer.writerow([_csv_safe(x.get('email')), _csv_safe(x.get('status', 'active')), _csv_safe(x.get('subscribed_at')), _csv_safe(x.get('source'))])
     output.seek(0)
     return Response(output.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=subscribers.csv"})

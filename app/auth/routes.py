@@ -1,3 +1,4 @@
+import os
 import time
 import logging
 from datetime import datetime, timedelta
@@ -5,6 +6,7 @@ import bcrypt
 import hashlib
 from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for
 from app.firebase_db import (
+    get_db,
     users_col, invites_col, password_resets_col, audit_logs_col,
     transactions_col, bookings_col
 )
@@ -684,7 +686,12 @@ def staff_invite_accept_api(token=None):
 
 
 def init_seed_users():
-    """Initializes standard seed accounts per master_plan with Hotel@123 password"""
+    """Seed the DEMO accounts. Runs only in demo mode and only against the in-memory demo database; it can never
+    touch a real Firestore (see app/demo_mode.py). Password: DEMO_PASSWORD env (default Hotel@123)."""
+    from app import demo_mode as dm
+    from app.firebase_db import InMemoryFirestore
+    if not dm.demo_mode() or not isinstance(get_db(), InMemoryFirestore):
+        return
     seeds = [
         {"email": "admin@nur-e-haya.com", "name": "System Administrator", "role": "admin", "staff_role": None},
         {"email": "superadmin@nur-e-haya.com", "name": "Super Administrator", "role": "super_admin", "staff_role": None},
@@ -728,7 +735,7 @@ def init_seed_users():
             doc = existing_docs.get(s['email'])
             if not doc:
                 if pw_hash is None:
-                    pw_hash = hash_password("Hotel@123")
+                    pw_hash = hash_password(dm.demo_password())
                 user_doc = {
                     "email": s['email'],
                     "name": s['name'],
@@ -756,3 +763,28 @@ def init_seed_users():
                     doc.reference.update(desired)
         except Exception as e:
             logger.warning(f"Seed user error for {s['email']}: {e}")
+
+
+def bootstrap_admin():
+    """One-time first super admin for a REAL deployment (no demo accounts exist there).
+    Set BOOTSTRAP_ADMIN_EMAIL and BOOTSTRAP_ADMIN_PASSWORD (10+ chars, a digit and a symbol) once, deploy, sign in,
+    then remove both variables. Creates the account only if no user with that email exists; never changes existing users."""
+    email = (os.getenv('BOOTSTRAP_ADMIN_EMAIL') or '').strip().lower()
+    password = os.getenv('BOOTSTRAP_ADMIN_PASSWORD') or ''
+    if not email or not password:
+        return False
+    if not is_valid_staff_password(password):
+        logger.error("BOOTSTRAP_ADMIN_PASSWORD rejected: needs 10+ characters with a digit and a symbol. No account created.")
+        return False
+    try:
+        col = users_col()
+        if any((d.to_dict() or {}).get('email', '').lower() == email for d in col.where('email', '==', email).stream()):
+            return False
+        col.add({"email": email, "name": "Super Administrator", "password": hash_password(password), "role": "super_admin",
+                 "staff_role": None, "property_id": "prop_1", "created_at": datetime.utcnow().isoformat() + "Z",
+                 "google_auth": False, "is_active": True, "discount_percent": 0.0, "loyalty_points": 0})
+        logger.warning(f"Bootstrap super admin created for {email}. Remove BOOTSTRAP_ADMIN_* variables now.")
+        return True
+    except Exception as e:
+        logger.error(f"Bootstrap admin failed: {e}")
+        return False

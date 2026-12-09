@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "components/q.html" import head, strip, pill %}
+{% block title %}Concierge requests — Nur-e-Haya{% endblock %}
+
+{% block content %}
+{% set pending = concierge_requests|selectattr('status', 'in', ['pending', None])|list %}
+{% set doing = concierge_requests|selectattr('status', 'equalto', 'in_progress')|list %}
+{% set done = concierge_requests|selectattr('status', 'in', ['completed', 'cancelled'])|list %}
+
+{% call head('Requests', 'Wake-up calls, transport, tours, doctor visits and special requests.') %}
+  <a href="/concierge/transfers" class="btn"><i class="fas fa-plane-arrival"></i> Transfers</a>
+  <a href="/concierge/request" class="btn btn-primary"><i class="fas fa-plus"></i> New request</a>
+{% endcall %}
+
+{{ strip([('New', pending|length, 'Waiting for a concierge', 'dn' if pending|length else ''), ('In progress', doing|length, 'Being handled', ''), ('Closed', done|length, 'Completed or cancelled', 'up')]) }}
+
+{% macro card(r) %}
+<article class="q-kc" id="req-{{ r.id }}">
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <b style="font-weight:600">{{ (r.type or 'request')|replace('_', ' ')|capitalize }}</b>
+    {% if r.room_number %}<span class="q-pill nd">Room {{ r.room_number }}</span>{% endif %}
+  </div>
+  <div class="small text-secondary">{{ r.guest_name or r.user_email or 'Guest' }}{% if r.scheduled_time %} · {{ r.scheduled_time }}{% endif %}</div>
+  {% if r.details %}<div style="font-size:13px;line-height:1.45">{{ r.details }}</div>{% endif %}
+  <div class="d-flex gap-2 mt-1">
+    {% if r.status in [None, 'pending'] %}
+      <button type="button" class="btn btn-sm btn-primary" data-set-status="in_progress" data-id="{{ r.id }}">Start</button>
+      <button type="button" class="btn btn-sm" data-set-status="cancelled" data-id="{{ r.id }}">Cancel</button>
+    {% elif r.status == 'in_progress' %}
+      <button type="button" class="btn btn-sm btn-primary" data-set-status="completed" data-id="{{ r.id }}">Complete</button>
+    {% else %}
+      {{ pill(r.status|replace('_', ' ')|capitalize, 'ok' if r.status == 'completed' else 'bad') }}
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+<div class="q-kan" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  {% for title, items in [('New', pending), ('In progress', doing), ('Closed', done)] %}
+  <section class="q-kcol" aria-label="{{ title }}">
+    <div class="d-flex justify-content-between px-2 pt-1" style="font-weight:600"><span>{{ title }}</span><span class="text-secondary">{{ items|length }}</span></div>
+    {% for r in items %}{{ card(r) }}{% else %}<div class="px-2 pb-2 small text-secondary">Nothing here.</div>{% endfor %}
+  </section>
+  {% endfor %}
+</div>
+
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-set-status]'); if (!b) return;
+  b.disabled = true;
+  try {
+    const res = await fetch(`/api/concierge/${encodeURIComponent(b.dataset.id)}/status`, {
+      method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({status: b.dataset.setStatus})});
+    if (!res.ok) throw new Error();
+    location.reload();
+  } catch (err) { b.disabled = false; alert('Could not update the request. Please try again.'); }
+});
+</script>
+{% endblock %}

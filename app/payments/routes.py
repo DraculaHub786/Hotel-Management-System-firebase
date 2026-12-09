@@ -1,8 +1,11 @@
+import os
 import time
 import random
+from urllib.parse import quote
 import logging
 from datetime import datetime
-from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for
+from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for, abort
+from app import demo_mode as _dm
 from app.firebase_db import (
     transactions_col, invoices_col, qr_payments_col, refunds_col,
     settings_col, bookings_col, audit_logs_col, orders_col, restaurant_tables_col
@@ -15,20 +18,45 @@ logger = logging.getLogger(__name__)
 
 payments_bp = Blueprint('payments', __name__)
 
+# Roles that may confirm a payment on a guest's behalf (cash / UPI received at the desk).
+STAFF_SETTLE_ROLES = {'admin', 'super_admin', 'manager', 'front_desk', 'accountant', 'cashier'}
+UPI_VPA_ENV = 'UPI_PAYEE_VPA'
+
+
+def _find_txn(txn_id):
+    """Return (document_snapshot_or_None, data_dict) for a transaction id or transaction_id field."""
+    doc = transactions_col().document(txn_id).get()
+    if doc and doc.exists:
+        return doc, (doc.to_dict() or {})
+    matches = list(transactions_col().where('transaction_id', '==', txn_id).limit(1).get())
+    if matches:
+        return matches[0], (matches[0].to_dict() or {})
+    return None, {}
+
+
+def _may_access(tdata) -> bool:
+    """Owner or authorised staff. A transaction without a recorded owner is staff-only outside demo mode."""
+    role = session.get('user_role', 'guest')
+    if role in STAFF_SETTLE_ROLES:
+        return True
+    owner = (tdata.get('user_email') or '').strip().lower()
+    me = (session.get('user_email') or '').strip().lower()
+    if owner:
+        return bool(me) and owner == me
+    return _dm.demo_mode()
+
 # Guest Payment Flow (Section C.6 / C.7)
 @payments_bp.route('/pay/<txn_id>', methods=['GET'])
 @payments_bp.route('/pay/<txn_id>/qr', methods=['GET'])
 @login_required
 def pay_qr_view(txn_id):
-    doc = transactions_col().document(txn_id).get()
-    tdata = doc.to_dict() if doc.exists else {}
+    _doc, tdata = _find_txn(txn_id)
     if not tdata:
-        matches = list(transactions_col().where('transaction_id', '==', txn_id).limit(1).get())
-        if matches:
-            tdata = matches[0].to_dict()
-
-    if not tdata:
-        tdata = {"transaction_id": txn_id, "amount": 8815.0}
+        if not _dm.demo_mode():
+            abort(404)                                   # never invent a payment for an unknown transaction
+        tdata = {"transaction_id": txn_id, "amount": 8815.0}   # demo only
+    elif not _may_access(tdata):
+        abort(403)
 
     amt = float(tdata.get('amount') or tdata.get('total') or 8815.0)
     tdata['amount'] = amt
@@ -47,22 +75,26 @@ def pay_qr_view(txn_id):
         if bdoc.exists:
             phone = bdoc.to_dict().get('phone')
     if not phone:
-        phone = session.get('user_phone') or '9876543210'
+        phone = session.get('user_phone') or ('9876543210' if _dm.demo_mode() else '')
 
     return render_template('guest/pay_qr.html', transaction=tdata, txn_id=txn_id, phone=phone)
 
 @payments_bp.route('/pay/<txn_id>/otp', methods=['GET'])
 @login_required
 def pay_otp_view(txn_id):
-    tdoc = transactions_col().document(txn_id).get()
-    tdata = tdoc.to_dict() if (tdoc and tdoc.exists) else {}
-    if not tdata:
-        matches = list(transactions_col().where('transaction_id', '==', txn_id).limit(1).get())
-        if matches:
-            tdoc = matches[0]
-            tdata = tdoc.to_dict()
+    tdoc, tdata = _find_txn(txn_id)
+    if not _dm.demo_mode():
+        # No SMS provider is wired in, so a real OTP cannot be delivered. Never generate, show or log one: the old flow
+        # printed the code on the page, in the page script and in the server log. Go straight to the QR step.
+        if not tdata:
+            abort(404)
+        if not _may_access(tdata):
+            abort(403)
+        return redirect(url_for('payments.pay_qr_view', txn_id=txn_id))
 
-    # Retrieve associated phone number
+    # ---- DEMO MODE ONLY below: simulated OTP, shown on the page by design ----
+    if tdata and not _may_access(tdata):
+        abort(403)
     phone = tdata.get('phone')
     if not phone and tdata.get('booking_id'):
         bdoc = bookings_col().document(str(tdata.get('booking_id'))).get()
@@ -71,15 +103,15 @@ def pay_otp_view(txn_id):
     if not phone:
         phone = session.get('user_phone') or '9876543210'
 
-    # Generate or retrieve active dynamic 6-digit OTP
     otp_code = tdata.get('otp')
     if not otp_code or otp_code == '482913':
         otp_code = f"{random.randint(100000, 999999)}"
-        if tdoc and tdoc.exists:
+        if tdoc is not None:
             tdoc.reference.update({"otp": otp_code, "phone": phone})
         else:
             transactions_col().document(txn_id).set({
                 "transaction_id": txn_id,
+                "user_email": session.get('user_email'),
                 "otp": otp_code,
                 "phone": phone,
                 "status": "pending",
@@ -88,22 +120,8 @@ def pay_otp_view(txn_id):
 
     amt = tdata.get('amount') or tdata.get('total') or (tdata.get('order_summary', {}).get('total') if tdata.get('order_summary') else None) or 8815
     ref = tdata.get('reference_no') or tdata.get('booking_id') or txn_id
-
-    banner = f"""
-======================================================================
-🔐 [PHONE OTP VERIFICATION — STEP 1 OF 2]
-   Transaction ID : {txn_id}
-   Mobile Number  : +91 {phone}
-   Booking Ref    : {ref}
-   Amount Payable : ₹{amt}
-   >>> DEMO OTP: {otp_code} <<<
-   Timestamp      : {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')}
-   Instruction    : Verify mobile number on /pay/{txn_id}/otp before QR payment
-======================================================================
-"""
-    logger.info(banner)
-    print(banner, flush=True)
-
+    logger.info(f"[DEMO] payment OTP issued for transaction {txn_id}")
+    print(f"[DEMO OTP] txn={txn_id} otp={otp_code} (demo mode only)", flush=True)
     return render_template('guest/pay_otp.html', txn_id=txn_id, phone=phone, otp_code=otp_code, amount=amt, booking_ref=ref)
 
 @payments_bp.route('/api/payment/create-qr', methods=['POST'])
@@ -121,12 +139,19 @@ def api_create_qr():
                 tdoc = matches[0]
         if tdoc and tdoc.exists:
             tdata = tdoc.to_dict()
+            if not _may_access(tdata):
+                return permission_denied("You are not authorized to use this transaction.")
             amount = float(tdata.get('amount') or tdata.get('total') or amount)
 
     if amount <= 0:
-        amount = 8815.0
+        if not _dm.demo_mode():
+            return api_error(message="A positive amount is required.", status=400)
+        amount = 8815.0                                   # demo only
 
-    qr_payload = f"upi://pay?pa=hotel@icici&pn=Nur-e-Haya&am={amount:.2f}&tr={txn_id}"
+    payee_vpa = os.getenv(UPI_VPA_ENV) or ('hotel@icici' if _dm.demo_mode() else '')
+    if not payee_vpa:
+        return api_error(message="UPI payee is not configured. Set the UPI_PAYEE_VPA environment variable.", status=503)
+    qr_payload = f"upi://pay?pa={quote(payee_vpa)}&pn=Nur-e-Haya&am={amount:.2f}&tr={quote(str(txn_id))}"
     qr_image = generate_qr_base64(qr_payload)
     expires_at = datetime.utcnow().isoformat() + "Z"
 
@@ -151,38 +176,40 @@ def api_create_qr():
     })
 
 @payments_bp.route('/api/transactions/<txn_id>/status', methods=['GET'])
+@login_required
 def api_txn_status(txn_id):
-    doc = transactions_col().document(txn_id).get()
-    tdata = doc.to_dict() if doc.exists else {}
+    _doc, tdata = _find_txn(txn_id)
     if not tdata:
-        matches = list(transactions_col().where('transaction_id', '==', txn_id).limit(1).get())
-        if matches:
-            tdata = matches[0].to_dict()
+        if not _dm.demo_mode():
+            return api_error(message="Transaction not found", status=404)
+    elif not _may_access(tdata):
+        return permission_denied("You are not authorized to view this transaction.")
     st = tdata.get('status') or tdata.get('payment_status', 'pending')
-    b_id = tdata.get('booking_id') or tdata.get('reference_no') or 'bk_5521'
+    b_id = tdata.get('booking_id') or tdata.get('reference_no') or ('bk_5521' if _dm.demo_mode() else None)
     return api_success({"status": st, "booking_id": b_id, "phone_verified": tdata.get('phone_verified', False)})
 
 @payments_bp.route('/api/transactions/<txn_id>/simulate-pay', methods=['POST'])
 @login_required
 def api_simulate_pay(txn_id):
-    current_email = session.get('user_email')
+    current_email = session.get('user_email') or ''
     current_role = session.get('user_role', 'guest')
 
-    doc = transactions_col().document(txn_id).get()
-    tdata = doc.to_dict() if doc.exists else None
-    target_ref = doc.reference if doc.exists else None
+    sdoc, tdata = _find_txn(txn_id)
+    target_ref = sdoc.reference if sdoc is not None else None
+    tdata = tdata or None
 
-    if not tdata:
-        matches = list(transactions_col().where('transaction_id', '==', txn_id).limit(1).get())
-        if matches:
-            tdata = matches[0].to_dict()
-            target_ref = matches[0].reference
-
-    # Restrict to transaction owner or authorized staff roles
-    staff_roles = ['admin', 'super_admin', 'manager', 'front_desk', 'accountant']
-    if tdata and tdata.get('user_email'):
-        if current_role not in staff_roles and tdata.get('user_email').lower() != current_email.lower():
-            return permission_denied("You are not authorized to settle this transaction.")
+    if not _dm.demo_mode():
+        # Outside demo mode nobody may "simulate" a payment for themselves: that was a free-stay / free-meal switch.
+        # Only staff confirm a payment (cash/UPI seen at the desk), and only for a transaction that exists.
+        if current_role not in STAFF_SETTLE_ROLES:
+            return permission_denied("Payments are confirmed by hotel staff.")
+        if not tdata:
+            return api_error(message="Transaction not found", status=404)
+    else:
+        # Demo mode: owner or staff (unchanged behaviour)
+        if tdata and tdata.get('user_email'):
+            if current_role not in STAFF_SETTLE_ROLES and tdata.get('user_email').lower() != current_email.lower():
+                return permission_denied("You are not authorized to settle this transaction.")
 
     now_iso = datetime.utcnow().isoformat() + "Z"
     if target_ref:
@@ -226,7 +253,9 @@ def api_simulate_pay(txn_id):
                 "message": "Dining bill simulation confirmed"
             })
 
-    b_id = (tdata or {}).get('booking_id') or (tdata or {}).get('reference_no') or 'bk_5521'
+    b_id = (tdata or {}).get('booking_id') or (tdata or {}).get('reference_no') or ('bk_5521' if _dm.demo_mode() else None)
+    if b_id is None:
+        return api_success({"status": "paid", "message": "Payment recorded"})
     # Update associated booking to confirmed & paid
     bdoc = bookings_col().document(str(b_id)).get()
     if not bdoc.exists:

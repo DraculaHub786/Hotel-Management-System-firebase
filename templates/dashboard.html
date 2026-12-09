@@ -567,8 +567,8 @@ button.chat-bubble .chat-badge {
             <section id="supportView" style="display: none;">
                 <div class="section-header"><h2 class="section-title">Support</h2></div>
                 <div class="support-grid">
-                    <div class="support-card"><i class="fas fa-phone"></i><h3>Call us</h3><p>24/7 customer support</p><a href="tel:+918010572845" class="btn btn-primary">+91 8010572845</a></div>
-                    <div class="support-card"><i class="fas fa-envelope"></i><h3>Email us</h3><p>We reply within 24 hours</p><a href="mailto:afjalansari29162@gmail.com" class="btn btn-primary">Send email</a></div>
+                    <div class="support-card"><i class="fas fa-phone"></i><h3>Call us</h3><p>24/7 customer support</p><a href="tel:{{ support_phone|replace(' ','') }}" class="btn btn-primary">{{ support_phone }}</a></div>
+                    <div class="support-card"><i class="fas fa-envelope"></i><h3>Email us</h3><p>We reply within 24 hours</p><a href="mailto:{{ support_email }}" class="btn btn-primary">Send email</a></div>
                     <div class="support-card"><i class="fas fa-comments"></i><h3>Live chat</h3><p>Chat with our team</p><button class="btn btn-primary" onclick="openLiveChat()">Start chat</button></div>
                     <div class="support-card"><i class="fas fa-circle-question"></i><h3>FAQs</h3><p>Find quick answers</p><button class="btn btn-primary" onclick="showFAQ()">View FAQs</button></div>
                 </div>

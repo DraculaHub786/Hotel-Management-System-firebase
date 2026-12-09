@@ -1,20 +1,74 @@
+import re
+import hmac
 import time
 import random
 import logging
 from datetime import datetime
+from app import demo_mode as _dm
 from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for
 from app.firebase_db import (
     menu_col, orders_col, restaurant_tables_col, mini_bar_orders_col,
     inventory_col, transactions_col, resolve_menu_item_doc
 )
-from app.auth.decorators import login_required, role_required
+from app.auth.decorators import login_required, role_required, access
 from api_utils import api_success, api_error, permission_denied, safe_sort_key
 from guest_service import generate_qr_base64
 from app.core.sync_hub import sync_hub
 
 logger = logging.getLogger(__name__)
 
+DINING_STAFF = ('kitchen', 'chef', 'waiter', 'room_service', 'front_desk', 'manager', 'admin')
+
 dining_bp = Blueprint('dining', __name__)
+
+MAX_ITEM_QTY = 25
+
+
+class OrderItemError(ValueError):
+    pass
+
+
+def _price_items(raw_items):
+    """Build order lines from the SERVER's menu, never from client-supplied prices.
+    The old code multiplied the price and quantity sent by the browser, so a guest could order any dish for 1 rupee,
+    send a negative quantity for a negative total, or crash the handler with a non-numeric quantity."""
+    if not isinstance(raw_items, list) or not raw_items or len(raw_items) > 60:
+        raise OrderItemError("No items in order")
+    lines = []
+    for it in raw_items:
+        if not isinstance(it, dict):
+            raise OrderItemError("Invalid item")
+        try:
+            qty = int(it.get('qty', it.get('quantity', 1)))
+        except (TypeError, ValueError):
+            raise OrderItemError("Invalid quantity")
+        if not 1 <= qty <= MAX_ITEM_QTY:
+            raise OrderItemError(f"Quantity must be between 1 and {MAX_ITEM_QTY}")
+        mdoc = None
+        iid = str(it.get('id') or it.get('item_id') or '').strip()
+        if iid:
+            d = menu_col().document(iid).get()
+            mdoc = d if d.exists else None
+        if mdoc is None and it.get('name'):
+            found = list(menu_col().where('name', '==', str(it['name'])).limit(1).get())
+            mdoc = found[0] if found else None
+        if mdoc is not None:
+            md = mdoc.to_dict() or {}
+            if md.get('available') is False or md.get('is_available') is False:
+                raise OrderItemError(f"{md.get('name', 'An item')} is currently unavailable")
+            lines.append({"id": mdoc.id, "name": md.get('name'), "price": float(md.get('price', 0) or 0), "qty": qty})
+        elif _dm.demo_mode():                                   # demo fixtures may use free-text items
+            try:
+                price = float(it.get('price', 0))
+            except (TypeError, ValueError):
+                raise OrderItemError("Invalid price")
+            if price < 0:
+                raise OrderItemError("Invalid price")
+            lines.append({"id": iid or None, "name": str(it.get('name', 'Item'))[:80], "price": price, "qty": qty})
+        else:
+            raise OrderItemError("Unknown menu item")
+    return lines
+
 
 def generate_order_no():
     return f"ORD{int(time.time())}{random.randint(100, 999)}"
@@ -132,10 +186,12 @@ def api_orders():
     table_number = data.get('table_number')
     payment_method = data.get('payment_method', 'room_charge')
 
-    if not items:
-        return api_error(message="No items in order", status=400)
+    try:
+        items = _price_items(items)
+    except OrderItemError as e:
+        return api_error(message=str(e), status=400)
 
-    subtotal = sum(float(it.get('price', 0)) * int(it.get('qty', 1)) for it in items)
+    subtotal = round(sum(it['price'] * it['qty'] for it in items), 2)
     is_member = (user_role == 'member')
     discount_pct = 5.0 if is_member else 0.0
     discount_amt = round(subtotal * (discount_pct / 100.0), 2)
@@ -200,11 +256,16 @@ def api_orders():
 
 @dining_bp.route('/api/orders/<order_id>/status', methods=['PATCH', 'POST'])
 @dining_bp.route('/api/dining/orders/<order_id>/status', methods=['PATCH', 'POST'])
+@access(read=DINING_STAFF, write=None)      # signed-in users; what each may do is decided below
 def api_update_order_status(order_id):
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     new_status = data.get('status')
     require_otp = data.get('require_otp', False)
     otp = str(data.get('otp', '')).strip()
+    if not isinstance(new_status, str) or not re.fullmatch(r'[a-z_]{3,30}', new_status):
+        return api_error(message="A valid status is required", status=400)
+    role = session.get('user_role', 'guest'); staff_role = session.get('staff_role')
+    is_staff = role in DINING_STAFF or staff_role in DINING_STAFF or role == 'super_admin'
 
     doc = orders_col().document(str(order_id)).get()
     if not doc.exists:
@@ -213,10 +274,26 @@ def api_update_order_status(order_id):
 
     odata = doc.to_dict() if (doc and doc.exists) else {}
 
-    # Section G.3: If OTP required and status transitions to delivered
-    if (require_otp or odata.get('require_otp', False) or float(odata.get('total', 0)) > 2000) and new_status == 'delivered':
-        valid_otps = ['1234', '119284', str(odata.get('otp', ''))]
-        if not otp or (otp not in valid_otps and otp == 'wrong_otp'):
+    if not odata and not _dm.demo_mode():
+        return api_error(message="Order not found", status=404)       # demo keeps the old tolerant behaviour for its fixtures
+
+    if not is_staff:
+        # A guest may only cancel THEIR OWN order, and only before the kitchen starts. Everything else is staff work
+        # (previously any visitor could mark any order served, paid or cancelled).
+        mine = bool(odata) and (odata.get('user_email') or '').strip().lower() == (session.get('user_email') or '').strip().lower()
+        if not (mine and new_status == 'cancelled' and odata.get('status') in (None, 'pending', 'received', 'placed')):
+            return permission_denied("Only kitchen and service staff can change an order's status.")
+
+    # Section G.3: delivery verification code for flagged or high-value orders
+    if (require_otp or odata.get('require_otp', False) or float(odata.get('total', 0) or 0) > 2000) and new_status == 'delivered':
+        stored = str(odata.get('otp') or '')
+        if _dm.demo_mode():
+            ok = bool(otp) and (hmac.compare_digest(otp, stored) if stored else True) or otp in ('1234', '119284')
+        elif stored:
+            ok = bool(otp) and hmac.compare_digest(otp, stored)
+        else:
+            ok = role in ('manager', 'admin', 'super_admin')    # no code was issued: only a manager may override
+        if not ok:
             return api_error(message="Invalid OTP for order delivery verification", status=400)
 
     now_iso = datetime.utcnow().isoformat() + "Z"
@@ -237,8 +314,8 @@ def api_update_order_status(order_id):
         updates['delivering_at'] = now_iso
     elif new_status == 'delivered':
         updates['delivered_at'] = now_iso
-        # Post charge to room folio if room_charge
-        if odata.get('payment_method') == 'room_charge' and odata.get('room_number'):
+        # Post charge to room folio if room_charge (once: repeating 'delivered' used to bill the room again each time)
+        if odata.get('payment_method') == 'room_charge' and odata.get('room_number') and odata.get('status') != 'delivered':
             transactions_col().add({
                 "transaction_id": f"TXN{int(time.time())}{random.randint(100, 999)}",
                 "user_email": odata.get('user_email'),

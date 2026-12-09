@@ -7,7 +7,7 @@ from app.firebase_db import (
     banquet_bookings_col, catering_packages_col, spa_bookings_col,
     pool_bookings_col, gym_bookings_col, facilities_col, notifications_col
 )
-from app.auth.decorators import login_required, role_required
+from app.auth.decorators import login_required, role_required, access
 from api_utils import api_success, api_error, permission_denied
 from app.events.facilities_data import FACILITIES_DATA, FACILITY_SECTIONS
 
@@ -63,6 +63,7 @@ def facility_detail(facility_id):
     return render_template('guest/facility_detail.html', facility=fdata, related=related)
 
 @events_bp.route('/api/facilities/book', methods=['POST'])
+@access(read=None, write=None)
 def api_book_facility_slot():
     """Direct API for reserving a spa or wellness facility slot"""
     data = request.get_json() or {}

@@ -24,7 +24,7 @@
           <div class="stat-icon-wrapper stat-icon-green"><i class="fas fa-money-bill-wave"></i></div>
           <div>
             <div class="stat-label">Total Daily Revenue</div>
-            <div class="stat-value">₹{{ total_revenue or "1,24,800" }}</div>
+            <div class="stat-value">₹{{ (total_revenue or "1,24,800")|inr }}</div>
           </div>
         </div>
         <div class="stat-card">

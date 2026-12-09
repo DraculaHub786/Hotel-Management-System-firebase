@@ -193,8 +193,8 @@
 
             const itemsListHtml = (order.items || []).map(i => `
             <div class="d-flex justify-content-between align-items-center py-1" style="font-size: 13px; color: var(--text-primary);">
-                <span>${i.qty}x ${i.name}</span>
-                <span class="fw-bold">₹${(i.price || 0) * (i.qty || 1)}</span>
+                <span>${i.qty ?? i.quantity ?? 1}x ${i.name}</span>
+                <span class="fw-bold">₹${(i.price || 0) * (i.qty ?? i.quantity ?? 1)}</span>
             </div>
         `).join('');
 

@@ -114,7 +114,7 @@
             </span>
         </p>
 
-        <!-- Demo Mode Box -->
+        {% if demo_mode %}<!-- Demo Mode Box -->
         <div class="demo-helper-box">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -134,6 +134,7 @@
                 instant test.
             </div>
         </div>
+        {% endif %}
 
         <form id="otpForm" novalidate>
             <input type="hidden" name="txn_id" value="{{ txn_id }}">
@@ -154,7 +155,7 @@
 
             <div class="d-flex justify-content-between align-items-center mt-3"
                 style="font-size: 12px; color: var(--text-secondary);">
-                <span>Amount: <strong style="color: var(--primary-color);">₹{{ amount or 8815 }}</strong></span>
+                <span>Amount: <strong style="color: var(--primary-color);">₹{{ (amount or 8815)|inr }}</strong></span>
                 <a href="javascript:void(0)" id="resendOtpBtn"
                     style="color: var(--primary-color); text-decoration: underline;">
                     Resend Code
@@ -172,7 +173,7 @@
         const otpInput = document.getElementById('otpInput');
         const autoFillBtn = document.getElementById('autoFillBtn');
         const resendBtn = document.getElementById('resendOtpBtn');
-        const demoCode = '{{ otp_code or "482913" }}';
+        const demoCode = {{ (otp_code or '482913')|tojson if demo_mode else '""' }};
 
         // Auto-fill convenience button for demo
         if (autoFillBtn) {

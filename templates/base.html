@@ -35,6 +35,7 @@
 
 <body>
     <a class="q-skip" href="#q-main-content">Skip to main content</a>
+    {% if demo_mode %}<div class="q-demo-banner" role="status">Demo mode: sample data, resets on restart. Never enter real personal information.</div>{% endif %}
     <div class="toast-container" id="toast-container"></div>
 
     {% macro mark() %}<svg class="q-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">

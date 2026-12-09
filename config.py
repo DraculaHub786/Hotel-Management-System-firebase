@@ -6,7 +6,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Config:
-    SECRET_KEY = os.getenv('SECRET_KEY') or secrets.token_hex(32)
+    # Outside development/testing a missing SECRET_KEY is an error: a random per-process key breaks sessions across
+    # gunicorn workers and restarts.
+    SECRET_KEY = os.getenv('SECRET_KEY') or (
+        secrets.token_hex(32) if os.getenv('FLASK_ENV', 'development').lower() in ('development', 'testing') else None)
     FLASK_ENV = os.getenv('FLASK_ENV', 'development')
     SESSION_COOKIE_SECURE = os.getenv('FLASK_ENV') == 'production'
     SESSION_COOKIE_HTTPONLY = True
@@ -35,7 +38,7 @@ class ProductionConfig(Config):
     DEBUG = False
     SESSION_COOKIE_SECURE = True
 
-    if os.getenv('FLASK_ENV') == 'production' and not os.getenv('SECRET_KEY'):
+    if os.getenv('FLASK_ENV', 'development').lower() not in ('development', 'testing') and not os.getenv('SECRET_KEY'):
         raise RuntimeError("SECRET_KEY environment variable is required in production environment.")
 
 class TestingConfig(Config):

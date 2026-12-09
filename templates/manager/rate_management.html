@@ -35,7 +35,7 @@
               <tr>
                 <td class="fw-bold fs-6">Room {{ r.number }}</td>
                 <td>{{ r.type }}</td>
-                <td class="fw-bold text-success fs-6">₹{{ r.price }}</td>
+                <td class="fw-bold text-success fs-6">₹{{ r.price|inr }}</td>
                 <td>{{ r.max_guests }} Guests</td>
                 <td><span class="badge-pill status-{{ r.status }}">{{ r.status }}</span></td>
                 <td>

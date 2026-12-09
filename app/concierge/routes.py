@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for
 from app.firebase_db import concierge_requests_col
-from app.auth.decorators import login_required, role_required
+from app.auth.decorators import login_required, role_required, access
 from api_utils import api_success, api_error, permission_denied, safe_sort_key
 
 logger = logging.getLogger(__name__)
@@ -21,7 +21,7 @@ def requests_board():
         d['id'] = doc.id
         requests.append(d)
     requests.sort(key=lambda x: safe_sort_key(x.get('created_at')), reverse=True)
-    return render_template('housekeeping/task_board.html', concierge_requests=requests, is_concierge=True)
+    return render_template('concierge/requests_board.html', concierge_requests=requests)
 
 @concierge_bp.route('/concierge/request', methods=['GET', 'POST'])
 @login_required
@@ -46,22 +46,30 @@ def request_form():
     return api_success({"request_id": cref[1].id, "message": "Concierge request logged. Our team is arranging it."})
 
 @concierge_bp.route('/api/concierge/requests', methods=['GET', 'POST'])
+@access(read=('concierge','manager','admin'), write=None)
 def api_concierge_requests():
     if request.method == 'GET':
         reqs = [d.to_dict() for d in concierge_requests_col().stream()]
         return api_success(reqs)
 
-    data = request.get_json() or {}
-    cref = concierge_requests_col().add(data)
+    data = request.get_json(silent=True) or {}
+    # whitelist: never store arbitrary client-supplied fields (owner, status and timestamps are set by the server)
+    cdoc = {k: str(data.get(k, ''))[:500] for k in ('type', 'details', 'room_number', 'scheduled_time') if data.get(k) not in (None, '')}
+    cdoc.update({"user_email": session.get('user_email'), "guest_name": session.get('user_name'), "status": "pending",
+                 "created_at": datetime.utcnow().isoformat() + "Z"})
+    cref = concierge_requests_col().add(cdoc)
     return api_success({"id": cref[1].id, "message": "Request created"})
 
 @concierge_bp.route('/api/concierge/<id>/status', methods=['POST', 'PATCH'])
 @role_required('admin', 'manager', 'concierge')
 def api_concierge_status(id):
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
+    new_status = data.get('status', 'completed')
+    if new_status not in ('pending', 'in_progress', 'completed', 'cancelled'):
+        return api_error(message="Invalid status", status=400)
     doc = concierge_requests_col().document(str(id)).get()
     if doc.exists:
-        doc.reference.update({"status": data.get('status', 'completed')})
+        doc.reference.update({"status": new_status})
         return api_success({"message": "Status updated"})
     return api_error(message="Request not found", status=404)
 
@@ -88,6 +96,7 @@ def tours_activities():
 
 # SCR-51: Doctor on Call
 @concierge_bp.route('/concierge/doctor', methods=['GET', 'POST'])
+@access(read=None, write=None)
 def doctor_on_call():
     doctors = [
         {"name": "Dr. Sarah D'Souza", "specialty": "General Medicine", "phone": "+91 98230 11223", "available": "24/7 on call"},

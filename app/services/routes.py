@@ -7,7 +7,7 @@ from app.firebase_db import (
     housekeeping_tasks_col, laundry_tasks_col, maintenance_tickets_col,
     service_requests_col, lost_found_col, linen_col, rooms_col
 )
-from app.auth.decorators import login_required, role_required
+from app.auth.decorators import login_required, role_required, access
 from api_utils import api_success, api_error, permission_denied, safe_sort_key
 
 logger = logging.getLogger(__name__)
@@ -39,6 +39,7 @@ def housekeeping_task_detail(task_id):
     return render_template('housekeeping/task_detail.html', task=tdata)
 
 @services_bp.route('/api/housekeeping/tasks', methods=['GET', 'POST'])
+@access(read=('housekeeping','front_desk','maintenance','laundry','concierge','manager','admin'), write=('housekeeping','front_desk','maintenance','laundry','concierge','manager','admin'))
 def api_housekeeping_tasks():
     if request.method == 'GET':
         tasks = []
@@ -54,6 +55,7 @@ def api_housekeeping_tasks():
 
 @services_bp.route('/api/housekeeping/tasks/<task_id>', methods=['PATCH', 'POST', 'PUT'])
 @services_bp.route('/api/housekeeping/tasks/<task_id>/update', methods=['POST'])
+@access(read=('housekeeping','front_desk','maintenance','laundry','concierge','manager','admin'), write=('housekeeping','front_desk','maintenance','laundry','concierge','manager','admin'))
 def api_update_housekeeping_task(task_id):
     data = request.get_json() or {}
     doc = housekeeping_tasks_col().document(str(task_id)).get()
@@ -170,6 +172,7 @@ def laundry_task_detail(task_id):
     return render_template('laundry/task_detail.html', task=tdata)
 
 @services_bp.route('/api/laundry/tasks', methods=['GET', 'POST'])
+@access(read=('laundry','housekeeping','front_desk','manager','admin'), write=('laundry','housekeeping','front_desk','manager','admin'))
 def api_laundry_tasks():
     if request.method == 'GET':
         tasks = [d.to_dict() for d in laundry_tasks_col().stream()]
@@ -188,6 +191,7 @@ def api_laundry_tasks():
     return api_success({"task_id": tref[1].id, "message": "Laundry order created"})
 
 @services_bp.route('/api/laundry/tasks/<task_id>', methods=['PATCH', 'POST'])
+@access(read=('laundry','housekeeping','front_desk','manager','admin'), write=('laundry','housekeeping','front_desk','manager','admin'))
 def api_update_laundry_task(task_id):
     data = request.get_json() or {}
     doc = laundry_tasks_col().document(str(task_id)).get()
@@ -257,6 +261,7 @@ def my_service_requests():
     return render_template('services/my_requests.html', requests=reqs)
 
 @services_bp.route('/api/service-requests', methods=['GET', 'POST'])
+@access(read=None, write=None)
 def api_service_requests():
     if request.method == 'GET':
         user_email = session.get('user_email')
@@ -267,7 +272,8 @@ def api_service_requests():
             reqs = [d.to_dict() for d in service_requests_col().where('user_email', '==', user_email).stream()]
         return api_success(reqs)
 
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
+    data = {**data, 'user_email': session.get('user_email'), 'status': 'pending'}   # owner/status are server-controlled
     sref = service_requests_col().add(data)
     return api_success({"id": sref[1].id, "message": "Request created"})
 

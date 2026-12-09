@@ -41,7 +41,7 @@
                 <td><span class="badge-pill status-{{ enq.status or 'pending' }}">{{ enq.status or 'pending' }}</span></td>
                 <td>
                   {% if enq.status == 'proposal_sent' %}
-                    <span class="text-success small fw-bold"><i class="fas fa-check-circle me-1"></i>₹{{ enq.quote_amount }} Quoted</span>
+                    <span class="text-success small fw-bold"><i class="fas fa-check-circle me-1"></i>₹{{ enq.quote_amount|inr }} Quoted</span>
                   {% else %}
                     <button class="btn-nh btn-nh-primary btn-nh-sm" onclick="openProposalModal('{{ enq.id }}', '{{ enq.hall_name }}', '{{ enq.user_email }}')">
                       Send Proposal

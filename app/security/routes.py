@@ -5,7 +5,7 @@ from flask import Blueprint, render_template, request, jsonify, session, redirec
 from app.firebase_db import (
     security_incidents_col, visitor_logs_col, parking_records_col
 )
-from app.auth.decorators import login_required, role_required
+from app.auth.decorators import login_required, role_required, access
 from api_utils import api_success, api_error, permission_denied
 
 logger = logging.getLogger(__name__)
@@ -49,6 +49,7 @@ def security_flags():
     return render_template('security/verification_flags.html', flags=flags)
 
 @security_bp.route('/api/security/incidents', methods=['GET', 'POST'])
+@access(read=('security','front_desk','manager','admin'), write=('security','front_desk','manager','admin'))
 def api_incidents():
     if request.method == 'GET':
         incidents = []

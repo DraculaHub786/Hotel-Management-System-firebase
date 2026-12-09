@@ -49,7 +49,7 @@
                 <td class="fw-bold">{{ g.name }}</td>
                 <td>{{ g.email }}</td>
                 <td><span class="badge-pill priority-medium">{{ g.stays or 1 }} stays</span></td>
-                <td class="fw-bold text-success">₹{{ g.total_spend or 12000 }}</td>
+                <td class="fw-bold text-success">₹{{ (g.total_spend or 12000)|inr }}</td>
                 <td>
                   {% if g.role == 'member' %}
                   <span class="badge-pill priority-high"><i class="fas fa-crown me-1"></i> VIP Member</span>

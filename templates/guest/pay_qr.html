@@ -99,7 +99,7 @@
 
         <span style="font-size: 12px; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 1px;">Payable Amount</span>
         <h2 style="font-size: 32px; font-weight: 800; color: var(--primary-color, var(--teal)); font-family: 'Cinzel', serif; margin: 4px 0 12px;">
-            ₹{{ (transaction.order_summary.total if (transaction and transaction.order_summary and transaction.order_summary.total) else (transaction.amount if (transaction and transaction.amount) else 8815)) }}
+            ₹{{ ((transaction.order_summary.total if (transaction and transaction.order_summary and transaction.order_summary.total) else (transaction.amount if (transaction and transaction.amount) else 8815)))|inr }}
         </h2>
 
         <!-- QR code image -->

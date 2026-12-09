@@ -31,7 +31,7 @@
               <p class="text-secondary small mb-4">{{ t.desc }}</p>
             </div>
             <div class="d-flex justify-content-between align-items-center pt-3 border-top" style="border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
-              <span class="fw-bold fs-5 text-primary" style="font-family: 'Cinzel', serif;">₹{{ t.price }}</span>
+              <span class="fw-bold fs-5 text-primary" style="font-family: 'Cinzel', serif;">₹{{ t.price|inr }}</span>
               <button class="btn btn-gold btn-sm" onclick="reserveSpa('{{ t.name }}')" style="font-size: 12px; padding: 6px 16px;">
                 Reserve Slot
               </button>

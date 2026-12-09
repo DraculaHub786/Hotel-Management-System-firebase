@@ -33,11 +33,12 @@
             <span id="portalDescText">Guest Portal: Access reservations, dining, amenities & billing.</span>
         </div>
 
+        {% if demo_mode %}
         <!-- Quick Demo Login Presets -->
         <div class="demo-login-box">
             <div class="demo-header">
                 <span><i class="fas fa-bolt text-warning me-1"></i> Quick Demo Logins</span>
-                <span class="badge bg-warning text-dark fw-bold" style="font-size: 9px;">Password: Hotel@123</span>
+                <span class="badge bg-warning text-dark fw-bold" style="font-size: 9px;">Password: {{ demo_password }}</span>
             </div>
             <div class="d-flex flex-wrap gap-1">
                 <button type="button" class="demo-chip" onclick="fillDemo('guest')"><i class="fas fa-user"></i> Guest</button>
@@ -56,6 +57,7 @@
                 <button type="button" class="demo-chip" onclick="fillDemo('superadmin')"><i class="fas fa-lock"></i> Super Admin</button>
             </div>
         </div>
+{% endif %}
 
         <!-- Section B.2 Login Form -->
         <form id="loginForm" novalidate>
@@ -145,21 +147,23 @@
 {% block extra_js %}
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
+{% if demo_mode %}
+const DEMO_PW = {{ demo_password|tojson }};
 const demoAccounts = {
-    guest: { email: 'user@nur-e-haya.com', pass: 'Hotel@123', portal: 'guest', title: 'Guest Traveler' },
-    member: { email: 'member@nur-e-haya.com', pass: 'Hotel@123', portal: 'guest', title: 'VIP Club Member' },
-    frontdesk: { email: 'frontdesk@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Front Desk Officer' },
-    housekeeping: { email: 'cleaning@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Housekeeping Lead' },
-    kitchen: { email: 'chef@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Head Chef' },
-    waiter: { email: 'waiter@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Captain Waiter' },
-    laundry: { email: 'laundry@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Laundry Specialist' },
-    maintenance: { email: 'maintenance@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Chief Engineer' },
-    security: { email: 'security@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Chief Security Officer' },
-    concierge: { email: 'concierge@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Chief Concierge' },
-    accountant: { email: 'accountant@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Senior Accountant' },
-    manager: { email: 'manager@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'General Manager' },
-    admin: { email: 'admin@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'System Administrator' },
-    superadmin: { email: 'superadmin@nur-e-haya.com', pass: 'Hotel@123', portal: 'staff', title: 'Super Administrator' }
+    guest: { email: 'user@nur-e-haya.com', pass: DEMO_PW, portal: 'guest', title: 'Guest Traveler' },
+    member: { email: 'member@nur-e-haya.com', pass: DEMO_PW, portal: 'guest', title: 'VIP Club Member' },
+    frontdesk: { email: 'frontdesk@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Front Desk Officer' },
+    housekeeping: { email: 'cleaning@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Housekeeping Lead' },
+    kitchen: { email: 'chef@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Head Chef' },
+    waiter: { email: 'waiter@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Captain Waiter' },
+    laundry: { email: 'laundry@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Laundry Specialist' },
+    maintenance: { email: 'maintenance@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Chief Engineer' },
+    security: { email: 'security@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Chief Security Officer' },
+    concierge: { email: 'concierge@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Chief Concierge' },
+    accountant: { email: 'accountant@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Senior Accountant' },
+    manager: { email: 'manager@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'General Manager' },
+    admin: { email: 'admin@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'System Administrator' },
+    superadmin: { email: 'superadmin@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Super Administrator' }
 };
 
 function selectPortal(type) {
@@ -205,6 +209,9 @@ function fillDemo(key) {
         Toast.info(`Loaded ${acc.title} credentials`);
     }
 }
+{% else %}
+function fillDemo() {}   // demo logins are disabled outside demo mode (nothing is embedded in the page)
+{% endif %}
 
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);

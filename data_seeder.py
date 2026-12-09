@@ -385,9 +385,9 @@ def seed_all_data(db_client=None):
         "room_number": "201",
         "table_number": "T-04",
         "items": [
-            {"name": "Nur-e-Haya Royal Dum Biryani", "price": 750, "quantity": 1},
-            {"name": "Paneer Lababdar with Laccha Paratha", "price": 520, "quantity": 1},
-            {"name": "Ratnagiri Alphonso & Sweet Basil Chill", "price": 320, "quantity": 2}
+            {"name": "Nur-e-Haya Royal Dum Biryani", "price": 750, "qty": 1},
+            {"name": "Paneer Lababdar with Laccha Paratha", "price": 520, "qty": 1},
+            {"name": "Ratnagiri Alphonso & Sweet Basil Chill", "price": 320, "qty": 2}
         ],
         "subtotal": 1910.0,
         "discount_percent": 10.0,

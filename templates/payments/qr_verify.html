@@ -33,7 +33,7 @@
               {% for qr in qr_payments %}
               <tr>
                 <td class="fw-bold">{{ qr.order_id }}</td>
-                <td class="fw-bold text-success">₹{{ qr.amount }}</td>
+                <td class="fw-bold text-success">₹{{ qr.amount|inr }}</td>
                 <td>{{ qr.created_at }}</td>
                 <td><span class="badge-pill status-{{ qr.status }}">{{ qr.status }}</span></td>
                 <td>

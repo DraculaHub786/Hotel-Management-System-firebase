@@ -196,7 +196,8 @@ def test_full_dining_workflow_cook_waiter_cleaning(client):
     # Step 1: Cook advances order to 'ready'
     with client.session_transaction() as sess:
         sess['user_email'] = 'chef.marco@example.com'
-        sess['user_role'] = 'cook'
+        sess['user_role'] = 'chef'
+        sess['staff_role'] = 'chef'
         sess['user_name'] = 'Chef Marco'
         
     resp_cook = client.post(f'/api/dining/orders/{order_id}/status', json={'status': 'ready'})

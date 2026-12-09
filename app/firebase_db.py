@@ -1,4 +1,5 @@
 import os
+import uuid
 import sys
 import json
 import base64
@@ -15,6 +16,7 @@ import random
 import copy
 import threading
 from datetime import datetime
+from typing import Any
 
 
 def _freeze_cache_key(val):
@@ -327,6 +329,13 @@ class MockQuery:
             results = results[:self._limit_num]
         return iter(results)
 
+def _new_doc_id() -> str:
+    """Unique id for the in-memory demo database. The millisecond prefix keeps ids roughly time-ordered; the uuid suffix
+    makes collisions impossible (the old random 100-999 suffix collided when records were created within the same
+    millisecond, and the second record silently overwrote the first)."""
+    return f"doc_{int(time.time() * 1000)}_{uuid.uuid4().hex[:12]}"
+
+
 class MockCollectionReference(MockQuery):
     def __init__(self, name, db=None):
         self.name = name
@@ -337,35 +346,35 @@ class MockCollectionReference(MockQuery):
 
     def document(self, doc_id=None):
         if not doc_id:
-            doc_id = f"doc_{int(time.time() * 1000)}_{random.randint(100, 999)}"
+            doc_id = _new_doc_id()
         return MockDocumentReference(self, str(doc_id))
 
     def add(self, data):
-        doc_id = f"doc_{int(time.time() * 1000)}_{random.randint(100, 999)}"
+        doc_id = _new_doc_id()
         ref = self.document(doc_id)
         ref.set(data)
         now_ts = datetime.utcnow()
         return (now_ts, ref)
 
 class InMemoryFirestore:
+    """In-memory demo database. Construction is side-effect free; call load_demo_data() AFTER the instance has been
+    published as the global client (see get_db). Seeding inside __init__ used to call get_db() again, which built
+    another instance, and so on until the recursion limit (hundreds of redundant seed runs on every start)."""
     def __init__(self):
         self._collections = {}
-        self._init_defaults()
 
     def collection(self, name):
         if name not in self._collections:
             self._collections[name] = MockCollectionReference(name, db=self)
         return self._collections[name]
 
-    def _init_defaults(self):
+    def load_demo_data(self):
         # Default settings
         self.collection('settings').document('general').set({
             "hotel_name": "Nur-e-Haya Luxury Palace",
             "currency": "INR",
             "phone": "+91 98765 43210",
             "email": "concierge@nur-e-haya.com",
-            "rzp_key_secret": "sec_live_999",
-            "stripe_secret_key": "sk_live_999",
             "tax_rate": 18
         })
 
@@ -402,47 +411,64 @@ class InMemoryFirestore:
         except Exception as e:
             logger.warning(f"Error seeding default users: {e}")
 
-_db = None
+_db: Any = None
+_db_lock = threading.Lock()
+
 
 def get_db():
-    """Returns the initialized Firestore database client or creates it if needed"""
+    """Return the Firestore client, creating it on first use (thread-safe).
+
+    * Firebase credentials configured  -> real Firestore. If it cannot be initialised the app FAILS; it never falls
+      back to the demo database (that would silently expose public demo accounts).
+    * No credentials                   -> in-memory demo database, only when demo mode is allowed (app/demo_mode.py).
+    """
     global _db
     if _db is not None:
         return _db
-        
-    try:
-        import firebase_admin
-        from firebase_admin import credentials, firestore
-        
-        firebase_creds_path = os.getenv('FIREBASE_CREDENTIALS_PATH', 'firebase-credentials.json')
-        firebase_creds_json = os.getenv('FIREBASE_CREDENTIALS_JSON')
-        firebase_creds_base64 = os.getenv('FIREBASE_CREDENTIALS_BASE64')
-        
-        cred = None
-        if os.path.exists(firebase_creds_path):
-            cred = credentials.Certificate(firebase_creds_path)
-        elif firebase_creds_json:
-            cred = credentials.Certificate(json.loads(firebase_creds_json))
-        elif firebase_creds_base64:
-            decoded_json = base64.b64decode(firebase_creds_base64).decode('utf-8')
-            cred = credentials.Certificate(json.loads(decoded_json))
-        else:
-            raise FileNotFoundError(f"Firebase credentials not found at {firebase_creds_path}")
-            
-        if not firebase_admin._apps:
-            firebase_admin.initialize_app(cred)
-            
-        _raw_db = firestore.client()
-        _db = CachedFirestoreClient(_raw_db)
-        logger.info("✅ Firebase Firestore initialized successfully via app/firebase_db.py")
-    except Exception as e:
-        if os.getenv('FLASK_ENV') == 'production':
-            logger.error(f"❌ Production Firebase initialization failed: {str(e)}")
-            raise
-        logger.warning(f"⚠️ Firebase initialization skipped/mocked in non-production mode: {str(e)}")
-        _db = InMemoryFirestore()
-        
-    return _db
+    with _db_lock:
+        if _db is not None:
+            return _db
+        from app import demo_mode as dm
+        dm.validate()
+
+        if dm.firebase_configured():
+            try:
+                import firebase_admin
+                from firebase_admin import credentials, firestore
+
+                firebase_creds_path = os.getenv('FIREBASE_CREDENTIALS_PATH', 'firebase-credentials.json')
+                firebase_creds_json = os.getenv('FIREBASE_CREDENTIALS_JSON')
+                firebase_creds_base64 = os.getenv('FIREBASE_CREDENTIALS_BASE64')
+                if os.path.exists(firebase_creds_path):
+                    cred = credentials.Certificate(firebase_creds_path)
+                elif firebase_creds_json:
+                    cred = credentials.Certificate(json.loads(firebase_creds_json))
+                else:
+                    cred = credentials.Certificate(json.loads(base64.b64decode(firebase_creds_base64).decode('utf-8')))
+                if not firebase_admin._apps:
+                    firebase_admin.initialize_app(cred)
+                _db = CachedFirestoreClient(firestore.client())
+                logger.info("Firebase Firestore initialized (app/firebase_db.py)")
+            except Exception as e:
+                logger.error(f"Firebase initialization failed: {e}")
+                raise RuntimeError(
+                    "Firebase credentials are configured but Firestore could not be initialised. Refusing to fall back "
+                    "to the in-memory demo database. Fix the credentials or unset them.") from e
+            return _db
+
+        if not dm.demo_mode():
+            raise RuntimeError(
+                "No Firebase credentials found and demo mode is off. Provide FIREBASE_CREDENTIALS_BASE64 / _JSON / _PATH, "
+                "or set DEMO_MODE=true for the in-memory demo database (development only).")
+
+        logger.warning("DEMO MODE: using the in-memory demo database. Data is temporary and per process.")
+        if int(os.getenv('WEB_CONCURRENCY', '1') or 1) > 1:
+            logger.warning("DEMO MODE with WEB_CONCURRENCY>1: each worker has its own separate in-memory data.")
+        db = InMemoryFirestore()
+        _db = db            # publish first, so anything seeded below that calls get_db() gets THIS instance
+        db.load_demo_data()
+        return _db
+
 
 # Collection Helper Functions
 def get_collection(name: str):
@@ -476,6 +502,7 @@ def visitor_logs_col(): return get_collection('visitor_logs')
 def security_incidents_col(): return get_collection('security_incidents')
 def parking_records_col(): return get_collection('parking_records')
 def reviews_col(): return get_collection('reviews')
+def newsletter_col(): return get_collection('newsletter_subscribers')
 def promo_codes_col(): return get_collection('promo_codes')
 def loyalty_points_log_col(): return get_collection('loyalty_points_log')
 def notifications_col(): return get_collection('notifications')

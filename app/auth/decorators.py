@@ -52,3 +52,28 @@ def role_required(*allowed_roles):
             return f(*args, **kwargs)
         return decorated_function
     return decorator
+
+
+_SAFE_METHODS = ('GET', 'HEAD', 'OPTIONS')
+
+
+def access(read=None, write=None):
+    """Method-aware gate for routes that serve several HTTP methods.
+        read / write:  None      -> any signed-in user
+                       'public'  -> no login needed
+                       (roles..) -> only those roles (user_role or staff_role; 'admin' also admits super_admin)
+    Reads use `read` (GET/HEAD/OPTIONS); everything else uses `write`."""
+    def decorator(f):
+        def gate(spec):
+            if spec == 'public':
+                return f
+            if spec is None:
+                return login_required(f)
+            return role_required(*spec)(f)
+        read_f, write_f = gate(read), gate(write)
+
+        @wraps(f)
+        def wrapper(*args, **kwargs):
+            return (read_f if request.method in _SAFE_METHODS else write_f)(*args, **kwargs)
+        return wrapper
+    return decorator

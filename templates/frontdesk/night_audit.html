@@ -31,7 +31,7 @@
           <div class="stat-icon-wrapper stat-icon-green"><i class="fas fa-rupee-sign"></i></div>
           <div>
             <div class="stat-label">Today's Room Revenue</div>
-            <div class="stat-value">₹{{ today_revenue or "48,500" }}</div>
+            <div class="stat-value">₹{{ (today_revenue or "48,500")|inr }}</div>
           </div>
         </div>
         <div class="stat-card">
@@ -66,7 +66,7 @@
                 <td>{{ a.total_rooms }}</td>
                 <td>{{ a.occupied_rooms }}</td>
                 <td>{{ a.occupancy_rate }}%</td>
-                <td class="text-success fw-bold">₹{{ a.total_revenue }}</td>
+                <td class="text-success fw-bold">₹{{ a.total_revenue|inr }}</td>
                 <td><span class="badge-pill status-completed">Closed</span></td>
               </tr>
               {% else %}

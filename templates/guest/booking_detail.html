@@ -83,7 +83,7 @@
                     {% for item in (items or booking.get('items')) %}
                     <div style="display: flex; justify-content: space-between; padding: 10px 14px; background: color-mix(in srgb, var(--text) 3%, transparent); border-radius: 6px; font-size: 13px;">
                         <span style="color: var(--text-bright);">{{ item.name }} ({{ item.qty or 1 }}x)</span>
-                        <strong style="color: var(--primary-color);">₹{{ item.line_total or item.unit_price }}</strong>
+                        <strong style="color: var(--primary-color);">₹{{ (item.line_total or item.unit_price)|inr }}</strong>
                     </div>
                     {% endfor %}
                 {% else %}

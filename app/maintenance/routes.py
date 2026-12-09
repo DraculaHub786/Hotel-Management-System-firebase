@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for
 from app.firebase_db import maintenance_tickets_col, maintenance_orders_col, assets_col, rooms_col
-from app.auth.decorators import login_required, role_required
+from app.auth.decorators import login_required, role_required, access
 from api_utils import api_success, api_error, permission_denied
 from app.core.sync_hub import sync_hub
 
@@ -32,6 +32,7 @@ def ticket_detail(ticket_id):
     return render_template('maintenance/ticket_detail.html', ticket=tdata)
 
 @maintenance_bp.route('/api/maintenance/tickets', methods=['GET', 'POST'])
+@access(read=('maintenance','housekeeping','front_desk','security','manager','admin'), write=None)
 def api_maintenance_tickets():
     if request.method == 'GET':
         tickets = [d.to_dict() for d in maintenance_tickets_col().stream()]
@@ -58,6 +59,7 @@ def api_maintenance_tickets():
     return api_success({"ticket_id": tref[1].id, "message": "Ticket created"})
 
 @maintenance_bp.route('/api/maintenance/tickets/<ticket_id>', methods=['PATCH', 'POST'])
+@access(read=('maintenance','housekeeping','front_desk','manager','admin'), write=('maintenance','housekeeping','front_desk','manager','admin'))
 def api_update_ticket(ticket_id):
     data = request.get_json() or {}
     new_status = data.get('status')

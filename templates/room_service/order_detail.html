@@ -176,7 +176,7 @@
             <tr>
               <td>{{ item.name }}</td>
               <td class="text-center fw-bold">{{ item.qty }}</td>
-              <td class="text-end fw-bold" style="color: var(--primary-color);">₹{{ item.price * item.qty }}</td>
+              <td class="text-end fw-bold" style="color: var(--primary-color);">₹{{ (item.price * item.qty)|inr }}</td>
             </tr>
             {% endfor %}
             {% else %}
@@ -212,7 +212,7 @@
             style="background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);">
             <div class="d-flex justify-content-between mb-1" style="color: var(--text-secondary); font-size: 12px;">
               <span>Subtotal:</span>
-              <span>₹{{ order.total if order and order.total else 1260 }}</span>
+              <span>₹{{ (order.total if order and order.total else 1260)|inr }}</span>
             </div>
             <div class="d-flex justify-content-between mb-1" style="color: var(--text-secondary); font-size: 12px;">
               <span>Taxes & Service:</span>
@@ -221,7 +221,7 @@
             <div class="d-flex justify-content-between pt-2 border-top fw-bold"
               style="color: var(--primary-color); font-size: 16px; border-color: color-mix(in srgb, var(--teal) 20%, transparent) !important;">
               <span>Total Bill:</span>
-              <span>₹{{ order.total if order and order.total else 1260 }}</span>
+              <span>₹{{ (order.total if order and order.total else 1260)|inr }}</span>
             </div>
           </div>
         </div>

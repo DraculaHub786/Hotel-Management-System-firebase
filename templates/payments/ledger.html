@@ -43,7 +43,7 @@
                 <td>{{ tx.user_email }}</td>
                 <td><span class="badge-pill priority-medium text-capitalize">{{ tx.category or "room" }}</span></td>
                 <td class="text-uppercase small">{{ tx.payment_method }}</td>
-                <td class="fw-bold text-success">₹{{ tx.amount }}</td>
+                <td class="fw-bold text-success">₹{{ tx.amount|inr }}</td>
                 <td><span class="badge-pill status-{{ tx.payment_status }}">{{ tx.payment_status }}</span></td>
                 <td class="small text-secondary">{{ tx.created_at }}</td>
               </tr>
