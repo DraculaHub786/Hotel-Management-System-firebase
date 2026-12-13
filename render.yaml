@@ -27,6 +27,10 @@ services:
         scope: secret
       - key: FIREBASE_CREDENTIALS_BASE64
         scope: secret
+      - key: DEMO_MODE            # demo logins must never run next to real data
+        value: "false"
+      - key: UPI_PAYEE_VPA        # payment QR payee; set in the dashboard
+        sync: false
       - key: ALLOWED_ORIGINS
         value: https://nur-e-haya.onrender.com,http://localhost:5000
     
@@ -36,3 +40,6 @@ services:
 # Note: Set environment variables securely via Render Dashboard:
 # - Add FIREBASE_CREDENTIALS_BASE64 (base64 encoded firebase service account key)
 # - Add SECRET_KEY (cryptographic session key)
+# - Add UPI_PAYEE_VPA (your UPI id)
+# - First admin: add BOOTSTRAP_ADMIN_EMAIL and BOOTSTRAP_ADMIN_PASSWORD, deploy, sign in, then DELETE both variables
+# - If an older version ever ran against this Firebase project, delete the demo accounts (admin@/superadmin@/test1@...) from `users`

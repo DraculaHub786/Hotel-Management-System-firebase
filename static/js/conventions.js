@@ -382,12 +382,18 @@
 
             // Event: Blur validation
             inputs.forEach(input => {
+                let touched = false;
                 input.addEventListener('blur', () => {
-                    validateField(input);
+                    // Only judge a field the user has actually used. Validating an empty, untouched field on blur showed
+                    // "This field is required" the moment someone clicked a tab or button (submit still validates everything).
+                    if (touched || (input.value && String(input.value).trim())) {
+                        validateField(input);
+                    }
                     checkFormValidity();
                 });
 
                 input.addEventListener('input', () => {
+                    touched = true;
                     isDirty = true;
                     // If previously had error, revalidate on input for snappy UX
                     if (input.classList.contains('is-invalid')) {

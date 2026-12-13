@@ -1,4 +1,5 @@
 """Regression tests for the full-app audit: payment hardening (real mode), newsletter, fake reviews."""
+import re
 import pytest
 from app import app
 import app.firebase_db as fdb
@@ -324,3 +325,64 @@ def test_inr_filter_never_turns_a_missing_field_into_a_500():
     assert env.from_string('₹{{ r.price|inr }}').render(r={}) == '₹'
     assert env.from_string('₹{{ (r.a * r.b)|inr }}').render(r={'a': 3, 'b': 1500}) == '₹4,500'
     assert env.from_string('₹{{ (r.x or 0)|inr }}').render(r={}) == '₹0'
+
+
+# ---------------- layout + configuration regressions found while verifying the pushed code ----------------
+def test_demo_banner_height_is_reserved_so_the_app_does_not_overflow(monkeypatch):
+    """The demo banner used to sit on top of a 100dvh app: page scrolled by the banner height and, on short landscape
+    screens, the account menu's Sign out was pushed off-screen."""
+    monkeypatch.setenv('DEMO_MODE', 'true')
+    on = client_as(ADMIN).get('/admin').get_data(as_text=True)
+    assert '--banner-h:32px' in on and 'q-demo-banner' in on
+    monkeypatch.setenv('DEMO_MODE', 'false')
+    off = client_as(ADMIN).get('/admin').get_data(as_text=True)
+    assert '--banner-h' not in off and 'q-demo-banner' not in off
+    css = open('static/css/quiet.css').read()
+    assert 'var(--banner-h,0px)' in css and '.q-nav a,.q-main{position:relative}' in css
+
+def test_env_example_and_render_yaml_document_every_new_variable():
+    env = open('.env.example').read()
+    for var in ('DEMO_MODE', 'ALLOW_DEMO_IN_PROD', 'DEMO_PASSWORD', 'BOOTSTRAP_ADMIN_EMAIL', 'BOOTSTRAP_ADMIN_PASSWORD',
+                'UPI_PAYEE_VPA', 'SUPPORT_EMAIL', 'SUPPORT_PHONE', 'SECRET_KEY', 'FLASK_ENV'):
+        assert var in env, f'{var} missing from .env.example'
+    render = open('render.yaml').read()
+    assert 'key: DEMO_MODE' in render and 'value: "false"' in render and 'key: UPI_PAYEE_VPA' in render
+
+
+# ---------------- login: Staff & Admin tab, structure, Google button; search boxes ----------------
+def _login_html(monkeypatch, mode):
+    monkeypatch.setenv('DEMO_MODE', mode)
+    return app.test_client().get('/login').get_data(as_text=True)
+
+@pytest.mark.parametrize('mode', ['true', 'false'])
+def test_login_tabs_have_their_script_in_every_mode(monkeypatch, mode):
+    """With demo mode off (a real deployment) selectPortal used to be missing, so Staff & Admin did nothing."""
+    html = _login_html(monkeypatch, mode)
+    assert 'function selectPortal' in html and 'onclick="selectPortal(\'staff\')"' in html
+    assert 'onmousedown="event.preventDefault()"' in html            # clicking a tab must not blur (and so "scold") the email field
+    assert 'data-width="380"' not in html and 'renderButton' in html   # Google button is sized in JS to fit the screen
+
+def test_login_demo_accounts_are_grouped_and_only_in_demo_mode(monkeypatch):
+    on = _login_html(monkeypatch, 'true')
+    assert 'data-portal="staff"' in on and 'Front of house' in on and 'Management &amp; finance' in on and on.count('class="demo-chip"') == 14
+    assert 'inv_demo_hsk_123' in on
+    off = _login_html(monkeypatch, 'false')
+    assert 'demo-chip' not in off and 'inv_demo_hsk_123' not in off and 'Hotel@123' not in off and 'admin@nur-e-haya.com' not in off
+    assert 'invitation link we emailed you' in off
+
+def test_untouched_fields_are_not_validated_on_blur():
+    js = open('static/js/conventions.js').read()
+    assert 'let touched = false' in js and 'touched = true' in js
+
+def test_search_boxes_have_no_flex_basis_height_bug_and_spa_filters_are_structured():
+    css = open('static/css/quiet.css').read()
+    assert '.q-toolbar>.q-search{flex:0 0 auto!important' in css          # was flex:1 1 180px => a 180px TALL pill in a column
+    assert '.q-search input,.q-search input[type=search]{min-height:0!important' in css
+    assert 'body .facility-filter-bar .facility-search-box{order:-1' in css and 'flex-wrap:nowrap;overflow-x:auto' in css
+    code = re.sub(r'/\*.*?\*/', '', css, flags=re.S)          # ignore comments that explain the old bug
+    assert 'flex:1 1 180px' not in code, 'the rule that made the Dining search 180px tall must be gone, not just overridden'
+
+def test_standalone_tool_scripts_are_never_collected_by_pytest():
+    """tools/*_test.py are browser scripts that call os._exit(); if pytest imported one the whole run died silently."""
+    conftest = open('conftest.py').read()
+    assert "collect_ignore_glob = ['tools/*']" in conftest

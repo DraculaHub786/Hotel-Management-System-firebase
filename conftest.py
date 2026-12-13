@@ -7,6 +7,10 @@ verify CSRF itself (test_audit_fixes.py: "CSRF" section) switch the bypass off a
 import os
 import pytest
 
+# The scripts in tools/ are standalone programs (python tools/xxx.py) that happen to end in _test.py. They start servers and
+# browsers and exit the process, so pytest must never import them.
+collect_ignore_glob = ['tools/*']
+
 # Isolate pytest from local firebase-credentials.json so tests run against the seeded in-memory demo database
 # instead of mutating a real Firebase project or disabling demo-mode test fixtures.
 if not os.getenv('PYTEST_USE_REAL_FIREBASE'):

@@ -3747,10 +3747,82 @@ body:has(.auth-wrapper) .q-auth-theme{display:block}
 }
 @media (max-width:768px){
   .q-toolbar .d-flex{flex-wrap:wrap;width:100%}
-  .q-toolbar .q-search{width:auto!important;flex:1 1 180px;min-width:0}
   .q-toolbar .btn{flex:0 0 auto}
 }
 
 /* ---- demo-mode banner ---- */
 .q-demo-banner{position:sticky;top:0;z-index:2000;text-align:center;font-size:12.5px;font-weight:500;padding:6px 12px calc(6px);padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--warn-soft);color:var(--warn);border-bottom:1px solid var(--line)}
 @media (max-width:768px){.q-demo-banner{position:static}}
+
+/* ---- demo banner occupies real space ----
+   The app shell is exactly one screen tall, so the banner's height is subtracted (--banner-h is set only in demo mode).
+   Without this the page scrolled by the banner height (double scrollbar) and on short landscape screens the account
+   menu's "Sign out" was pushed below the visible area. */
+.q-demo-banner{position:relative;top:auto;display:flex;align-items:center;justify-content:center;height:var(--banner-h,32px);padding:0 12px;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media (min-width:769px){
+  .q-app,.q-side,.q-main{height:calc(100vh - var(--banner-h,0px));height:calc(100dvh - var(--banner-h,0px))}
+  .auth-wrapper{min-height:calc(100vh - var(--banner-h,0px));min-height:calc(100dvh - var(--banner-h,0px))}
+}
+@media (max-width:768px){.q-demo-banner{height:auto;min-height:var(--banner-h);padding:6px 12px;white-space:normal;text-align:center}}
+
+/* ---- absolutely-positioned helpers must be clipped by their scroll container ----
+   Icon-rail labels (and Bootstrap's .visually-hidden) are position:absolute. With no positioned ancestor they are placed
+   relative to the page, escape the sidebar's overflow and stretch the DOCUMENT (a tall admin menu on a short landscape
+   screen made the whole page scroll with blank space). Giving the containers a positioning context clips them. */
+.q-nav a,.q-main{position:relative}
+@media (min-width:769px){.q-side{position:relative}}
+
+/* login/signup theme toggle sits below the demo banner, never under it */
+.q-auth-theme{top:calc(var(--banner-h,0px) + 14px + var(--sat))!important;z-index:2100}
+@media (max-width:768px){.q-auth-theme{top:calc(var(--banner-h,0px) + 44px + var(--sat))!important}}
+
+/* ==========================================================================
+   16. LOGIN (structured Staff & Admin) + SEARCH BOXES ON PHONES
+   ========================================================================== */
+/* --- login: demo accounts grouped, one portal at a time, collapsible --- */
+details.demo-login-box{margin:0 0 20px;border:0}
+details.demo-login-box>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:13px;font-weight:500;color:var(--text-2);user-select:none}
+details.demo-login-box>summary::-webkit-details-marker{display:none}
+details.demo-login-box>summary i{display:inline;color:var(--teal)}
+details.demo-login-box>summary:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 2px 0 6px;transition:transform .2s}
+details.demo-login-box[open]>summary:after{transform:rotate(-135deg);margin-top:3px}
+details.demo-login-box>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.demo-pw{margin-left:auto;font-size:11.5px;font-weight:400;color:var(--text-3)}
+.demo-group{display:flex;flex-direction:column;gap:12px;padding:14px 2px 2px}
+.demo-group[hidden]{display:none}
+.demo-row{display:flex;flex-direction:column;gap:6px}
+.demo-row-label{font-size:11.5px;font-weight:500;color:var(--text-3)}
+.demo-chips{display:flex;flex-wrap:wrap;gap:6px}
+.demo-chips .demo-chip{height:32px}
+.google-btn-wrap{display:flex;justify-content:center;width:100%;min-height:44px;overflow:hidden}
+.portal-tab:focus-visible{outline-offset:-2px}
+.portal-info-box{align-items:flex-start;line-height:1.45}
+@media (max-width:768px){
+  .login-card,.signup-card{max-width:none;padding-top:8px!important}
+  .login-logo{margin-bottom:22px!important}
+  .login-heading{font-size:30px!important}
+  .auth-wrapper{padding:20px 18px}
+  .demo-chips .demo-chip{height:38px;padding:0 14px}
+}
+
+/* --- search boxes ------------------------------------------------------------------------
+   The pill is the box; the input inside it must not impose its own height (the touch rule gives every
+   input a 44px minimum, which made the pill look cramped or oversized). */
+.q-search{align-items:center}
+.q-search input,.q-search input[type=search]{min-height:0!important;height:100%;padding:0;line-height:normal}
+@media (pointer:coarse){.q-search{height:var(--tap,44px)}}
+@media (max-width:768px){
+  /* Dining: the search is a direct child of the toolbar (a column on phones). `flex:1 1 180px` meant "180px wide" in a row
+     but became "180px TALL" in a column. */
+  .q-toolbar>.q-search{flex:0 0 auto!important;width:100%!important;max-width:100%;height:var(--tap,44px)}
+  /* Rooms: the search shares a row with the Cart button */
+  .q-toolbar .d-flex .q-search{flex:1 1 150px!important;width:auto!important;min-width:0;height:var(--tap,44px)}
+
+  /* Spa & wellness: search first, full width; filters as one swipeable row instead of a 5-row block */
+  body .facility-filter-bar{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px;margin-bottom:22px}
+  body .facility-filter-bar .facility-search-box{order:-1;width:100%;min-width:0;max-width:none;margin:0}
+  body .facility-filter-bar .facility-search-box input{height:var(--tap,44px);padding-top:0;padding-bottom:0;font-size:16px}
+  body .facility-filter-bar .category-pills{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  body .facility-filter-bar .category-pills::-webkit-scrollbar{display:none}
+  body .facility-filter-bar .cat-pill{flex:none;white-space:nowrap}
+}

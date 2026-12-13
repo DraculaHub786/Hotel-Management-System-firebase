@@ -59,6 +59,8 @@ PROBE = r"""
     }
   });
   out.culprits = [...new Set(bad)].slice(0, 4); out.clipped = out.culprits.length;
+  // the page itself must not scroll vertically on tablet/desktop widths (the app shell scrolls inside .q-main)
+  out.docScrollY = (vw > 768 && document.querySelector('.q-app')) ? Math.max(0, de.scrollHeight - vh) : 0;   // app shell only; public pages scroll by design
   // 2. controls reachable (visible, inside viewport, not covered)
   const reach = e => { if (!e || !vis(e)) return false; const r = e.getBoundingClientRect(); if (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1) return false;
     const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!t && (e === t || e.contains(t) || t.contains(e)); };
@@ -144,6 +146,7 @@ def main():
     print('logout unreachable   :', sum((not r['logout']) for r in ok if r['role'] != 'public'))
     print('theme unreachable    :', sum((not r['theme']) for r in ok))
     print('topbar overflowing   :', sum(r['topbarOverflow'] > 0 for r in ok))
+    print('document scrolls (>768px wide, should not):', sum(r.get('docScrollY', 0) > 2 for r in ok))
     print('pages w/ tiny targets:', sum(r['smallTargets'] > 0 for r in ok), '(total', sum(r['smallTargets'] for r in ok), ')')
     return results
 if __name__ == '__main__': main()

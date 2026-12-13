@@ -13,15 +13,16 @@
                 <svg class="q-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 25V13.5C5 8 9 4 14 4s9 4 9 9.5V25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M10.5 25v-9.2c0-2 1.5-3.6 3.5-3.6s3.5 1.6 3.5 3.6V25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Nur-e-Haya
             </div>
             <h2 class="login-heading" id="loginHeaderTitle">Welcome back.</h2>
+            <p class="login-sub" id="loginSub">Sign in to continue to your stay.</p>
         </div>
 
         <!-- Portal Selector Tabs -->
         <div class="portal-tabs" role="tablist" aria-label="Select Login Portal">
-            <button type="button" class="portal-tab active" id="tabGuest" onclick="selectPortal('guest')" role="tab" aria-selected="true">
+            <button type="button" class="portal-tab active" id="tabGuest" onclick="selectPortal('guest')" onmousedown="event.preventDefault()" role="tab" aria-selected="true" aria-controls="loginForm">
                 <i class="fas fa-user-circle"></i>
                 <span>Guest Portal</span>
             </button>
-            <button type="button" class="portal-tab" id="tabStaff" onclick="selectPortal('staff')" role="tab" aria-selected="false">
+            <button type="button" class="portal-tab" id="tabStaff" onclick="selectPortal('staff')" onmousedown="event.preventDefault()" role="tab" aria-selected="false" aria-controls="loginForm" tabindex="-1">
                 <i class="fas fa-id-badge"></i>
                 <span>Staff & Admin</span>
             </button>
@@ -34,30 +35,37 @@
         </div>
 
         {% if demo_mode %}
-        <!-- Quick Demo Login Presets -->
-        <div class="demo-login-box">
-            <div class="demo-header">
-                <span><i class="fas fa-bolt text-warning me-1"></i> Quick Demo Logins</span>
-                <span class="badge bg-warning text-dark fw-bold" style="font-size: 9px;">Password: {{ demo_password }}</span>
+        <!-- Demo accounts: only the accounts of the selected portal are shown, grouped by department -->
+        <details class="demo-login-box" id="demoBox" open>
+            <summary class="demo-header"><span><i class="fas fa-bolt"></i> Demo accounts</span><span class="demo-pw">Password: {{ demo_password }}</span></summary>
+            <div class="demo-group" data-portal="guest">
+                <div class="demo-row"><span class="demo-row-label">Guests</span><div class="demo-chips">
+                    <button type="button" class="demo-chip" onclick="fillDemo('guest')"><i class="fas fa-user"></i> Guest</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('member')"><i class="fas fa-crown"></i> VIP Member</button>
+                </div></div>
             </div>
-            <div class="d-flex flex-wrap gap-1">
-                <button type="button" class="demo-chip" onclick="fillDemo('guest')"><i class="fas fa-user"></i> Guest</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('member')"><i class="fas fa-crown"></i> VIP Member</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('frontdesk')"><i class="fas fa-concierge-bell"></i> Front Desk</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('housekeeping')"><i class="fas fa-broom"></i> Housekeeping</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('kitchen')"><i class="fas fa-utensils"></i> Kitchen/Chef</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('waiter')"><i class="fas fa-clipboard-list"></i> Waiter Desk</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('laundry')"><i class="fas fa-tshirt"></i> Laundry</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('maintenance')"><i class="fas fa-tools"></i> Engineer</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('security')"><i class="fas fa-shield-alt"></i> Security</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('concierge')"><i class="fas fa-bell"></i> Concierge</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('accountant')"><i class="fas fa-file-invoice-dollar"></i> Accounts</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('manager')"><i class="fas fa-briefcase"></i> Manager</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('admin')"><i class="fas fa-user-shield"></i> Admin</button>
-                <button type="button" class="demo-chip" onclick="fillDemo('superadmin')"><i class="fas fa-lock"></i> Super Admin</button>
+            <div class="demo-group" data-portal="staff" hidden>
+                <div class="demo-row"><span class="demo-row-label">Front of house</span><div class="demo-chips">
+                    <button type="button" class="demo-chip" onclick="fillDemo('frontdesk')"><i class="fas fa-concierge-bell"></i> Front Desk</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('concierge')"><i class="fas fa-bell"></i> Concierge</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('waiter')"><i class="fas fa-clipboard-list"></i> Waiter</button>
+                </div></div>
+                <div class="demo-row"><span class="demo-row-label">Operations</span><div class="demo-chips">
+                    <button type="button" class="demo-chip" onclick="fillDemo('housekeeping')"><i class="fas fa-broom"></i> Housekeeping</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('laundry')"><i class="fas fa-tshirt"></i> Laundry</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('kitchen')"><i class="fas fa-utensils"></i> Kitchen / Chef</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('maintenance')"><i class="fas fa-tools"></i> Engineer</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('security')"><i class="fas fa-shield-alt"></i> Security</button>
+                </div></div>
+                <div class="demo-row"><span class="demo-row-label">Management &amp; finance</span><div class="demo-chips">
+                    <button type="button" class="demo-chip" onclick="fillDemo('accountant')"><i class="fas fa-file-invoice-dollar"></i> Accounts</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('manager')"><i class="fas fa-briefcase"></i> Manager</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('admin')"><i class="fas fa-user-shield"></i> Admin</button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('superadmin')"><i class="fas fa-lock"></i> Super Admin</button>
+                </div></div>
             </div>
-        </div>
-{% endif %}
+        </details>
+        {% endif %}
 
         <!-- Section B.2 Login Form -->
         <form id="loginForm" novalidate>
@@ -120,20 +128,7 @@
             </div>
 
             <!-- Continue with Google button -->
-            <div id="g_id_onload"
-                 data-client_id="851707665415-ahf7difr035p39bn9cmi948tvngpol2f.apps.googleusercontent.com"
-                 data-callback="handleGoogleSignIn"
-                 data-auto_prompt="false">
-            </div>
-            <div class="g_id_signin"
-                 data-type="standard"
-                 data-size="large"
-                 data-theme="outline"
-                 data-text="continue_with"
-                 data-shape="rectangular"
-                 data-logo_alignment="left"
-                 data-width="380">
-            </div>
+            <div id="googleBtn" class="google-btn-wrap" aria-label="Continue with Google"></div>
         </div>
 
         <!-- Don't have an account? Sign up / Staff Redeem -->
@@ -147,6 +142,64 @@
 {% block extra_js %}
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
+const PORTALS = {
+    guest: {
+        title: 'Welcome back.', sub: 'Sign in to continue to your stay.',
+        desc: 'Guest Portal: Access reservations, dining, amenities & billing.',
+        placeholder: 'user@nur-e-haya.com',
+        prompt: "Don't have an account? <a href=\"/signup\">Sign up</a>"
+    },
+    staff: {
+        title: 'Staff sign in.', sub: 'For hotel staff and administrators.',
+        desc: 'Staff & Admin Portal: Front Desk, Housekeeping, Kitchen, Maintenance & Admin.',
+        placeholder: 'staff@nur-e-haya.com',
+        // The demo invitation link exists only in the demo database; real deployments use the emailed link.
+        prompt: {{ ('Have a staff invitation code? <a href="/invite/inv_demo_hsk_123">Redeem Invite Token</a>' if demo_mode else 'New staff member? Open the invitation link we emailed you to set up your account.')|tojson }}
+    }
+};
+
+function clearFieldErrors() {
+    document.querySelectorAll('#loginForm .is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    document.querySelectorAll('#loginForm .form-field-error').forEach(el => { el.classList.remove('visible'); el.textContent = ''; });
+}
+
+/* Defined for EVERY deployment. (It used to live inside the demo-only block, so with demo mode off the tabs did nothing.) */
+function selectPortal(type) {
+    type = type === 'staff' ? 'staff' : 'guest';
+    const p = PORTALS[type], byId = id => document.getElementById(id);
+    [['guest', 'tabGuest'], ['staff', 'tabStaff']].forEach(([key, id]) => {
+        const tab = byId(id); if (!tab) return;
+        const on = key === type;
+        tab.classList.toggle('active', on); tab.setAttribute('aria-selected', on ? 'true' : 'false'); tab.tabIndex = on ? 0 : -1;
+    });
+    if (byId('loginHeaderTitle')) byId('loginHeaderTitle').textContent = p.title;
+    if (byId('loginSub')) byId('loginSub').textContent = p.sub;
+    if (byId('portalDescText')) byId('portalDescText').textContent = p.desc;
+    if (byId('signupPrompt')) byId('signupPrompt').innerHTML = p.prompt;
+    if (byId('googleAuthSection')) byId('googleAuthSection').style.display = type === 'guest' ? 'block' : 'none';
+    if (byId('email') && !byId('email').value) byId('email').placeholder = p.placeholder;
+    document.querySelectorAll('.demo-group').forEach(g => { g.hidden = g.dataset.portal !== type; });
+    clearFieldErrors();
+    if (type === 'guest') renderGoogleButton();
+}
+
+/* Google button, sized to the space available (it used to be a fixed 380px: wider than a 360px phone) */
+const GOOGLE_CLIENT_ID = '851707665415-ahf7difr035p39bn9cmi948tvngpol2f.apps.googleusercontent.com';
+let googleReady = false;
+function renderGoogleButton() {
+    const holder = document.getElementById('googleBtn'), section = document.getElementById('googleAuthSection');
+    if (!holder || !window.google || !google.accounts || !google.accounts.id) return;
+    if (section && section.style.display === 'none') return;
+    if (!googleReady) {
+        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleSignIn, auto_select: false, cancel_on_tap_outside: true });
+        googleReady = true;
+    }
+    const room = holder.clientWidth || (holder.parentElement && holder.parentElement.clientWidth) || 320;
+    holder.innerHTML = '';
+    google.accounts.id.renderButton(holder, { type: 'standard', size: 'large', theme: 'outline', text: 'continue_with', shape: 'rectangular', logo_alignment: 'left', width: Math.max(200, Math.min(380, Math.floor(room))) });
+}
+window.onGoogleLibraryLoad = renderGoogleButton;
+
 {% if demo_mode %}
 const DEMO_PW = {{ demo_password|tojson }};
 const demoAccounts = {
@@ -165,35 +218,6 @@ const demoAccounts = {
     admin: { email: 'admin@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'System Administrator' },
     superadmin: { email: 'superadmin@nur-e-haya.com', pass: DEMO_PW, portal: 'staff', title: 'Super Administrator' }
 };
-
-function selectPortal(type) {
-    const tabGuest = document.getElementById('tabGuest');
-    const tabStaff = document.getElementById('tabStaff');
-    const portalDescText = document.getElementById('portalDescText');
-    const signupPrompt = document.getElementById('signupPrompt');
-    const googleSection = document.getElementById('googleAuthSection');
-    const emailInput = document.getElementById('email');
-
-    if (type === 'staff') {
-        tabStaff.classList.add('active');
-        tabGuest.classList.remove('active');
-        portalDescText.textContent = 'Staff & Admin Portal: Front Desk, Housekeeping, Kitchen, Maintenance & Admin.';
-        if (signupPrompt) {
-            signupPrompt.innerHTML = 'Have a staff invitation code? <a href="/invite/inv_demo_hsk_123">Redeem Invite Token</a>';
-        }
-        if (googleSection) googleSection.style.display = 'none';
-        if (emailInput && !emailInput.value) emailInput.placeholder = 'staff@nur-e-haya.com';
-    } else {
-        tabGuest.classList.add('active');
-        tabStaff.classList.remove('active');
-        portalDescText.textContent = 'Guest Portal: Access reservations, dining, amenities & billing.';
-        if (signupPrompt) {
-            signupPrompt.innerHTML = "Don't have an account? <a href=\"/signup\">Sign up</a>";
-        }
-        if (googleSection) googleSection.style.display = 'block';
-        if (emailInput && !emailInput.value) emailInput.placeholder = 'user@nur-e-haya.com';
-    }
-}
 
 function fillDemo(key) {
     const acc = demoAccounts[key];
@@ -230,6 +254,23 @@ document.addEventListener('DOMContentLoaded', () => {
             Toast.success('You have been logged out successfully.');
         }
     }
+
+    // Tabs: arrow keys move between Guest and Staff (WAI-ARIA tabs pattern)
+    const tabs = document.querySelector('.portal-tabs');
+    if (tabs) tabs.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = document.getElementById('tabStaff').classList.contains('active') ? 'guest' : 'staff';
+        selectPortal(next); document.getElementById(next === 'staff' ? 'tabStaff' : 'tabGuest').focus();
+    });
+
+    // Demo accounts start collapsed on phones so the form is the first thing you see
+    const demoBox = document.getElementById('demoBox');
+    if (demoBox && window.matchMedia('(max-width: 768px)').matches) demoBox.removeAttribute('open');
+
+    // Google button: draw it once the library is there, and again when the screen changes size
+    renderGoogleButton();
+    let gTimer; window.addEventListener('resize', () => { clearTimeout(gTimer); gTimer = setTimeout(renderGoogleButton, 200); });
 
     // Password show/hide toggle
     const toggleBtn = document.getElementById('togglePasswordBtn');
