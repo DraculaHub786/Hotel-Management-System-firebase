@@ -31,7 +31,7 @@ export const ChatbotWidget: React.FC = () => {
 
   useEffect(() => {
     if (!open) return;
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    endRef.current?.scrollIntoView?.({ behavior: 'smooth' });
     if (historyLoadedRef.current) return;
     historyLoadedRef.current = true;
     apiRequest<any>('/api/chatbot/history')

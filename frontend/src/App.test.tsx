@@ -79,4 +79,43 @@ describe('SPA Landing & Mobile Shell', () => {
     fireEvent.click(demoBtn);
     expect(screen.getByDisplayValue('inv_demo_hsk_123')).toBeInTheDocument();
   });
+
+  it('opens Concierge Chatbot and handles message responses without falling back to error text', async () => {
+    window.history.pushState({}, '', '/');
+    globalThis.fetch = vi.fn().mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/api/chatbot/history')) {
+        return { ok: true, headers: new Headers(), text: async () => JSON.stringify({ success: true, history: [] }) };
+      }
+      if (url.includes('/api/chatbot/message')) {
+        return {
+          ok: true,
+          headers: new Headers(),
+          text: async () => JSON.stringify({
+            success: true,
+            response: 'Abhyanga Full-Body Warm Herbal Oil Massage is ₹3,500 (75 mins).',
+            intent: 'catalog_facilities',
+            suggest_transfer: false,
+            suggestions: ['Heated rooftop pool hours'],
+          }),
+        };
+      }
+      return {
+        ok: true,
+        headers: new Headers(),
+        text: async () => JSON.stringify({
+          ok: true,
+          data: { authenticated: false, role: 'guest', demo_mode: true, demo_password: 'Hotel@123', csrf_token: 'abc' },
+        }),
+      };
+    }) as any;
+
+    render(<App />);
+    const toggleBtn = await screen.findByLabelText(/Toggle Concierge Assistant/i);
+    fireEvent.click(toggleBtn);
+    const input = await screen.findByPlaceholderText(/Ask concierge.../i);
+    fireEvent.change(input, { target: { value: 'Abhyanga massage' } });
+    fireEvent.click(screen.getByLabelText(/Send message/i));
+    expect(await screen.findByText(/Abhyanga Full-Body Warm Herbal Oil Massage/i)).toBeInTheDocument();
+  });
 });

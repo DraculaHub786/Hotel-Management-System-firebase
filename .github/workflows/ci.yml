@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - name: Run Cargo Tests
-        run: cargo test --manifest-path backend/Cargo.toml
+        run: cargo test --locked --manifest-path backend/Cargo.toml
 
   frontend-react:
     runs-on: ubuntu-latest

@@ -538,12 +538,22 @@ impl ChatbotEngine {
             let name = f.get("name").and_then(|v| v.as_str()).unwrap_or("");
             let cat = f.get("category").and_then(|v| v.as_str()).unwrap_or("");
             let desc = f.get("description").and_then(|v| v.as_str()).unwrap_or("");
+            let name_lc = name.to_ascii_lowercase();
             let hay = format!("{} {} {}", name, cat, desc).to_ascii_lowercase();
             let mut s = 0.0;
+            let mut has_name_hit = false;
             for term in &query_terms {
                 if hay.contains(term) {
-                    s += if name.to_ascii_lowercase().contains(term) { 2.4 } else { 1.1 };
+                    if name_lc.contains(term) {
+                        s += 3.5;
+                        has_name_hit = true;
+                    } else {
+                        s += 1.1;
+                    }
                 }
+            }
+            if has_name_hit && s >= 3.5 {
+                s += 3.0;
             }
             if s >= 2.0 {
                 fac_hits.push((s, f));
@@ -585,12 +595,22 @@ impl ChatbotEngine {
             let name = m.get("name").and_then(|v| v.as_str()).unwrap_or("");
             let desc = m.get("desc").and_then(|v| v.as_str()).unwrap_or("");
             let cat = m.get("category").and_then(|v| v.as_str()).unwrap_or("");
+            let name_lc = name.to_ascii_lowercase();
             let hay = format!("{} {} {}", name, cat, desc).to_ascii_lowercase();
             let mut s = if veg_only { 1.0 } else { 0.0 };
+            let mut has_name_hit = false;
             for term in &query_terms {
                 if hay.contains(term) {
-                    s += if name.to_ascii_lowercase().contains(term) { 2.5 } else { 1.2 };
+                    if name_lc.contains(term) {
+                        s += 3.5;
+                        has_name_hit = true;
+                    } else {
+                        s += 1.2;
+                    }
                 }
+            }
+            if has_name_hit && s >= 3.5 {
+                s += 3.0;
             }
             if s >= 2.2 {
                 dish_hits.push((s, m));

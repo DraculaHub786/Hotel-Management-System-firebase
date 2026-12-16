@@ -31,22 +31,23 @@ ENV/
 env*/
 venv*/
 
-# Build & Packaging
-build/
+# Build & Packaging (root-anchored so frontend/src/lib/ is never ignored)
+/build/
 develop-eggs/
-dist/
-downloads/
-eggs/
+/dist/
+/downloads/
+/eggs/
 .eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
+/lib/
+/lib64/
+/parts/
+/sdist/
+/var/
+/wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+*.tsbuildinfo
 
 # Testing & Code Coverage
 .pytest_cache/
