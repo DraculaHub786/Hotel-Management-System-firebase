@@ -11,6 +11,7 @@
         border-bottom: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
         padding-bottom: 12px;
     }
+
     .activity-tab-btn {
         background: color-mix(in srgb, var(--surface) 60%, transparent);
         border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
@@ -26,12 +27,14 @@
         align-items: center;
         gap: 8px;
     }
+
     .activity-tab-btn.active {
         background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 25%, transparent), color-mix(in srgb, var(--teal) 8%, transparent));
         border-color: var(--primary-color);
         color: var(--primary-color);
         box-shadow: 0 4px 15px color-mix(in srgb, var(--teal) 15%, transparent);
     }
+
     .activity-tab-btn .tab-count {
         background: color-mix(in srgb, var(--teal) 20%, transparent);
         color: var(--primary-color);
@@ -46,7 +49,8 @@
 <div class="container py-4" style="max-width: 1280px;">
     <!-- Topbar -->
     <div class="screen-topbar d-flex justify-content-between align-items-center mb-4">
-        <div class="topbar-title d-flex align-items-center gap-2" style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--text);">
+        <div class="topbar-title d-flex align-items-center gap-2"
+            style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--text);">
             <i class="fas fa-history text-warning"></i> My Bookings &amp; Activity
         </div>
         <div class="topbar-actions d-flex gap-2">
@@ -60,16 +64,20 @@
     </div>
 
     <!-- Activity Tabs: Bookings vs Dining Orders vs Spa & Facilities -->
-    <div class="activity-tabs d-flex flex-wrap gap-2" style="margin-top: 15px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 14px;">
-        <button type="button" class="activity-tab-btn active" id="tabBtnBookings" onclick="switchActivityTab('bookings')" style="border-radius: 20px;">
+    <div class="activity-tabs d-flex flex-wrap gap-2"
+        style="margin-top: 15px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 14px;">
+        <button type="button" class="activity-tab-btn active" id="tabBtnBookings"
+            onclick="switchActivityTab('bookings')" style="border-radius: 20px;">
             <i class="fas fa-hotel me-1"></i> Room &amp; Suite Reservations
             <span class="tab-count" id="countBookings">0</span>
         </button>
-        <button type="button" class="activity-tab-btn" id="tabBtnOrders" onclick="switchActivityTab('orders')" style="border-radius: 20px;">
+        <button type="button" class="activity-tab-btn" id="tabBtnOrders" onclick="switchActivityTab('orders')"
+            style="border-radius: 20px;">
             <i class="fas fa-concierge-bell me-1"></i> Dining &amp; Food Orders
             <span class="tab-count" id="countOrders">0</span>
         </button>
-        <button type="button" class="activity-tab-btn" id="tabBtnFacilities" onclick="switchActivityTab('facilities')" style="border-radius: 20px;">
+        <button type="button" class="activity-tab-btn" id="tabBtnFacilities" onclick="switchActivityTab('facilities')"
+            style="border-radius: 20px;">
             <i class="fas fa-spa me-1"></i> Spa &amp; Wellness Sessions
             <span class="tab-count" id="countFacilities">0</span>
         </button>
@@ -90,11 +98,13 @@
     <!-- Content Area -->
     <div id="activityContentArea">
         {% if bookings %}
-        <div class="card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); overflow: hidden;">
+        <div class="card"
+            style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); overflow: hidden;">
             <div style="overflow-x: auto;">
                 <table class="table" style="color: var(--text-primary); margin-bottom: 0;">
                     <thead>
-                        <tr style="border-bottom: 1px solid var(--border-color); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary);">
+                        <tr
+                            style="border-bottom: 1px solid var(--border-color); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary);">
                             <th style="padding: 14px 18px;">Booking Reference</th>
                             <th style="padding: 14px 18px;">Room / Suite</th>
                             <th style="padding: 14px 18px;">Stay Dates</th>
@@ -108,20 +118,30 @@
                         {% for b in bookings %}
                         <tr style="border-bottom: 1px solid color-mix(in srgb, var(--text) 5%, transparent);">
                             <td style="padding: 14px 18px;">
-                                <strong style="color: var(--primary-color); font-family: monospace; font-size: 14px;">{{ b.booking_no or b.confirmation_code or b.id }}</strong>
+                                <strong style="color: var(--primary-color); font-family: monospace; font-size: 14px;">{{
+                                    b.booking_no or b.confirmation_code or b.id }}</strong>
                             </td>
                             <td style="padding: 14px 18px;">
-                                <div style="font-weight: 500;">{{ b.room_name or (b.items[0].name if b.items and b.items[0] else ('Room ' ~ b.room_number if b.room_number else 'Luxury Suite')) }}</div>
+                                <div style="font-weight: 500;">{{ b.room_name or (b.items[0].name if b.items and
+                                    b.items[0] else ('Room ' ~ b.room_number if b.room_number else 'Luxury Suite')) }}
+                                </div>
                             </td>
                             <td style="padding: 14px 18px; font-size: 13px;">
-                                <div><i class="far fa-calendar-alt" style="color: var(--primary-color); width: 16px;"></i> In: {{ b.check_in }}</div>
-                                <div><i class="far fa-calendar-check" style="color: var(--text-secondary); width: 16px;"></i> Out: {{ b.check_out }}</div>
+                                <div><i class="far fa-calendar-alt"
+                                        style="color: var(--primary-color); width: 16px;"></i> In: {{ b.check_in }}
+                                </div>
+                                <div><i class="far fa-calendar-check"
+                                        style="color: var(--text-secondary); width: 16px;"></i> Out: {{ b.check_out }}
+                                </div>
                             </td>
                             <td style="padding: 14px 18px;">{{ b.guests or 1 }} Guests</td>
-                            <td style="padding: 14px 18px;"><strong style="color: var(--primary-color);">₹{{ "{:,.2f}".format(b.total_price or b.total or 0) }}</strong></td>
-                            <td style="padding: 14px 18px;"><span class="badge bg-success">{{ b.status|title }}</span></td>
+                            <td style="padding: 14px 18px;"><strong style="color: var(--primary-color);">₹{{
+                                    "{:,.2f}".format(b.total_price or b.total or 0) }}</strong></td>
+                            <td style="padding: 14px 18px;"><span class="badge bg-success">{{ b.status|title }}</span>
+                            </td>
                             <td style="padding: 14px 18px; text-align: right;">
-                                <a href="/confirmation/{{ b.id }}" class="btn btn-secondary" style="font-size: 11px; padding: 5px 10px;">Pass / QR</a>
+                                <a href="/confirmation/{{ b.id }}" class="btn btn-secondary"
+                                    style="font-size: 11px; padding: 5px 10px;">Pass / QR</a>
                             </td>
                         </tr>
                         {% endfor %}
@@ -136,110 +156,110 @@
 
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', async () => {
-    const area = document.getElementById('activityContentArea');
-    const countBookingsEl = document.getElementById('countBookings');
-    const countOrdersEl = document.getElementById('countOrders');
-    const countFacilitiesEl = document.getElementById('countFacilities');
-    const bookingsFilterbar = document.getElementById('bookingsFilterbar');
+    document.addEventListener('DOMContentLoaded', async () => {
+        const area = document.getElementById('activityContentArea');
+        const countBookingsEl = document.getElementById('countBookings');
+        const countOrdersEl = document.getElementById('countOrders');
+        const countFacilitiesEl = document.getElementById('countFacilities');
+        const bookingsFilterbar = document.getElementById('bookingsFilterbar');
 
-    let currentTab = 'bookings';
-    let allBookings = [];
-    let allOrders = [];
-    let allFacilities = [];
+        let currentTab = 'bookings';
+        let allBookings = [];
+        let allOrders = [];
+        let allFacilities = [];
 
-    AppStates.renderLoading(area, { type: 'table', count: 4 });
+        AppStates.renderLoading(area, { type: 'table', count: 4 });
 
-    async function loadData() {
-        try {
-            // 1. Fetch Bookings
-            const bRes = await fetch('/api/user/bookings');
-            if (bRes.ok) {
-                const bJson = await bRes.json();
-                allBookings = bJson.data || [];
-            }
-
-            // 2. Fetch Orders
-            const oRes = await fetch('/api/user/orders');
-            if (oRes.ok) {
-                const oJson = await oRes.json();
-                allOrders = oJson.data || [];
-            } else {
-                const oFallback = await fetch('/api/orders');
-                if (oFallback.ok) {
-                    const fJson = await oFallback.json();
-                    allOrders = fJson.data || [];
+        async function loadData() {
+            try {
+                // 1. Fetch Bookings
+                const bRes = await fetch('/api/user/bookings');
+                if (bRes.ok) {
+                    const bJson = await bRes.json();
+                    allBookings = bJson.data || [];
                 }
+
+                // 2. Fetch Orders
+                const oRes = await fetch('/api/user/orders');
+                if (oRes.ok) {
+                    const oJson = await oRes.json();
+                    allOrders = oJson.data || [];
+                } else {
+                    const oFallback = await fetch('/api/orders');
+                    if (oFallback.ok) {
+                        const fJson = await oFallback.json();
+                        allOrders = fJson.data || [];
+                    }
+                }
+
+                // 3. Fetch Spa & Facilities Bookings
+                const fRes = await fetch('/api/user/facilities');
+                if (fRes.ok) {
+                    const fJson = await fRes.json();
+                    allFacilities = fJson.data || [];
+                }
+
+                countBookingsEl.textContent = allBookings.length;
+                countOrdersEl.textContent = allOrders.length;
+                if (countFacilitiesEl) countFacilitiesEl.textContent = allFacilities.length;
+
+                renderCurrentTab();
+            } catch (err) {
+                AppStates.renderError(area, {
+                    message: 'Failed to load your account history.',
+                    onRetry: loadData
+                });
             }
+        }
 
-            // 3. Fetch Spa & Facilities Bookings
-            const fRes = await fetch('/api/user/facilities');
-            if (fRes.ok) {
-                const fJson = await fRes.json();
-                allFacilities = fJson.data || [];
-            }
-
-            countBookingsEl.textContent = allBookings.length;
-            countOrdersEl.textContent = allOrders.length;
-            if (countFacilitiesEl) countFacilitiesEl.textContent = allFacilities.length;
-
+        window.switchActivityTab = (tab) => {
+            currentTab = tab;
+            document.getElementById('tabBtnBookings').classList.toggle('active', tab === 'bookings');
+            document.getElementById('tabBtnOrders').classList.toggle('active', tab === 'orders');
+            const facBtn = document.getElementById('tabBtnFacilities');
+            if (facBtn) facBtn.classList.toggle('active', tab === 'facilities');
+            bookingsFilterbar.style.display = (tab === 'bookings') ? 'flex' : 'none';
             renderCurrentTab();
-        } catch (err) {
-            AppStates.renderError(area, {
-                message: 'Failed to load your account history.',
-                onRetry: loadData
-            });
-        }
-    }
+        };
 
-    window.switchActivityTab = (tab) => {
-        currentTab = tab;
-        document.getElementById('tabBtnBookings').classList.toggle('active', tab === 'bookings');
-        document.getElementById('tabBtnOrders').classList.toggle('active', tab === 'orders');
-        const facBtn = document.getElementById('tabBtnFacilities');
-        if (facBtn) facBtn.classList.toggle('active', tab === 'facilities');
-        bookingsFilterbar.style.display = (tab === 'bookings') ? 'flex' : 'none';
-        renderCurrentTab();
-    };
-
-    function renderCurrentTab() {
-        if (currentTab === 'bookings') {
-            renderBookings(allBookings);
-        } else if (currentTab === 'orders') {
-            renderOrders(allOrders);
-        } else {
-            renderFacilities(allFacilities);
-        }
-    }
-
-    function renderBookings(bookings) {
-        if (!bookings || bookings.length === 0) {
-            AppStates.renderEmpty(area, {
-                icon: 'fa-calendar-times',
-                title: 'No Reservations Found',
-                message: 'You have no room reservations matching the selected filter.',
-                actionText: 'Browse Rooms & Suites',
-                onAction: () => { window.location.href = '/rooms'; }
-            });
-            return;
+        function renderCurrentTab() {
+            if (currentTab === 'bookings') {
+                renderBookings(allBookings);
+            } else if (currentTab === 'orders') {
+                renderOrders(allOrders);
+            } else {
+                renderFacilities(allFacilities);
+            }
         }
 
-        const rows = bookings.map(b => {
-            const isConfirmed = b.status === 'confirmed';
-            const checkInDate = new Date(b.check_in || Date.now());
-            const canCancel = isConfirmed && ((checkInDate - new Date()) > 86400000);
+        function renderBookings(bookings) {
+            if (!bookings || bookings.length === 0) {
+                AppStates.renderEmpty(area, {
+                    icon: 'fa-calendar-times',
+                    title: 'No Reservations Found',
+                    message: 'You have no room reservations matching the selected filter.',
+                    actionText: 'Browse Rooms & Suites',
+                    onAction: () => { window.location.href = '/rooms'; }
+                });
+                return;
+            }
 
-            let statusBadge = '';
-            if (b.status === 'confirmed') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Confirmed</span>';
-            else if (b.status === 'checked_in') statusBadge = '<span style="background: color-mix(in srgb, var(--clay) 20%, transparent); color: #4da3ff; border: 1px solid var(--clay); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked In</span>';
-            else if (b.status === 'checked_out') statusBadge = '<span style="background: color-mix(in srgb, var(--text) 10%, transparent); color: #ccc; border: 1px solid #555; padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked Out</span>';
-            else statusBadge = '<span style="background: color-mix(in srgb, var(--bad) 20%, transparent); color: var(--bad); border: 1px solid var(--bad); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Cancelled</span>';
+            const rows = bookings.map(b => {
+                const isConfirmed = b.status === 'confirmed';
+                const checkInDate = new Date(b.check_in || Date.now());
+                const canCancel = isConfirmed && ((checkInDate - new Date()) > 86400000);
 
-            const totalAmt = b.total_price || b.total_paid || b.total || 0;
-            const refCode = b.booking_no || b.confirmation_code || b.id;
-            const roomDesc = b.name || (b.items && b.items[0] ? b.items[0].name : (b.room_number ? 'Room ' + b.room_number : 'Luxury Accommodation'));
+                let statusBadge = '';
+                if (b.status === 'confirmed') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Confirmed</span>';
+                else if (b.status === 'checked_in') statusBadge = '<span style="background: color-mix(in srgb, var(--clay) 20%, transparent); color: #4da3ff; border: 1px solid var(--clay); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked In</span>';
+                else if (b.status === 'checked_out') statusBadge = '<span style="background: color-mix(in srgb, var(--text) 10%, transparent); color: #ccc; border: 1px solid #555; padding: 3px 10px; border-radius: 12px; font-size: 11px;">Checked Out</span>';
+                else statusBadge = '<span style="background: color-mix(in srgb, var(--bad) 20%, transparent); color: var(--bad); border: 1px solid var(--bad); padding: 3px 10px; border-radius: 12px; font-size: 11px;">Cancelled</span>';
 
-            return `
+                const totalAmt = b.total_price || b.total_paid || b.total || 0;
+                const refCode = b.booking_no || b.confirmation_code || b.id;
+                const roomDesc = b.name || (b.items && b.items[0] ? b.items[0].name : (b.room_number ? 'Room ' + b.room_number : 'Luxury Accommodation'));
+
+                return `
                 <tr>
                     <td>
                         <strong style="color: var(--primary-color); font-family: monospace; font-size: 14px;">${refCode}</strong>
@@ -268,9 +288,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                     </td>
                 </tr>
             `;
-        }).join('');
+            }).join('');
 
-        area.innerHTML = `
+            area.innerHTML = `
             <div class="screen-content">
                 <table class="app-table">
                     <thead>
@@ -287,36 +307,36 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </table>
             </div>
         `;
-    }
-
-    function renderOrders(orders) {
-        if (!orders || orders.length === 0) {
-            AppStates.renderEmpty(area, {
-                icon: 'fa-utensils',
-                title: 'No Dining Orders Found',
-                message: 'You have not placed any room service or restaurant dining orders yet.',
-                actionText: 'Explore Fine Dining Menu',
-                onAction: () => { window.location.href = '/menu'; }
-            });
-            return;
         }
 
-        const rows = orders.map(o => {
-            let statusBadge = '';
-            const st = (o.status || 'received').toLowerCase();
-            if (st === 'received') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-receipt me-1"></i> Received by Kitchen</span>';
-            else if (st === 'preparing') statusBadge = '<span style="background: rgba(255,152,0,0.15); color: var(--warn); border: 1px solid rgba(255,152,0,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-fire me-1"></i> Cooking</span>';
-            else if (st === 'ready') statusBadge = '<span style="background: rgba(33,150,243,0.15); color: var(--clay); border: 1px solid rgba(33,150,243,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-bell me-1"></i> Plated & Ready</span>';
-            else if (st === 'delivering') statusBadge = '<span style="background: rgba(156,39,176,0.15); color: #ba68c8; border: 1px solid rgba(156,39,176,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-walking me-1"></i> On the Way</span>';
-            else if (st === 'delivered' || st === 'paid') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-check-circle me-1"></i> Delivered & Served</span>';
-            else statusBadge = `<span class="badge bg-secondary">${st.toUpperCase()}</span>`;
+        function renderOrders(orders) {
+            if (!orders || orders.length === 0) {
+                AppStates.renderEmpty(area, {
+                    icon: 'fa-utensils',
+                    title: 'No Dining Orders Found',
+                    message: 'You have not placed any room service or restaurant dining orders yet.',
+                    actionText: 'Explore Fine Dining Menu',
+                    onAction: () => { window.location.href = '/menu'; }
+                });
+                return;
+            }
 
-            const itemsSummary = (o.items || []).map(it => `${it.qty}x ${it.name}`).join(', ') || 'Gourmet Course';
-            const destination = o.room_number ? `Room ${o.room_number}` : (o.table_number ? `Table ${o.table_number}` : 'In-Room / Dine-In');
-            const total = o.total || o.subtotal || 0;
-            const timeStr = o.created_at ? new Date(o.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Recent';
+            const rows = orders.map(o => {
+                let statusBadge = '';
+                const st = (o.status || 'received').toLowerCase();
+                if (st === 'received') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-receipt me-1"></i> Received by Kitchen</span>';
+                else if (st === 'preparing') statusBadge = '<span style="background: rgba(255,152,0,0.15); color: var(--warn); border: 1px solid rgba(255,152,0,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-fire me-1"></i> Cooking</span>';
+                else if (st === 'ready') statusBadge = '<span style="background: rgba(33,150,243,0.15); color: var(--clay); border: 1px solid rgba(33,150,243,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-bell me-1"></i> Plated & Ready</span>';
+                else if (st === 'delivering') statusBadge = '<span style="background: rgba(156,39,176,0.15); color: #ba68c8; border: 1px solid rgba(156,39,176,0.4); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-walking me-1"></i> On the Way</span>';
+                else if (st === 'delivered' || st === 'paid') statusBadge = '<span style="background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); border: 1px solid var(--teal); padding: 3px 10px; border-radius: 12px; font-size: 11px;"><i class="fas fa-check-circle me-1"></i> Delivered & Served</span>';
+                else statusBadge = `<span class="badge bg-secondary">${st.toUpperCase()}</span>`;
 
-            return `
+                const itemsSummary = (o.items || []).map(it => `${it.qty}x ${it.name}`).join(', ') || 'Gourmet Course';
+                const destination = o.room_number ? `Room ${o.room_number}` : (o.table_number ? `Table ${o.table_number}` : 'In-Room / Dine-In');
+                const total = o.total || o.subtotal || 0;
+                const timeStr = o.created_at ? new Date(o.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Recent';
+
+                return `
                 <tr>
                     <td>
                         <strong style="color: var(--primary-color); font-family: monospace; font-size: 14px;">${o.order_no || o.id}</strong>
@@ -337,9 +357,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                     </td>
                 </tr>
             `;
-        }).join('');
+            }).join('');
 
-        area.innerHTML = `
+            area.innerHTML = `
             <div class="screen-content">
                 <table class="app-table">
                     <thead>
@@ -355,30 +375,30 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </table>
             </div>
         `;
-    }
-
-    function renderFacilities(facilities) {
-        if (!facilities || facilities.length === 0) {
-            AppStates.renderEmpty(area, {
-                icon: 'fa-spa',
-                title: 'No Spa & Wellness Sessions Booked',
-                message: 'You have not reserved any spa therapies, heated pool cabanas, or personal training sessions yet.',
-                actionText: 'Explore Spa & Facilities',
-                onAction: () => { window.location.href = '/facilities'; }
-            });
-            return;
         }
 
-        const rows = facilities.map(f => {
-            const price = f.price || f.unit_price || 0;
-            const refNo = f.booking_no || f.id || 'SPA-SLOT';
-            const title = f.facility_name || f.treatment || f.name || 'Wellness Session';
-            const category = f.category || 'Spa & Wellness';
-            const dateStr = f.date || 'Today';
-            const slotStr = f.slot_time || f.time_slot || f.slot || 'Reserved Slot';
-            const practitioner = f.therapist || 'Certified Master Specialist';
+        function renderFacilities(facilities) {
+            if (!facilities || facilities.length === 0) {
+                AppStates.renderEmpty(area, {
+                    icon: 'fa-spa',
+                    title: 'No Spa & Wellness Sessions Booked',
+                    message: 'You have not reserved any spa therapies, heated pool cabanas, or personal training sessions yet.',
+                    actionText: 'Explore Spa & Facilities',
+                    onAction: () => { window.location.href = '/facilities'; }
+                });
+                return;
+            }
 
-            return `
+            const rows = facilities.map(f => {
+                const price = f.price || f.unit_price || 0;
+                const refNo = f.booking_no || f.id || 'SPA-SLOT';
+                const title = f.facility_name || f.treatment || f.name || 'Wellness Session';
+                const category = f.category || 'Spa & Wellness';
+                const dateStr = f.date || 'Today';
+                const slotStr = f.slot_time || f.time_slot || f.slot || 'Reserved Slot';
+                const practitioner = f.therapist || 'Certified Master Specialist';
+
+                return `
                 <tr>
                     <td>
                         <strong style="color: var(--primary-color); font-family: monospace; font-size: 14px;">${refNo}</strong>
@@ -407,9 +427,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                     </td>
                 </tr>
             `;
-        }).join('');
+            }).join('');
 
-        area.innerHTML = `
+            area.innerHTML = `
             <div class="screen-content">
                 <table class="app-table">
                     <thead>
@@ -426,37 +446,37 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </table>
             </div>
         `;
-    }
-
-    window.cancelBooking = async (id) => {
-        if (!confirm('Are you sure you want to cancel this booking? This action cannot be reversed.')) return;
-
-        try {
-            await AppAPI.post(`/api/bookings/${id}/cancel`);
-            Toast.success('Booking cancelled successfully.');
-            const item = allBookings.find(b => b.id === id);
-            if (item) item.status = 'cancelled';
-            renderBookings(allBookings);
-        } catch (err) {
-            Toast.error(err.message || 'Could not cancel booking.');
         }
-    };
 
-    // Filter tabs for bookings
-    document.querySelectorAll('#bookingFilterPills .filter-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-            document.querySelectorAll('#bookingFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
-            pill.classList.add('active');
-            const f = pill.dataset.filter;
-            if (f === 'all') {
+        window.cancelBooking = async (id) => {
+            if (!confirm('Are you sure you want to cancel this booking? This action cannot be reversed.')) return;
+
+            try {
+                await AppAPI.post(`/api/bookings/${id}/cancel`);
+                Toast.success('Booking cancelled successfully.');
+                const item = allBookings.find(b => b.id === id);
+                if (item) item.status = 'cancelled';
                 renderBookings(allBookings);
-            } else {
-                renderBookings(allBookings.filter(b => b.status === f));
+            } catch (err) {
+                Toast.error(err.message || 'Could not cancel booking.');
             }
-        });
-    });
+        };
 
-    loadData();
-});
+        // Filter tabs for bookings
+        document.querySelectorAll('#bookingFilterPills .filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('#bookingFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                const f = pill.dataset.filter;
+                if (f === 'all') {
+                    renderBookings(allBookings);
+                } else {
+                    renderBookings(allBookings.filter(b => b.status === f));
+                }
+            });
+        });
+
+        loadData();
+    });
 </script>
 {% endblock %}

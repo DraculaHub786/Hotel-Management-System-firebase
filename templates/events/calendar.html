@@ -12,7 +12,8 @@
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">Resort Events & Conventions Calendar (SCR-61)</h1>
-          <p class="text-secondary small mb-0">Master schedule of weddings, symposiums, wellness retreats, and pool galas.</p>
+          <p class="text-secondary small mb-0">Master schedule of weddings, symposiums, wellness retreats, and pool
+            galas.</p>
         </div>
         <button class="btn-nh btn-nh-primary" data-bs-toggle="modal" data-bs-target="#scheduleEventModal">
           <i class="fas fa-plus me-1"></i> Schedule Event
@@ -98,32 +99,32 @@
 </div>
 
 <script>
-document.getElementById('scheduleEventForm')?.addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const payload = {
-    hall_name: document.getElementById('eventHall').value,
-    event_type: document.getElementById('eventType').value,
-    event_date: document.getElementById('eventDate').value,
-    guest_count: parseInt(document.getElementById('eventGuests').value),
-    host: document.getElementById('eventHost').value
-  };
+  document.getElementById('scheduleEventForm')?.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const payload = {
+      hall_name: document.getElementById('eventHall').value,
+      event_type: document.getElementById('eventType').value,
+      event_date: document.getElementById('eventDate').value,
+      guest_count: parseInt(document.getElementById('eventGuests').value),
+      host: document.getElementById('eventHost').value
+    };
 
-  try {
-    const res = await fetch('/api/events/calendar', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (res.ok && data.success) {
-      if (typeof showToast === 'function') showToast(data.data?.message || 'Event scheduled successfully!', 'success');
-      setTimeout(() => location.reload(), 800);
-    } else {
-      if (typeof showToast === 'function') showToast(data.error?.message || 'Failed to schedule event', 'error');
+    try {
+      const res = await fetch('/api/events/calendar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        if (typeof showToast === 'function') showToast(data.data?.message || 'Event scheduled successfully!', 'success');
+        setTimeout(() => location.reload(), 800);
+      } else {
+        if (typeof showToast === 'function') showToast(data.error?.message || 'Failed to schedule event', 'error');
+      }
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('Network error while scheduling event', 'error');
     }
-  } catch (err) {
-    if (typeof showToast === 'function') showToast('Network error while scheduling event', 'error');
-  }
-});
+  });
 </script>
 {% endblock %}

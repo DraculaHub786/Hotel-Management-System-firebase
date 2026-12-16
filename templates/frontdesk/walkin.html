@@ -53,7 +53,7 @@
           <label class="form-label small fw-semibold">Assign Available Room</label>
           <select id="roomNumber" class="form-select" required>
             {% for r in available_rooms %}
-            <option value="{{ r.number }}">Room {{ r.number }} ({{ r.type }} - ₹{{ (r.price or 3500)|inr }})</option>
+            <option value="{{ r.number }}">Room {{ r.number }} ({{ r.type }} - ₹{{ r.price or 3500 }})</option>
             {% else %}
             <option value="101">Room 101 (Deluxe - ₹3500)</option>
             <option value="102">Room 102 (Suite - ₹5000)</option>
@@ -79,42 +79,42 @@
 </div>
 
 <script>
-document.getElementById('walkinForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const guest_name = document.getElementById('guestName').value.trim();
-  const email = document.getElementById('guestEmail').value.trim() || 'walkin@nur-e-haya.com';
-  const room_number = document.getElementById('roomNumber').value;
-  const total_price = document.getElementById('totalPrice').value;
+  document.getElementById('walkinForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const guest_name = document.getElementById('guestName').value.trim();
+    const email = document.getElementById('guestEmail').value.trim() || 'walkin@nur-e-haya.com';
+    const room_number = document.getElementById('roomNumber').value;
+    const total_price = document.getElementById('totalPrice').value;
 
-  try {
-    const res = await (window.AppAPI ? AppAPI.post('/frontdesk/walkin', {
-      guest_name, email, room_number, total_price
-    }) : (window.api ? window.api('/frontdesk/walkin', {
-      method: 'POST',
-      body: { guest_name, email, room_number, total_price }
-    }) : fetch('/frontdesk/walkin', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ guest_name, email, room_number, total_price })
-    }).then(r => r.json())));
+    try {
+      const res = await (window.AppAPI ? AppAPI.post('/frontdesk/walkin', {
+        guest_name, email, room_number, total_price
+      }) : (window.api ? window.api('/frontdesk/walkin', {
+        method: 'POST',
+        body: { guest_name, email, room_number, total_price }
+      }) : fetch('/frontdesk/walkin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ guest_name, email, room_number, total_price })
+      }).then(r => r.json())));
 
-    if (res.ok || res.booking_id) {
-      if (window.Toast) Toast.success('Walk-in registered & checked in!');
-      else if (window.showToast) window.showToast('Walk-in registered & checked in!', 'success');
-      const bId = (res.data && res.data.booking_id) || res.booking_id;
-      setTimeout(() => {
-        window.location.href = `/confirmation/${bId}`;
-      }, 1000);
-    } else {
-      const msg = res.message || 'Registration failed';
-      if (window.Toast) Toast.error(msg);
-      else if (window.showToast) window.showToast(msg, 'error');
-      else alert(msg);
+      if (res.ok || res.booking_id) {
+        if (window.Toast) Toast.success('Walk-in registered & checked in!');
+        else if (window.showToast) window.showToast('Walk-in registered & checked in!', 'success');
+        const bId = (res.data && res.data.booking_id) || res.booking_id;
+        setTimeout(() => {
+          window.location.href = `/confirmation/${bId}`;
+        }, 1000);
+      } else {
+        const msg = res.message || 'Registration failed';
+        if (window.Toast) Toast.error(msg);
+        else if (window.showToast) window.showToast(msg, 'error');
+        else alert(msg);
+      }
+    } catch (err) {
+      if (window.Toast) Toast.error(err.message || 'Registration failed');
+      else alert(err.message || 'Registration failed');
     }
-  } catch(err) {
-    if (window.Toast) Toast.error(err.message || 'Registration failed');
-    else alert(err.message || 'Registration failed');
-  }
-});
+  });
 </script>
 {% endblock %}

@@ -22,7 +22,6 @@
         })();
     </script>
 
-    {% if demo_mode %}<style>:root{--banner-h:32px}</style>{% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet">
@@ -36,7 +35,6 @@
 
 <body>
     <a class="q-skip" href="#q-main-content">Skip to main content</a>
-    {% if demo_mode %}<div class="q-demo-banner" role="status">Demo mode: sample data, resets on restart. Never enter real personal information.</div>{% endif %}
     <div class="toast-container" id="toast-container"></div>
 
     {% macro mark() %}<svg class="q-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -116,8 +114,11 @@
 
     <div class="q-app">
         <aside class="q-side" id="appSidebar" aria-label="Sidebar">
-            <div class="q-side-head"><a href="/" class="q-brand" aria-label="Nur-e-Haya home">{{ mark() }}<b>Nur-e-Haya</b></a>
-                <button class="q-ib q-close" type="button" data-close-sidebar aria-label="Close menu"><i class="fas fa-xmark"></i></button></div>
+            <div class="q-side-head"><a href="/" class="q-brand" aria-label="Nur-e-Haya home">{{ mark()
+                    }}<b>Nur-e-Haya</b></a>
+                <button class="q-ib q-close" type="button" data-close-sidebar aria-label="Close menu"><i
+                        class="fas fa-xmark"></i></button>
+            </div>
             <div class="q-portal">
                 <span class="q-av teal" style="width:30px;height:30px">{{ (PORTAL.get(role,'G'))[0] }}</span>
                 <div class="grow flex-grow-1">
@@ -132,8 +133,9 @@
                 <div class="q-nav-g">
                     {% if title %}<div class="q-nav-t">{{ title }}</div>{% endif %}
                     {% for href, icon, label in items %}
-                    <a href="{{ href }}" class="{% if href == ns.best %}on{% endif %}" title="{{ label }}" {% if href==ns.best
-                        %}aria-current="page" {% endif %}><i class="fas {{ icon }}"></i><span>{{ label }}</span></a>
+                    <a href="{{ href }}" class="{% if href == ns.best %}on{% endif %}" title="{{ label }}" {% if
+                        href==ns.best %}aria-current="page" {% endif %}><i class="fas {{ icon }}"></i><span>{{ label
+                            }}</span></a>
                     {% endfor %}
                 </div>
                 {% endfor %}
@@ -145,8 +147,8 @@
                     <div class="text-truncate" style="font-size:13px;font-weight:500">{{ uname }}</div>
                     <div style="font-size:11.5px;color:var(--text-2)">{{ role|replace('_',' ')|capitalize }}</div>
                 </div>
-                <a href="/logout" class="q-ib q-logout" data-logout title="Sign out"
-                    aria-label="Sign out"><i class="fas fa-arrow-right-from-bracket"></i></a>
+                <a href="/logout" class="q-ib q-logout" data-logout title="Sign out" aria-label="Sign out"><i
+                        class="fas fa-arrow-right-from-bracket"></i></a>
             </div>
         </aside>
         <div class="q-backdrop" id="sidebarBackdrop" hidden></div>
@@ -159,11 +161,13 @@
                     aria-controls="qSearch" aria-expanded="false"><i class="fas fa-magnifying-glass"></i></button>
                 <label class="q-search mb-0" id="qSearch" for="topbarSearch"><i class="fas fa-magnifying-glass"
                         style="font-size:13px" aria-hidden="true"></i><input type="search" id="topbarSearch"
-                        placeholder="Search rooms, guests, tasks" autocomplete="off" enterkeyhint="search"><kbd>⌘K</kbd></label>
+                        placeholder="Search rooms, guests, tasks" autocomplete="off"
+                        enterkeyhint="search"><kbd>⌘K</kbd></label>
                 <div class="flex-grow-1 q-spacer"></div>
                 {% if role in STAFF %}
                 <div class="q-shift d-none d-lg-flex"><i class="d" id="shiftDot"></i><span id="shiftStatusLabel">On
-                        duty</span><button class="btn btn-sm js-shift-btn" type="button" onclick="toggleShift(this)">Clock
+                        duty</span><button class="btn btn-sm js-shift-btn" type="button"
+                        onclick="toggleShift(this)">Clock
                         out</button></div>
                 {% endif %}
                 <div class="q-theme-top">{{ theme_toggle() }}</div>
@@ -185,20 +189,34 @@
                             style="width:100%;height:100%">{{ uname[0]|upper }}</span></button>
                     <div class="dropdown-menu dropdown-menu-end q-acct-menu" aria-labelledby="acctBtn">
                         <div class="q-acct-head"><span class="q-av clay">{{ uname[0]|upper }}</span>
-                            <div style="min-width:0"><div class="text-truncate" style="font-weight:600">{{ uname }}</div>
-                                <div class="text-truncate" style="font-size:12px;color:var(--text-2)">{{ role|replace('_',' ')|capitalize }}</div></div></div>
-                        <div class="q-acct-sec"><div class="q-acct-lbl">Appearance</div>
+                            <div style="min-width:0">
+                                <div class="text-truncate" style="font-weight:600">{{ uname }}</div>
+                                <div class="text-truncate" style="font-size:12px;color:var(--text-2)">{{
+                                    role|replace('_',' ')|capitalize }}</div>
+                            </div>
+                        </div>
+                        <div class="q-acct-sec">
+                            <div class="q-acct-lbl">Appearance</div>
                             <div class="q-theme q-theme3" role="group" aria-label="Theme">
-                                <button type="button" data-theme-set="light" aria-label="Light theme"><i class="fas fa-sun"></i> Light</button>
-                                <button type="button" data-theme-set="dark" aria-label="Dark theme"><i class="fas fa-moon"></i> Dark</button>
-                                <button type="button" data-theme-set="system" aria-label="Match device theme"><i class="fas fa-circle-half-stroke"></i> Auto</button>
-                            </div></div>
+                                <button type="button" data-theme-set="light" aria-label="Light theme"><i
+                                        class="fas fa-sun"></i> Light</button>
+                                <button type="button" data-theme-set="dark" aria-label="Dark theme"><i
+                                        class="fas fa-moon"></i> Dark</button>
+                                <button type="button" data-theme-set="system" aria-label="Match device theme"><i
+                                        class="fas fa-circle-half-stroke"></i> Auto</button>
+                            </div>
+                        </div>
                         {% if role in STAFF %}
-                        <div class="q-acct-sec"><div class="q-acct-lbl">Shift</div>
-                            <button class="btn w-100 js-shift-btn" type="button" onclick="toggleShift(this)">Clock out</button></div>
+                        <div class="q-acct-sec">
+                            <div class="q-acct-lbl">Shift</div>
+                            <button class="btn w-100 js-shift-btn" type="button" onclick="toggleShift(this)">Clock
+                                out</button>
+                        </div>
                         {% endif %}
-                        {% if role in ['guest','member','vip','user'] %}<a class="dropdown-item" href="/account"><i class="fas fa-user me-2"></i>Account</a>{% endif %}
-                        <a class="dropdown-item q-signout" href="/logout" data-logout><i class="fas fa-arrow-right-from-bracket me-2"></i>Sign out</a>
+                        {% if role in ['guest','member','vip','user'] %}<a class="dropdown-item" href="/account"><i
+                                class="fas fa-user me-2"></i>Account</a>{% endif %}
+                        <a class="dropdown-item q-signout" href="/logout" data-logout><i
+                                class="fas fa-arrow-right-from-bracket me-2"></i>Sign out</a>
                     </div>
                 </div>
             </header>

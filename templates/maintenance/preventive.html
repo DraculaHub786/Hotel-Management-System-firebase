@@ -12,7 +12,8 @@
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">Preventive Maintenance Schedule (SCR-45)</h1>
-          <p class="text-secondary small mb-0">Scheduled servicing for HVAC chillers, backup generators, elevators, and RO water filtration plants.</p>
+          <p class="text-secondary small mb-0">Scheduled servicing for HVAC chillers, backup generators, elevators, and
+            RO water filtration plants.</p>
         </div>
       </div>
 
@@ -32,10 +33,14 @@
             </thead>
             <tbody>
               {% set schedules = [
-                {"system": "Central Chillers (Daikin VRV)", "cycle": "Monthly", "due": "2026-10-01", "tech": "Prakash Nair (HVAC Lead)", "status": "Good"},
-                {"system": "Passenger Elevators 1 & 2", "cycle": "Bi-Weekly", "due": "2026-09-22", "tech": "Otis Field Engineer", "status": "Due Soon"},
-                {"system": "Cummins 250kVA Emergency Generator", "cycle": "Monthly", "due": "2026-09-28", "tech": "Power Plant Specialist", "status": "Good"},
-                {"system": "RO Commercial Water Treatment & Softener", "cycle": "Quarterly", "due": "2026-11-10", "tech": "Ion Exchange Service", "status": "Good"}
+              {"system": "Central Chillers (Daikin VRV)", "cycle": "Monthly", "due": "2026-10-01", "tech": "Prakash Nair
+              (HVAC Lead)", "status": "Good"},
+              {"system": "Passenger Elevators 1 & 2", "cycle": "Bi-Weekly", "due": "2026-09-22", "tech": "Otis Field
+              Engineer", "status": "Due Soon"},
+              {"system": "Cummins 250kVA Emergency Generator", "cycle": "Monthly", "due": "2026-09-28", "tech": "Power
+              Plant Specialist", "status": "Good"},
+              {"system": "RO Commercial Water Treatment & Softener", "cycle": "Quarterly", "due": "2026-11-10", "tech":
+              "Ion Exchange Service", "status": "Good"}
               ] %}
               {% for s in schedules %}
               <tr>
@@ -51,7 +56,8 @@
                   {% endif %}
                 </td>
                 <td>
-                  <button class="btn-nh btn-nh-primary btn-nh-sm" onclick="showToast('Preventive maintenance audit checklist logged.', 'success')">
+                  <button class="btn-nh btn-nh-primary btn-nh-sm"
+                    onclick="showToast('Preventive maintenance audit checklist logged.', 'success')">
                     Log Service Run
                   </button>
                 </td>

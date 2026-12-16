@@ -42,14 +42,16 @@
                 <td>{{ itm.created_at }}</td>
                 <td><span class="badge-pill priority-medium">{{ itm.status }}</span></td>
                 <td>
-                  <button class="btn-nh btn-nh-outline btn-nh-sm" onclick="showToast('Claim verification initiated for {{ itm.item_name }}', 'info')">
+                  <button class="btn-nh btn-nh-outline btn-nh-sm"
+                    onclick="showToast('Claim verification initiated for {{ itm.item_name }}', 'info')">
                     Return to Guest
                   </button>
                 </td>
               </tr>
               {% else %}
               <tr>
-                <td colspan="6" class="text-center text-secondary py-4">No items currently stored in Lost & Found custody.</td>
+                <td colspan="6" class="text-center text-secondary py-4">No items currently stored in Lost & Found
+                  custody.</td>
               </tr>
               {% endfor %}
             </tbody>
@@ -61,20 +63,20 @@
 </div>
 
 <script>
-function logItemModal() {
-  const item_name = prompt('Enter Item Name (e.g. Gold Watch, iPhone, Sunglasses):');
-  if (!item_name) return;
-  const location_found = prompt('Location Found (e.g. Room 204 Bedside, Poolside Cabana):', 'Room 204');
-  
-  window.api('/housekeeping/lost-found', {
-    method: 'POST',
-    body: { item_name, location_found, description: 'Safely placed in Housekeeping Vault.' }
-  }).then(res => {
-    if (res.ok) {
-      window.showToast('Item logged to vault!', 'success');
-      setTimeout(() => location.reload(), 1000);
-    }
-  });
-}
+  function logItemModal() {
+    const item_name = prompt('Enter Item Name (e.g. Gold Watch, iPhone, Sunglasses):');
+    if (!item_name) return;
+    const location_found = prompt('Location Found (e.g. Room 204 Bedside, Poolside Cabana):', 'Room 204');
+
+    window.api('/housekeeping/lost-found', {
+      method: 'POST',
+      body: { item_name, location_found, description: 'Safely placed in Housekeeping Vault.' }
+    }).then(res => {
+      if (res.ok) {
+        window.showToast('Item logged to vault!', 'success');
+        setTimeout(() => location.reload(), 1000);
+      }
+    });
+  }
 </script>
 {% endblock %}

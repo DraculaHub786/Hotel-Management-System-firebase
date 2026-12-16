@@ -2,41 +2,6 @@
 
 {% block title %}Kitchen Display System (KDS) — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block extra_css %}
-<style>
-.kds-card {
-        background: color-mix(in srgb, var(--surface) 85%, transparent);
-        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
-        border-radius: 14px;
-        padding: 18px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        transition: all 0.2s ease;
-    }
-
-    .kds-card.urgent {
-        border-left: 5px solid var(--danger-color, var(--bad));
-    }
-
-    .kds-card.preparing {
-        border-left: 5px solid var(--warning-color, var(--warn));
-    }
-
-    .kds-card.ready {
-        border-left: 5px solid var(--success-color, var(--teal));
-    }
-
-    .ticket-item {
-        font-size: 14px;
-        color: var(--text-bright);
-        padding: 8px 0;
-        border-bottom: 1px dashed color-mix(in srgb, var(--text) 8%, transparent);
-    }
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / H.1 -->
@@ -86,7 +51,103 @@
     <div class="row g-3 mt-1" id="kdsGrid"></div>
 </div>
 
+<style>
+    .kds-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: all 0.2s ease;
+    }
 
+    .kds-card.urgent {
+        border-left: 5px solid var(--danger-color, var(--bad));
+    }
+
+    .kds-card.preparing {
+        border-left: 5px solid var(--warning-color, var(--warn));
+    }
+
+    .kds-card.ready {
+        border-left: 5px solid var(--success-color, var(--teal));
+    }
+
+    .ticket-item {
+        font-size: 14px;
+        color: var(--text-bright);
+        padding: 8px 0;
+        border-bottom: 1px dashed color-mix(in srgb, var(--text) 8%, transparent);
+    }
+</style>
+
+<style>
+    .kds-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: all 0.2s ease;
+    }
+
+    .kds-card.urgent {
+        border-left: 5px solid var(--danger-color, var(--bad));
+    }
+
+    .kds-card.preparing {
+        border-left: 5px solid var(--warning-color, var(--warn));
+    }
+
+    .kds-card.ready {
+        border-left: 5px solid var(--success-color, var(--teal));
+    }
+
+    .ticket-item {
+        font-size: 14px;
+        color: var(--text-bright);
+        padding: 8px 0;
+        border-bottom: 1px dashed color-mix(in srgb, var(--text) 8%, transparent);
+    }
+</style>
+<style>
+    .kds-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: all 0.2s ease;
+    }
+
+    .kds-card.urgent {
+        border-left: 5px solid var(--danger-color, var(--bad));
+    }
+
+    .kds-card.preparing {
+        border-left: 5px solid var(--warning-color, var(--warn));
+    }
+
+    .kds-card.ready {
+        border-left: 5px solid var(--success-color, var(--teal));
+    }
+
+    .ticket-item {
+        font-size: 14px;
+        color: var(--text-bright);
+        padding: 8px 0;
+        border-bottom: 1px dashed color-mix(in srgb, var(--text) 8%, transparent);
+    }
+</style>
 {% endblock %}
 
 {% block extra_js %}
@@ -192,7 +253,7 @@
             const itemsHtml = (ticket.items || []).map(i => `
             <div class="ticket-item d-flex justify-content-between align-items-center">
                 <span><i class="fas fa-circle text-warning me-2" style="font-size: 8px;"></i>${i.name}</span>
-                <span class="badge bg-warning text-dark fw-bold px-2 py-1">${i.qty ?? i.quantity ?? 1}x</span>
+                <span class="badge bg-warning text-dark fw-bold px-2 py-1">${i.qty}x</span>
             </div>
         `).join('');
 

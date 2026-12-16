@@ -33,7 +33,7 @@
               {% for qr in qr_payments %}
               <tr>
                 <td class="fw-bold">{{ qr.order_id }}</td>
-                <td class="fw-bold text-success">₹{{ qr.amount|inr }}</td>
+                <td class="fw-bold text-success">₹{{ qr.amount }}</td>
                 <td>{{ qr.created_at }}</td>
                 <td><span class="badge-pill status-{{ qr.status }}">{{ qr.status }}</span></td>
                 <td>
@@ -48,7 +48,8 @@
               </tr>
               {% else %}
               <tr>
-                <td colspan="5" class="text-center text-secondary py-4">No pending QR payments awaiting cashier reconciliation.</td>
+                <td colspan="5" class="text-center text-secondary py-4">No pending QR payments awaiting cashier
+                  reconciliation.</td>
               </tr>
               {% endfor %}
             </tbody>
@@ -60,17 +61,17 @@
 </div>
 
 <script>
-async function verifyQR(orderId) {
-  const res = await window.api('/accounts/qr-verify', {
-    method: 'POST',
-    body: { order_id: orderId }
-  });
-  if (res.ok) {
-    window.showToast('Payment verified and ledger updated!', 'success');
-    setTimeout(() => location.reload(), 1000);
-  } else {
-    window.showToast('Verification failed', 'error');
+  async function verifyQR(orderId) {
+    const res = await window.api('/accounts/qr-verify', {
+      method: 'POST',
+      body: { order_id: orderId }
+    });
+    if (res.ok) {
+      window.showToast('Payment verified and ledger updated!', 'success');
+      setTimeout(() => location.reload(), 1000);
+    } else {
+      window.showToast('Verification failed', 'error');
+    }
   }
-}
 </script>
 {% endblock %}

@@ -12,7 +12,8 @@
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">VIP Membership Management (SCR-88)</h1>
-          <p class="text-secondary small mb-0">Configure benefits for Silver, Gold, Platinum, and Presidential member tiers.</p>
+          <p class="text-secondary small mb-0">Configure benefits for Silver, Gold, Platinum, and Presidential member
+            tiers.</p>
         </div>
       </div>
 
@@ -82,10 +83,12 @@
                 <td>{{ m.discount_pct or 5 }}% Off</td>
                 <td><span class="badge-pill status-available">Active</span></td>
                 <td>
-                  <button class="btn-nh btn-nh-outline btn-nh-sm" onclick="openTierModal('{{ m.email }}', '{{ m.membership_tier or 'Silver Traveler' }}', {{ m.discount_pct or 5 }})">
+                  <button class="btn-nh btn-nh-outline btn-nh-sm"
+                    onclick="openTierModal('{{ m.email }}', '{{ m.membership_tier or 'Silver Traveler' }}', {{ m.discount_pct or 5 }})">
                     Upgrade Tier
                   </button>
-                  <button class="btn-nh btn-nh-primary btn-nh-sm ms-1" onclick="openAdjustPointsModal('{{ m.email }}', {{ m.loyalty_points or 150 }})">
+                  <button class="btn-nh btn-nh-primary btn-nh-sm ms-1"
+                    onclick="openAdjustPointsModal('{{ m.email }}', {{ m.loyalty_points or 150 }})">
                     Adjust Pts
                   </button>
                 </td>
@@ -168,83 +171,83 @@
 </div>
 
 <script>
-let tierModalInstance = null;
-let adjustModalInstance = null;
+  let tierModalInstance = null;
+  let adjustModalInstance = null;
 
-function openTierModal(email, currentTier, currentDiscount) {
-  document.getElementById('tierUserEmail').value = email;
-  document.getElementById('tierMemberEmail').textContent = email;
-  document.getElementById('tierSelect').value = currentTier;
-  document.getElementById('tierDiscount').value = currentDiscount;
-  const el = document.getElementById('tierModal');
-  if (window.bootstrap && bootstrap.Modal) {
-    tierModalInstance = new bootstrap.Modal(el);
-    tierModalInstance.show();
-  } else {
-    el.style.display = 'block';
-  }
-}
-
-function openAdjustPointsModal(email, currentPoints) {
-  document.getElementById('adjustUserEmail').value = email;
-  document.getElementById('adjustMemberEmail').textContent = `${email} (Current: ${currentPoints} pts)`;
-  document.getElementById('pointsDelta').value = '';
-  document.getElementById('adjustReason').value = '';
-  const el = document.getElementById('adjustPointsModal');
-  if (window.bootstrap && bootstrap.Modal) {
-    adjustModalInstance = new bootstrap.Modal(el);
-    adjustModalInstance.show();
-  } else {
-    el.style.display = 'block';
-  }
-}
-
-document.getElementById('tierForm')?.addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const email = document.getElementById('tierUserEmail').value;
-  const tier = document.getElementById('tierSelect').value;
-  const discount = parseInt(document.getElementById('tierDiscount').value);
-
-  try {
-    const res = await fetch('/api/crm/memberships/tier', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ user_email: email, tier: tier, discount_pct: discount })
-    });
-    const data = await res.json();
-    if (res.ok && data.success) {
-      if (typeof showToast === 'function') showToast(data.data?.message || 'Tier updated!', 'success');
-      setTimeout(() => location.reload(), 800);
+  function openTierModal(email, currentTier, currentDiscount) {
+    document.getElementById('tierUserEmail').value = email;
+    document.getElementById('tierMemberEmail').textContent = email;
+    document.getElementById('tierSelect').value = currentTier;
+    document.getElementById('tierDiscount').value = currentDiscount;
+    const el = document.getElementById('tierModal');
+    if (window.bootstrap && bootstrap.Modal) {
+      tierModalInstance = new bootstrap.Modal(el);
+      tierModalInstance.show();
     } else {
-      if (typeof showToast === 'function') showToast(data.error?.message || 'Failed to update tier', 'error');
+      el.style.display = 'block';
     }
-  } catch (err) {
-    if (typeof showToast === 'function') showToast('Network error updating tier', 'error');
   }
-});
 
-document.getElementById('adjustPointsForm')?.addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const email = document.getElementById('adjustUserEmail').value;
-  const delta = parseInt(document.getElementById('pointsDelta').value);
-  const reason = document.getElementById('adjustReason').value;
-
-  try {
-    const res = await fetch('/api/crm/loyalty/adjust', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ user_email: email, points_delta: delta, reason: reason })
-    });
-    const data = await res.json();
-    if (res.ok && data.success) {
-      if (typeof showToast === 'function') showToast(data.data?.message || 'Points adjusted!', 'success');
-      setTimeout(() => location.reload(), 800);
+  function openAdjustPointsModal(email, currentPoints) {
+    document.getElementById('adjustUserEmail').value = email;
+    document.getElementById('adjustMemberEmail').textContent = `${email} (Current: ${currentPoints} pts)`;
+    document.getElementById('pointsDelta').value = '';
+    document.getElementById('adjustReason').value = '';
+    const el = document.getElementById('adjustPointsModal');
+    if (window.bootstrap && bootstrap.Modal) {
+      adjustModalInstance = new bootstrap.Modal(el);
+      adjustModalInstance.show();
     } else {
-      if (typeof showToast === 'function') showToast(data.error?.message || 'Failed to adjust points', 'error');
+      el.style.display = 'block';
     }
-  } catch (err) {
-    if (typeof showToast === 'function') showToast('Network error adjusting points', 'error');
   }
-});
+
+  document.getElementById('tierForm')?.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const email = document.getElementById('tierUserEmail').value;
+    const tier = document.getElementById('tierSelect').value;
+    const discount = parseInt(document.getElementById('tierDiscount').value);
+
+    try {
+      const res = await fetch('/api/crm/memberships/tier', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_email: email, tier: tier, discount_pct: discount })
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        if (typeof showToast === 'function') showToast(data.data?.message || 'Tier updated!', 'success');
+        setTimeout(() => location.reload(), 800);
+      } else {
+        if (typeof showToast === 'function') showToast(data.error?.message || 'Failed to update tier', 'error');
+      }
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('Network error updating tier', 'error');
+    }
+  });
+
+  document.getElementById('adjustPointsForm')?.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const email = document.getElementById('adjustUserEmail').value;
+    const delta = parseInt(document.getElementById('pointsDelta').value);
+    const reason = document.getElementById('adjustReason').value;
+
+    try {
+      const res = await fetch('/api/crm/loyalty/adjust', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_email: email, points_delta: delta, reason: reason })
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        if (typeof showToast === 'function') showToast(data.data?.message || 'Points adjusted!', 'success');
+        setTimeout(() => location.reload(), 800);
+      } else {
+        if (typeof showToast === 'function') showToast(data.error?.message || 'Failed to adjust points', 'error');
+      }
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('Network error adjusting points', 'error');
+    }
+  });
 </script>
 {% endblock %}

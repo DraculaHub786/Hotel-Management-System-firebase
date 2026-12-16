@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#29201B"/>
+      <stop offset="1" stop-color="#1B1410"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.45">
+      <stop offset="0" stop-color="#4DB3A9" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4DB3A9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="300" cy="180" r="180" fill="url(#glow)"/>
+  <circle cx="300" cy="176" r="78" stroke="#4DB3A9" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="300" cy="176" r="54" stroke="#E0C39A" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <path d="M278 148v58M270 148v24c0 6 4 10 8 10s8-4 8-10v-24M326 148v58M326 148c8 0 12 10 12 22h-12" stroke="#F1E8D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="294" text-anchor="middle" fill="#D5C8B8" font-family="Inter,system-ui,sans-serif" font-size="14" letter-spacing="2">NUR-E-HAYA DINING</text>
+</svg>

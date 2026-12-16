@@ -56,7 +56,8 @@
               </tr>
               {% else %}
               <tr>
-                <td colspan="6" class="text-center text-secondary py-4">No unassigned requests pending. All tasks assigned to active staff.</td>
+                <td colspan="6" class="text-center text-secondary py-4">No unassigned requests pending. All tasks
+                  assigned to active staff.</td>
               </tr>
               {% endfor %}
             </tbody>
@@ -68,21 +69,21 @@
 </div>
 
 <script>
-async function assignTask(taskId) {
-  const selectElem = document.getElementById(`assign_select_${taskId}`);
-  const staffEmail = selectElem ? selectElem.value : 'cleaning@nur-e-haya.com';
+  async function assignTask(taskId) {
+    const selectElem = document.getElementById(`assign_select_${taskId}`);
+    const staffEmail = selectElem ? selectElem.value : 'cleaning@nur-e-haya.com';
 
-  const res = await window.api('/manager/tasks/assign', {
-    method: 'POST',
-    body: { task_id: taskId, staff_email: staffEmail }
-  });
+    const res = await window.api('/manager/tasks/assign', {
+      method: 'POST',
+      body: { task_id: taskId, staff_email: staffEmail }
+    });
 
-  if (res.ok) {
-    window.showToast(`Task assigned to ${staffEmail}!`, 'success');
-    setTimeout(() => location.reload(), 1000);
-  } else {
-    window.showToast(res.message || 'Assignment failed', 'error');
+    if (res.ok) {
+      window.showToast(`Task assigned to ${staffEmail}!`, 'success');
+      setTimeout(() => location.reload(), 1000);
+    } else {
+      window.showToast(res.message || 'Assignment failed', 'error');
+    }
   }
-}
 </script>
 {% endblock %}

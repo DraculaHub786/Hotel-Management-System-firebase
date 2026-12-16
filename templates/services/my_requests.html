@@ -57,13 +57,13 @@
 </div>
 
 <script>
-// Start 3-second live polling per master_plan.md Phase 5.
-// Wrapped in DOMContentLoaded: main.js (which defines startPolling) loads after this inline script.
-document.addEventListener('DOMContentLoaded', () => {
-const poller = window.startPolling('/api/service-requests', (data) => {
-  if (Array.isArray(data) && data.length > 0) {
-    const tbody = document.getElementById('requestsTable');
-    tbody.innerHTML = data.map(r => `
+  // Start 3-second live polling per master_plan.md Phase 5.
+  // Wrapped in DOMContentLoaded: main.js (which defines startPolling) loads after this inline script.
+  document.addEventListener('DOMContentLoaded', () => {
+    const poller = window.startPolling('/api/service-requests', (data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const tbody = document.getElementById('requestsTable');
+        tbody.innerHTML = data.map(r => `
       <tr>
         <td class="fw-bold">${r.request_no || 'REQ'}</td>
         <td class="fw-semibold text-capitalize">${r.service_type || 'Service'}</td>
@@ -73,9 +73,9 @@ const poller = window.startPolling('/api/service-requests', (data) => {
         <td><span class="badge-pill status-${r.status || 'pending'}">${r.status || 'pending'}</span></td>
       </tr>
     `).join('');
-  }
-}, 3000);
-window.addEventListener('pagehide', () => { if (poller && poller.stop) poller.stop(); });
-});
+      }
+    }, 3000);
+    window.addEventListener('pagehide', () => { if (poller && poller.stop) poller.stop(); });
+  });
 </script>
 {% endblock %}

@@ -2,31 +2,6 @@
 
 {% block title %}Laundry Operations — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block extra_css %}
-<style>
-.kanban-col {
-    min-height: 480px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.laundry-card {
-    background: color-mix(in srgb, var(--surface) 85%, transparent);
-    border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
-    border-radius: 10px;
-    padding: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s ease;
-    cursor: grab;
-}
-.laundry-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-color);
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
-}
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / F.1 -->
@@ -209,9 +184,105 @@
     </div>
 </div>
 
+<style>
+    .kanban-col {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
 
+    .laundry-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+        cursor: grab;
+    }
 
-{% endblock %}
+    .laundry-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+</style>
+
+<style>
+    .kanban-col {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .laundry-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+        cursor: grab;
+    }
+
+    .laundry-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+</style>
+
+<style>
+    .kanban-col {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .laundry-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+        cursor: grab;
+    }
+
+    .laundry-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+</style>
+
+<style>
+    .kanban-col {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .laundry-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+        cursor: grab;
+    }
+
+    .laundry-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+</style>
 
 {% block extra_js %}
 <script>
@@ -476,4 +547,6 @@
 
     document.addEventListener('DOMContentLoaded', loadLaundryTasks);
 </script>
+{% endblock %}
+{% endblock %}
 {% endblock %}

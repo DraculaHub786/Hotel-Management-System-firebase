@@ -25,11 +25,13 @@
             <span class="badge-pill status-{{ r.status }} mb-3 d-inline-block">{{ r.status }}</span>
             <div class="pt-2 border-top">
               {% if r.status == 'cleaning' %}
-              <button class="btn-nh btn-nh-success btn-nh-sm w-100" onclick="markRoomClean('{{ r.id }}', '{{ r.number }}')">
+              <button class="btn-nh btn-nh-success btn-nh-sm w-100"
+                onclick="markRoomClean('{{ r.id }}', '{{ r.number }}')">
                 <i class="fas fa-check me-1"></i> Mark Clean
               </button>
               {% else %}
-              <button class="btn-nh btn-nh-outline btn-nh-sm w-100" onclick="markRoomCleaning('{{ r.id }}', '{{ r.number }}')">
+              <button class="btn-nh btn-nh-outline btn-nh-sm w-100"
+                onclick="markRoomCleaning('{{ r.id }}', '{{ r.number }}')">
                 Inspect
               </button>
               {% endif %}
@@ -43,15 +45,15 @@
 </div>
 
 <script>
-async function markRoomClean(id, number) {
-  const res = await window.api('/api/front-desk/mark-clean', {
-    method: 'POST',
-    body: { room_id: id }
-  });
-  if (res.ok) {
-    window.showToast(`Room ${number} verified and released as Available!`, 'success');
-    setTimeout(() => location.reload(), 1000);
+  async function markRoomClean(id, number) {
+    const res = await window.api('/api/front-desk/mark-clean', {
+      method: 'POST',
+      body: { room_id: id }
+    });
+    if (res.ok) {
+      window.showToast(`Room ${number} verified and released as Available!`, 'success');
+      setTimeout(() => location.reload(), 1000);
+    }
   }
-}
 </script>
 {% endblock %}

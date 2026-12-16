@@ -2,27 +2,6 @@
 
 {% block title %}Room Service Orders — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block extra_css %}
-<style>
-.order-card {
-    background: color-mix(in srgb, var(--surface) 75%, transparent);
-    border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    transition: all 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-.order-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
-}
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / G.1 -->
@@ -70,9 +49,85 @@
     <div class="row g-3 mt-1" id="ordersGrid"></div>
 </div>
 
+<style>
+    .order-card {
+        background: color-mix(in srgb, var(--surface) 75%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
 
+    .order-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+</style>
 
-{% endblock %}
+<style>
+    .order-card {
+        background: color-mix(in srgb, var(--surface) 75%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .order-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+</style>
+
+<style>
+    .order-card {
+        background: color-mix(in srgb, var(--surface) 75%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .order-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+</style>
+
+<style>
+    .order-card {
+        background: color-mix(in srgb, var(--surface) 75%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .order-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+</style>
 
 {% block extra_js %}
 <script>
@@ -193,8 +248,8 @@
 
             const itemsListHtml = (order.items || []).map(i => `
             <div class="d-flex justify-content-between align-items-center py-1" style="font-size: 13px; color: var(--text-primary);">
-                <span>${i.qty ?? i.quantity ?? 1}x ${i.name}</span>
-                <span class="fw-bold">₹${(i.price || 0) * (i.qty ?? i.quantity ?? 1)}</span>
+                <span>${i.qty}x ${i.name}</span>
+                <span class="fw-bold">₹${(i.price || 0) * (i.qty || 1)}</span>
             </div>
         `).join('');
 
@@ -288,4 +343,6 @@
 
     document.addEventListener('DOMContentLoaded', fetchOrders);
 </script>
+{% endblock %}
+{% endblock %}
 {% endblock %}

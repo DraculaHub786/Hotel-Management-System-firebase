@@ -4,33 +4,54 @@
 
 {% block content %}
 {% call head('Overview', 'Front office, housekeeping, kitchen and finance at a glance.') %}
-  <a href="/manager/reports?format=csv" class="btn btn-primary"><i class="fas fa-file-csv"></i> Export daily CSV</a>
+<a href="/manager/reports?format=csv" class="btn btn-primary"><i class="fas fa-file-csv"></i> Export daily CSV</a>
 {% endcall %}
 
 {{ strip([
-  ('Occupancy', stats.occupancy_pct ~ '%', 'Live room load', 'up'),
-  ("Today's revenue", '₹' ~ (stats.today_revenue|inr), 'Daily ledger', 'up'),
-  ('Housekeeping queue', stats.active_hsk_tasks, 'Active turnovers', ''),
-  ('Open work orders', stats.active_maint_tasks, 'Under repair', 'dn')
+('Occupancy', stats.occupancy_pct ~ '%', 'Live room load', 'up'),
+("Today's revenue", '₹' ~ stats.today_revenue, 'Daily ledger', 'up'),
+('Housekeeping queue', stats.active_hsk_tasks, 'Active turnovers', ''),
+('Open work orders', stats.active_maint_tasks, 'Under repair', 'dn')
 ]) }}
 
 <div class="row g-4 mb-4">
-  <div class="col-lg-8"><div class="q-card h-100">
-    <div class="d-flex justify-content-between align-items-center mb-2"><h3 class="m-0" style="font-size:17px">Needs attention</h3><a href="/manager/tasks/assign" class="btn btn-sm">Assign tasks</a></div>
-    <div class="q-links">
-      {{ row_link('/staff/housekeeping','fa-bed','Rooms in turnover cleaning','', pill(stats.cleaning_rooms ~ (' room' if stats.cleaning_rooms == 1 else ' rooms'),'warn')) }}
-      {{ row_link('/staff/maintenance','fa-screwdriver-wrench','Maintenance tickets under repair','', pill(stats.active_maint_tasks ~ ' open','bad')) }}
-      {{ row_link('/accounts/qr-verify','fa-qrcode','Unreconciled QR payments','', pill(stats.pending_payments ~ ' pending','')) }}
+  <div class="col-lg-8">
+    <div class="q-card h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h3 class="m-0" style="font-size:17px">Needs attention</h3><a href="/manager/tasks/assign"
+          class="btn btn-sm">Assign tasks</a>
+      </div>
+      <div class="q-links">
+        {{ row_link('/staff/housekeeping','fa-bed','Rooms in turnover cleaning','', pill(stats.cleaning_rooms ~ '
+        rooms','warn')) }}
+        {{ row_link('/staff/maintenance','fa-screwdriver-wrench','Maintenance tickets under repair','',
+        pill(stats.active_maint_tasks ~ ' open','bad')) }}
+        {{ row_link('/accounts/qr-verify','fa-qrcode','Unreconciled QR payments','', pill(stats.pending_payments ~ '
+        pending','')) }}
+      </div>
     </div>
-  </div></div>
-  <div class="col-lg-4"><div class="q-card h-100 text-center">
-    <h3 class="text-start" style="font-size:17px;margin-bottom:14px">Occupancy</h3>
-    {% set pct = (stats.occupancy_pct or 0)|float %}{% set c = 2 * 3.14159 * 62 %}
-    <div style="position:relative;width:170px;height:170px;margin:0 auto 6px">
-      <svg width="170" height="170" style="transform:rotate(-90deg)" role="img" aria-label="Occupancy {{ pct }} percent"><circle cx="85" cy="85" r="62" fill="none" stroke="var(--surface-3)" stroke-width="12"/><circle cx="85" cy="85" r="62" fill="none" stroke="var(--teal)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ (c * pct / 100)|round(1) }} {{ c|round(1) }}"/></svg>
-      <div style="position:absolute;inset:0;display:grid;place-items:center"><div><div class="num" style="font-size:30px;font-weight:600;letter-spacing:-.03em">{{ stats.occupancy_pct }}%</div><div class="small text-secondary">occupied</div></div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="q-card h-100 text-center">
+      <h3 class="text-start" style="font-size:17px;margin-bottom:14px">Occupancy</h3>
+      {% set pct = (stats.occupancy_pct or 0)|float %}{% set c = 2 * 3.14159 * 62 %}
+      <div style="position:relative;width:170px;height:170px;margin:0 auto 6px">
+        <svg width="170" height="170" style="transform:rotate(-90deg)" role="img"
+          aria-label="Occupancy {{ pct }} percent">
+          <circle cx="85" cy="85" r="62" fill="none" stroke="var(--surface-3)" stroke-width="12" />
+          <circle cx="85" cy="85" r="62" fill="none" stroke="var(--teal)" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="{{ (c * pct / 100)|round(1) }} {{ c|round(1) }}" />
+        </svg>
+        <div style="position:absolute;inset:0;display:grid;place-items:center">
+          <div>
+            <div class="num" style="font-size:30px;font-weight:600;letter-spacing:-.03em">{{ stats.occupancy_pct }}%
+            </div>
+            <div class="small text-secondary">occupied</div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div></div>
+  </div>
 </div>
 <div class="q-card">
   <h3 style="font-size:17px;margin-bottom:8px">Quick actions</h3>

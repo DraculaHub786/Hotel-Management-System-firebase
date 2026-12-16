@@ -12,7 +12,8 @@
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">Tax, GST & Dynamic Rate Configuration (SCR-58)</h1>
-          <p class="text-secondary small mb-0">Configure applicable GST brackets, service charges, luxury cess, and member discounts.</p>
+          <p class="text-secondary small mb-0">Configure applicable GST brackets, service charges, luxury cess, and
+            member discounts.</p>
         </div>
       </div>
 
@@ -52,21 +53,21 @@
 </div>
 
 <script>
-document.getElementById('taxConfigForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const roomTax = document.getElementById('roomTax').value;
-  const fnbTax = document.getElementById('fnbTax').value;
-  const memberDiscount = document.getElementById('memberDiscount').value;
+  document.getElementById('taxConfigForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const roomTax = document.getElementById('roomTax').value;
+    const fnbTax = document.getElementById('fnbTax').value;
+    const memberDiscount = document.getElementById('memberDiscount').value;
 
-  const res = await window.api('/accounts/taxes', {
-    method: 'POST',
-    body: { room_tax: roomTax, fnb_tax: fnbTax, member_discount: memberDiscount }
+    const res = await window.api('/accounts/taxes', {
+      method: 'POST',
+      body: { room_tax: roomTax, fnb_tax: fnbTax, member_discount: memberDiscount }
+    });
+    if (res.ok) {
+      window.showToast('Tax & Rate settings updated successfully!', 'success');
+    } else {
+      window.showToast('Failed to save settings', 'error');
+    }
   });
-  if (res.ok) {
-    window.showToast('Tax & Rate settings updated successfully!', 'success');
-  } else {
-    window.showToast('Failed to save settings', 'error');
-  }
-});
 </script>
 {% endblock %}

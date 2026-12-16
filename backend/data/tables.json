@@ -1,0 +1,163 @@
+[
+  {
+    "table_no": "T-01",
+    "zone": "Grand Dining Hall",
+    "capacity": 2,
+    "status": "available"
+  },
+  {
+    "table_no": "T-02",
+    "zone": "Grand Dining Hall",
+    "capacity": 2,
+    "status": "occupied",
+    "guest_name": "Dr. Aris Thorne",
+    "order_id": "ORD-5501"
+  },
+  {
+    "table_no": "T-03",
+    "zone": "Grand Dining Hall",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-04",
+    "zone": "Grand Dining Hall",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-05",
+    "zone": "Grand Dining Hall",
+    "capacity": 6,
+    "status": "busing"
+  },
+  {
+    "table_no": "T-06",
+    "zone": "Grand Dining Hall",
+    "capacity": 6,
+    "status": "available"
+  },
+  {
+    "table_no": "T-07",
+    "zone": "Grand Dining Hall",
+    "capacity": 8,
+    "status": "available"
+  },
+  {
+    "table_no": "T-08",
+    "zone": "Grand Dining Hall",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-09",
+    "zone": "Grand Dining Hall",
+    "capacity": 2,
+    "status": "available"
+  },
+  {
+    "table_no": "T-10",
+    "zone": "Grand Dining Hall",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-11",
+    "zone": "Rooftop Terrace",
+    "capacity": 2,
+    "status": "available"
+  },
+  {
+    "table_no": "T-12",
+    "zone": "Rooftop Terrace",
+    "capacity": 2,
+    "status": "available"
+  },
+  {
+    "table_no": "T-13",
+    "zone": "Rooftop Terrace",
+    "capacity": 4,
+    "status": "occupied",
+    "guest_name": "Lord Sterling",
+    "order_id": "ORD-5502"
+  },
+  {
+    "table_no": "T-14",
+    "zone": "Rooftop Terrace",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-15",
+    "zone": "Rooftop Terrace",
+    "capacity": 6,
+    "status": "available"
+  },
+  {
+    "table_no": "T-16",
+    "zone": "Rooftop Terrace",
+    "capacity": 6,
+    "status": "available"
+  },
+  {
+    "table_no": "T-17",
+    "zone": "Rooftop Terrace",
+    "capacity": 2,
+    "status": "available"
+  },
+  {
+    "table_no": "T-18",
+    "zone": "Rooftop Terrace",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-19",
+    "zone": "Poolside Verandah",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-20",
+    "zone": "Poolside Verandah",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-21",
+    "zone": "Poolside Verandah",
+    "capacity": 2,
+    "status": "busing"
+  },
+  {
+    "table_no": "T-22",
+    "zone": "Poolside Verandah",
+    "capacity": 6,
+    "status": "available"
+  },
+  {
+    "table_no": "T-23",
+    "zone": "Poolside Verandah",
+    "capacity": 4,
+    "status": "available"
+  },
+  {
+    "table_no": "T-24",
+    "zone": "Poolside Verandah",
+    "capacity": 2,
+    "status": "available"
+  },
+  {
+    "table_no": "P-01",
+    "zone": "Private Dining Salon",
+    "capacity": 12,
+    "status": "available"
+  },
+  {
+    "table_no": "P-02",
+    "zone": "Private Dining Salon",
+    "capacity": 16,
+    "status": "reserved",
+    "guest_name": "Ambassador VIP Gala"
+  }
+]

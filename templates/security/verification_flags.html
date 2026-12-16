@@ -2,35 +2,6 @@
 
 {% block title %}Check-in Verification Flags — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block extra_css %}
-<style>
-.flag-card {
-        background: color-mix(in srgb, var(--surface) 85%, transparent);
-        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
-        border-radius: 12px;
-        padding: 18px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        transition: all 0.2s;
-    }
-
-    .flag-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--primary-color);
-    }
-
-    .flag-card.sev-high {
-        border-left: 4px solid var(--danger-color, var(--bad));
-    }
-
-    .flag-card.sev-warning {
-        border-left: 4px solid var(--warning-color, var(--warn));
-    }
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="screen-shell" style="max-width: 1200px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / I.4 -->
@@ -59,9 +30,113 @@
     <div class="row g-3 mt-1" id="flagsContainer"></div>
 </div>
 
+<style>
+    .flag-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.2s;
+    }
 
+    .flag-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+    }
 
-{% endblock %}
+    .flag-card.sev-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .flag-card.sev-warning {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+</style>
+
+<style>
+    .flag-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.2s;
+    }
+
+    .flag-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+    }
+
+    .flag-card.sev-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .flag-card.sev-warning {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+</style>
+
+<style>
+    .flag-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.2s;
+    }
+
+    .flag-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+    }
+
+    .flag-card.sev-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .flag-card.sev-warning {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+</style>
+
+<style>
+    .flag-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.2s;
+    }
+
+    .flag-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+    }
+
+    .flag-card.sev-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .flag-card.sev-warning {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+</style>
 
 {% block extra_js %}
 <script>
@@ -146,4 +221,6 @@
 
     document.addEventListener('DOMContentLoaded', loadFlags);
 </script>
+{% endblock %}
+{% endblock %}
 {% endblock %}

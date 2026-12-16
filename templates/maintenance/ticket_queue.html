@@ -2,36 +2,6 @@
 
 {% block title %}Maintenance Ticket Queue — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block extra_css %}
-<style>
-.ticket-card {
-    background: color-mix(in srgb, var(--surface) 80%, transparent);
-    border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    transition: all 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-.ticket-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
-}
-.ticket-card.prio-high {
-    border-left: 4px solid var(--danger-color, var(--bad));
-}
-.ticket-card.prio-medium {
-    border-left: 4px solid var(--warning-color, var(--warn));
-}
-.ticket-card.prio-low {
-    border-left: 4px solid var(--secondary-color, var(--clay));
-}
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / J.1 -->
@@ -87,9 +57,133 @@
     <div class="row g-3 mt-1" id="ticketsGrid"></div>
 </div>
 
+<style>
+    .ticket-card {
+        background: color-mix(in srgb, var(--surface) 80%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
 
+    .ticket-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
 
-{% endblock %}
+    .ticket-card.prio-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .ticket-card.prio-medium {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+
+    .ticket-card.prio-low {
+        border-left: 4px solid var(--secondary-color, var(--clay));
+    }
+</style>
+
+<style>
+    .ticket-card {
+        background: color-mix(in srgb, var(--surface) 80%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .ticket-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+
+    .ticket-card.prio-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .ticket-card.prio-medium {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+
+    .ticket-card.prio-low {
+        border-left: 4px solid var(--secondary-color, var(--clay));
+    }
+</style>
+
+<style>
+    .ticket-card {
+        background: color-mix(in srgb, var(--surface) 80%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .ticket-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+
+    .ticket-card.prio-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .ticket-card.prio-medium {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+
+    .ticket-card.prio-low {
+        border-left: 4px solid var(--secondary-color, var(--clay));
+    }
+</style>
+
+<style>
+    .ticket-card {
+        background: color-mix(in srgb, var(--surface) 80%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .ticket-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+
+    .ticket-card.prio-high {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .ticket-card.prio-medium {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+
+    .ticket-card.prio-low {
+        border-left: 4px solid var(--secondary-color, var(--clay));
+    }
+</style>
 
 {% block extra_js %}
 <script>
@@ -233,4 +327,6 @@
 
     document.addEventListener('DOMContentLoaded', loadTickets);
 </script>
+{% endblock %}
+{% endblock %}
 {% endblock %}

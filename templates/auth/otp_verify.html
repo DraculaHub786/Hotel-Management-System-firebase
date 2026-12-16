@@ -14,10 +14,10 @@
     <form id="otpForm">
       <input type="hidden" id="otpEmail" value="{{ request.args.get('email', '') }}">
       <input type="hidden" id="otpPurpose" value="{{ request.args.get('purpose', 'register') }}">
-      
+
       <div class="mb-4">
-        <input type="text" id="otpCode" class="form-control text-center fw-bold fs-3" 
-               maxlength="6" placeholder="••••••" style="letter-spacing: 8px; height: 56px; border-radius: var(--radius-md);" required>
+        <input type="text" id="otpCode" class="form-control text-center fw-bold fs-3" maxlength="6" placeholder="••••••"
+          style="letter-spacing: 8px; height: 56px; border-radius: var(--radius-md);" required>
       </div>
 
       <button type="submit" class="btn-nh btn-nh-primary w-100 mb-3" id="verifyBtn">
@@ -35,42 +35,42 @@
 </div>
 
 <script>
-document.getElementById('otpForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const email = document.getElementById('otpEmail').value;
-  const otp = document.getElementById('otpCode').value.trim();
-  const purpose = document.getElementById('otpPurpose').value;
+  document.getElementById('otpForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('otpEmail').value;
+    const otp = document.getElementById('otpCode').value.trim();
+    const purpose = document.getElementById('otpPurpose').value;
 
-  const res = await window.api('/api/auth/verify-otp', {
-    method: 'POST',
-    body: { email, otp, purpose }
-  });
+    const res = await window.api('/api/auth/verify-otp', {
+      method: 'POST',
+      body: { email, otp, purpose }
+    });
 
-  if (res.ok) {
-    window.showToast('OTP verified successfully!', 'success');
-    setTimeout(() => {
-      window.location.href = '/dashboard';
-    }, 1000);
-  } else {
-    window.showToast(res.message || 'Verification failed', 'error');
-  }
-});
-
-document.getElementById('resendBtn').addEventListener('click', async () => {
-  const email = document.getElementById('otpEmail').value;
-  const purpose = document.getElementById('otpPurpose').value;
-  const res = await window.api('/api/auth/resend-otp', {
-    method: 'POST',
-    body: { email, purpose }
-  });
-  if (res.ok) {
-    window.showToast('A new OTP has been sent.', 'info');
-    if (res.data && res.data.dev_otp) {
-      console.log('Dev OTP:', res.data.dev_otp);
+    if (res.ok) {
+      window.showToast('OTP verified successfully!', 'success');
+      setTimeout(() => {
+        window.location.href = '/dashboard';
+      }, 1000);
+    } else {
+      window.showToast(res.message || 'Verification failed', 'error');
     }
-  } else {
-    window.showToast(res.message || 'Failed to resend', 'error');
-  }
-});
+  });
+
+  document.getElementById('resendBtn').addEventListener('click', async () => {
+    const email = document.getElementById('otpEmail').value;
+    const purpose = document.getElementById('otpPurpose').value;
+    const res = await window.api('/api/auth/resend-otp', {
+      method: 'POST',
+      body: { email, purpose }
+    });
+    if (res.ok) {
+      window.showToast('A new OTP has been sent.', 'info');
+      if (res.data && res.data.dev_otp) {
+        console.log('Dev OTP:', res.data.dev_otp);
+      }
+    } else {
+      window.showToast(res.message || 'Failed to resend', 'error');
+    }
+  });
 </script>
 {% endblock %}

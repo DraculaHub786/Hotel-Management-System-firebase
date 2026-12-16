@@ -2,60 +2,6 @@
 
 {% block title %}Housekeeping Task Board — Nur-e-Haya Luxury Hotel{% endblock %}
 
-{% block extra_css %}
-<style>
-.kanban-column {
-        min-height: 480px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .hk-card {
-        background: color-mix(in srgb, var(--surface) 85%, transparent);
-        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
-        border-radius: 10px;
-        padding: 14px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        transition: all 0.2s ease;
-        cursor: grab;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .hk-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--primary-color);
-        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
-    }
-
-    .hk-card.vip {
-        border-left: 4px solid var(--danger-color, var(--bad));
-    }
-
-    .hk-card.guest-waiting {
-        border-left: 4px solid var(--warning-color, var(--warn));
-    }
-
-    .hk-card.standard {
-        border-left: 4px solid var(--secondary-color, var(--clay));
-    }
-
-    .avatar-hk {
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-        color: var(--surface);
-        font-weight: bold;
-        font-size: 11px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="screen-shell" style="max-width: 1400px; margin: 0 auto; padding-top: 20px;">
     <!-- Topbar per Section A.2 / E.2 -->
@@ -175,7 +121,160 @@
     </div>
 </div>
 
+<style>
+    .kanban-column {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
 
+    .hk-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+        cursor: grab;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hk-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+
+    .hk-card.vip {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .hk-card.guest-waiting {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+
+    .hk-card.standard {
+        border-left: 4px solid var(--secondary-color, var(--clay));
+    }
+
+    .avatar-hk {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: var(--surface);
+        font-weight: bold;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+<style>
+    .kanban-column {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hk-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+        cursor: grab;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hk-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+
+    .hk-card.vip {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .hk-card.guest-waiting {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+
+    .hk-card.standard {
+        border-left: 4px solid var(--secondary-color, var(--clay));
+    }
+
+    .avatar-hk {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: var(--surface);
+        font-weight: bold;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+<style>
+    .kanban-column {
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hk-card {
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+        border-radius: 10px;
+        padding: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+        cursor: grab;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hk-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+    }
+
+    .hk-card.vip {
+        border-left: 4px solid var(--danger-color, var(--bad));
+    }
+
+    .hk-card.guest-waiting {
+        border-left: 4px solid var(--warning-color, var(--warn));
+    }
+
+    .hk-card.standard {
+        border-left: 4px solid var(--secondary-color, var(--clay));
+    }
+
+    .avatar-hk {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: var(--surface);
+        font-weight: bold;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
 {% endblock %}
 
 {% block extra_js %}

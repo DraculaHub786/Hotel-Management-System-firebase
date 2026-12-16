@@ -12,7 +12,8 @@
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">VIP Concierge Services Request (SCR-48)</h1>
-          <p class="text-secondary small mb-0">Wake-up calls, airport transfers, luxury chauffeur, bespoke city tours, or on-call medical care.</p>
+          <p class="text-secondary small mb-0">Wake-up calls, airport transfers, luxury chauffeur, bespoke city tours,
+            or on-call medical care.</p>
         </div>
       </div>
 
@@ -45,7 +46,8 @@
 
               <div class="mb-4">
                 <label class="form-label small fw-semibold">Specific Requirements / Flight Info</label>
-                <textarea id="cDetails" class="form-control" rows="3" placeholder="Flight details, passenger count, luggage count, or medical symptoms..."></textarea>
+                <textarea id="cDetails" class="form-control" rows="3"
+                  placeholder="Flight details, passenger count, luggage count, or medical symptoms..."></textarea>
               </div>
 
               <button type="submit" class="btn-nh btn-nh-primary w-100">
@@ -60,26 +62,26 @@
 </div>
 
 <script>
-document.getElementById('conciergeForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const room_number = document.getElementById('cRoom').value;
-  const type = document.getElementById('cType').value;
-  const scheduled_time = document.getElementById('cTime').value;
-  const details = document.getElementById('cDetails').value;
+  document.getElementById('conciergeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const room_number = document.getElementById('cRoom').value;
+    const type = document.getElementById('cType').value;
+    const scheduled_time = document.getElementById('cTime').value;
+    const details = document.getElementById('cDetails').value;
 
-  const res = await window.api('/concierge/request', {
-    method: 'POST',
-    body: { room_number, type, scheduled_time, details }
+    const res = await window.api('/concierge/request', {
+      method: 'POST',
+      body: { room_number, type, scheduled_time, details }
+    });
+
+    if (res.ok) {
+      window.showToast('Concierge desk received your request!', 'success');
+      setTimeout(() => {
+        window.location.href = '/dashboard';
+      }, 1200);
+    } else {
+      window.showToast(res.message || 'Request failed', 'error');
+    }
   });
-
-  if (res.ok) {
-    window.showToast('Concierge desk received your request!', 'success');
-    setTimeout(() => {
-      window.location.href = '/dashboard';
-    }, 1200);
-  } else {
-    window.showToast(res.message || 'Request failed', 'error');
-  }
-});
 </script>
 {% endblock %}

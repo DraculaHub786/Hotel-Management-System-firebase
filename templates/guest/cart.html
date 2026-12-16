@@ -5,7 +5,8 @@
 {% block content %}
 <div class="container py-4" style="max-width: 1280px;">
     <div class="screen-topbar d-flex justify-content-between align-items-center mb-4">
-        <div class="topbar-title d-flex align-items-center gap-2" style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--text);">
+        <div class="topbar-title d-flex align-items-center gap-2"
+            style="font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--text);">
             <i class="fas fa-shopping-cart text-warning"></i> Your Reservation Cart
         </div>
         <div class="topbar-actions d-flex gap-2">
@@ -27,44 +28,44 @@
 
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const area = document.getElementById('cartContentArea');
+    document.addEventListener('DOMContentLoaded', () => {
+        const area = document.getElementById('cartContentArea');
 
-    function renderCart() {
-        const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
 
-        if (!cart || cart.length === 0) {
-            // Section C.3 Empty state: "Your cart is empty" + "Browse rooms" button
-            AppStates.renderEmpty(area, {
-                icon: 'fa-shopping-cart',
-                title: 'Your cart is empty',
-                message: 'You have not added any rooms, facility slots, or dining items yet.',
-                actionText: 'Browse rooms',
-                onAction: () => { window.location.href = '/rooms'; }
-            });
-            return;
-        }
-
-        let subtotal = 0;
-        const rowsHtml = cart.map((item, idx) => {
-            const qty = item.qty || 1;
-            const lineTotal = (item.unit_price || 0) * qty;
-            subtotal += lineTotal;
-
-            let details = '';
-            let typeBadge = '';
-            if (item.type === 'room') {
-                typeBadge = '<span style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Room</span>';
-                details = `Dates: ${item.check_in || 'N/A'} to ${item.check_out || 'N/A'}`;
-            } else if (item.type === 'facility') {
-                typeBadge = '<span style="background: color-mix(in srgb, var(--clay) 18%, transparent); color: var(--clay); border: 1px solid color-mix(in srgb, var(--clay) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Facility</span>';
-                details = `Date: ${item.date || 'Today'} | Slot: ${item.slot || 'Standard'}`;
-            } else if (item.type === 'menu') {
-                typeBadge = '<span style="background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Dining</span>';
-                details = `Qty: ${qty}`;
+            if (!cart || cart.length === 0) {
+                // Section C.3 Empty state: "Your cart is empty" + "Browse rooms" button
+                AppStates.renderEmpty(area, {
+                    icon: 'fa-shopping-cart',
+                    title: 'Your cart is empty',
+                    message: 'You have not added any rooms, facility slots, or dining items yet.',
+                    actionText: 'Browse rooms',
+                    onAction: () => { window.location.href = '/rooms'; }
+                });
+                return;
             }
 
-            return `
+            let subtotal = 0;
+            const rowsHtml = cart.map((item, idx) => {
+                const qty = item.qty || 1;
+                const lineTotal = (item.unit_price || 0) * qty;
+                subtotal += lineTotal;
+
+                let details = '';
+                let typeBadge = '';
+                if (item.type === 'room') {
+                    typeBadge = '<span style="background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--primary-color); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Room</span>';
+                    details = `Dates: ${item.check_in || 'N/A'} to ${item.check_out || 'N/A'}`;
+                } else if (item.type === 'facility') {
+                    typeBadge = '<span style="background: color-mix(in srgb, var(--clay) 18%, transparent); color: var(--clay); border: 1px solid color-mix(in srgb, var(--clay) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Facility</span>';
+                    details = `Date: ${item.date || 'Today'} | Slot: ${item.slot || 'Standard'}`;
+                } else if (item.type === 'menu') {
+                    typeBadge = '<span style="background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">Dining</span>';
+                    details = `Qty: ${qty}`;
+                }
+
+                return `
                 <tr>
                     <td style="padding: 16px 20px;">
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -95,13 +96,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     </td>
                 </tr>
             `;
-        }).join('');
+            }).join('');
 
-        const estTax = Math.round(subtotal * 0.05);
-        const estService = Math.round(subtotal * 0.025);
-        const estTotal = subtotal + estTax + estService;
+            const estTax = Math.round(subtotal * 0.05);
+            const estService = Math.round(subtotal * 0.025);
+            const estTotal = subtotal + estTax + estService;
 
-        area.innerHTML = `
+            area.innerHTML = `
             <div style="display: grid; grid-template-columns: 1fr 360px; gap: 28px;" class="cart-layout-grid">
                 <div class="screen-content nh-card" style="background: var(--card-gradient); border: 1px solid var(--border); border-top: 1px solid var(--border-strong); border-radius: 18px; box-shadow: var(--card-shadow); overflow: hidden;">
                     <table class="app-table w-100" style="margin: 0;">
@@ -148,26 +149,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `;
-    }
-
-    window.adjustCartQty = (idx, delta) => {
-        const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
-        if (cart[idx]) {
-            cart[idx].qty = Math.max(1, (cart[idx].qty || 1) + delta);
-            localStorage.setItem('nurehaya_cart', JSON.stringify(cart));
-            renderCart();
         }
-    };
 
-    window.removeFromCart = (idx) => {
-        const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
-        cart.splice(idx, 1);
-        localStorage.setItem('nurehaya_cart', JSON.stringify(cart));
-        Toast.info('Item removed from cart');
+        window.adjustCartQty = (idx, delta) => {
+            const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
+            if (cart[idx]) {
+                cart[idx].qty = Math.max(1, (cart[idx].qty || 1) + delta);
+                localStorage.setItem('nurehaya_cart', JSON.stringify(cart));
+                renderCart();
+            }
+        };
+
+        window.removeFromCart = (idx) => {
+            const cart = JSON.parse(localStorage.getItem('nurehaya_cart') || '[]');
+            cart.splice(idx, 1);
+            localStorage.setItem('nurehaya_cart', JSON.stringify(cart));
+            Toast.info('Item removed from cart');
+            renderCart();
+        };
+
         renderCart();
-    };
-
-    renderCart();
-});
+    });
 </script>
 {% endblock %}

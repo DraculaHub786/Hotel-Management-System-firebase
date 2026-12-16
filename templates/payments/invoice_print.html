@@ -20,11 +20,13 @@
           <div class="sidebar-logo">NH</div>
           <h2 class="fs-4 fw-bold mb-0">Nur-e-Haya Resort</h2>
         </div>
-        <p class="text-secondary small mb-0">Beachfront Avenue, Candolim, Goa 403515<br>GSTIN: 30AAAAA0000A1Z5 | CIN: U55101GA2024PTC123456</p>
+        <p class="text-secondary small mb-0">Beachfront Avenue, Candolim, Goa 403515<br>GSTIN: 30AAAAA0000A1Z5 | CIN:
+          U55101GA2024PTC123456</p>
       </div>
       <div class="text-end">
         <h3 class="fs-5 fw-bold text-primary mb-1">TAX INVOICE</h3>
-        <p class="small text-secondary mb-0">Invoice #: <strong>{{ invoice.invoice_no or "INV-2026-8891" }}</strong><br>Date: {{ invoice.created_at or "2026-09-15" }}</p>
+        <p class="small text-secondary mb-0">Invoice #: <strong>{{ invoice.invoice_no or "INV-2026-8891"
+            }}</strong><br>Date: {{ invoice.created_at or "2026-09-15" }}</p>
       </div>
     </div>
 
@@ -53,27 +55,27 @@
       </thead>
       <tbody>
         {% if invoice.get and invoice.get('items') %}
-          {% for itm in invoice.get('items') %}
-          <tr>
-            <td>{{ itm.name }}</td>
-            <td class="text-center">{{ itm.nights or itm.qty or 1 }}</td>
-            <td class="text-end">₹{{ "%.2f"|format(itm.unit_price or itm.price or 0) }}</td>
-            <td class="text-end">₹{{ "%.2f"|format(itm.line_total or itm.total or 0) }}</td>
-          </tr>
-          {% endfor %}
+        {% for itm in invoice.get('items') %}
+        <tr>
+          <td>{{ itm.name }}</td>
+          <td class="text-center">{{ itm.nights or itm.qty or 1 }}</td>
+          <td class="text-end">₹{{ "%.2f"|format(itm.unit_price or itm.price or 0) }}</td>
+          <td class="text-end">₹{{ "%.2f"|format(itm.line_total or itm.total or 0) }}</td>
+        </tr>
+        {% endfor %}
         {% else %}
-          <tr>
-            <td>Room Charges — Luxury Suite Stay</td>
-            <td class="text-center">2</td>
-            <td class="text-end">5,000.00</td>
-            <td class="text-end">10,000.00</td>
-          </tr>
-          <tr>
-            <td>In-Room Gourmet Dining & Breakfast</td>
-            <td class="text-center">1</td>
-            <td class="text-end">1,850.00</td>
-            <td class="text-end">1,850.00</td>
-          </tr>
+        <tr>
+          <td>Room Charges — Luxury Suite Stay</td>
+          <td class="text-center">2</td>
+          <td class="text-end">5,000.00</td>
+          <td class="text-end">10,000.00</td>
+        </tr>
+        <tr>
+          <td>In-Room Gourmet Dining & Breakfast</td>
+          <td class="text-center">1</td>
+          <td class="text-end">1,850.00</td>
+          <td class="text-end">1,850.00</td>
+        </tr>
         {% endif %}
       </tbody>
       <tfoot>

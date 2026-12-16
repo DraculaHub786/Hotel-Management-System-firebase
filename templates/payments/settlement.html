@@ -12,7 +12,8 @@
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">Daily POS Settlement & Terminal Close (SCR-57)</h1>
-          <p class="text-secondary small mb-0">Reconcile cash drawer, credit card gateway batches, and generate shift closing report.</p>
+          <p class="text-secondary small mb-0">Reconcile cash drawer, credit card gateway batches, and generate shift
+            closing report.</p>
         </div>
         <button class="btn-nh btn-nh-danger btn-nh-sm" onclick="performSettlement()">
           <i class="fas fa-lock me-1"></i> Close Daily Register
@@ -24,7 +25,7 @@
           <div class="stat-icon-wrapper stat-icon-green"><i class="fas fa-money-bill-wave"></i></div>
           <div>
             <div class="stat-label">Total Daily Revenue</div>
-            <div class="stat-value">₹{{ (total_revenue or "1,24,800")|inr }}</div>
+            <div class="stat-value">₹{{ total_revenue or "1,24,800" }}</div>
           </div>
         </div>
         <div class="stat-card">
@@ -83,16 +84,16 @@
 </div>
 
 <script>
-function performSettlement() {
-  window.showModal({
-    title: 'Confirm Register Close & POS Settlement',
-    message: 'This will finalize all cashier batches, lock today’s financial entries, and generate bank deposit slips. Proceed?',
-    confirmText: 'Settle & Close',
-    isDanger: true,
-    onConfirm: () => {
-      window.showToast('Daily register settled and closed successfully!', 'success');
-    }
-  });
-}
+  function performSettlement() {
+    window.showModal({
+      title: 'Confirm Register Close & POS Settlement',
+      message: 'This will finalize all cashier batches, lock today’s financial entries, and generate bank deposit slips. Proceed?',
+      confirmText: 'Settle & Close',
+      isDanger: true,
+      onConfirm: () => {
+        window.showToast('Daily register settled and closed successfully!', 'success');
+      }
+    });
+  }
 </script>
 {% endblock %}

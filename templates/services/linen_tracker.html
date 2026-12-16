@@ -12,9 +12,11 @@
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">Resort Linen Tracker & Par Stock (SCR-40)</h1>
-          <p class="text-secondary small mb-0">Track bedsheets, duvet covers, bath towels, and robes across linen closets.</p>
+          <p class="text-secondary small mb-0">Track bedsheets, duvet covers, bath towels, and robes across linen
+            closets.</p>
         </div>
-        <button class="btn-nh btn-nh-primary btn-nh-sm" onclick="showToast('Linen batch dispatched to laundry machines.', 'success')">
+        <button class="btn-nh btn-nh-primary btn-nh-sm"
+          onclick="showToast('Linen batch dispatched to laundry machines.', 'success')">
           <i class="fas fa-soap me-1"></i> Send Batch to Laundry
         </button>
       </div>
@@ -45,7 +47,8 @@
                   {% if itm.clean > 50 %}
                   <span class="badge-pill status-available"><i class="fas fa-check"></i> Sufficient</span>
                   {% else %}
-                  <span class="badge-pill priority-high"><i class="fas fa-exclamation-circle"></i> Low Clean Stock</span>
+                  <span class="badge-pill priority-high"><i class="fas fa-exclamation-circle"></i> Low Clean
+                    Stock</span>
                   {% endif %}
                 </td>
               </tr>

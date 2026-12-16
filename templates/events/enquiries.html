@@ -38,14 +38,17 @@
                 <td>{{ enq.event_date }}</td>
                 <td><span class="badge-pill priority-medium">{{ enq.guest_count }} Guests</span></td>
                 <td>{{ enq.user_email }}</td>
-                <td><span class="badge-pill status-{{ enq.status or 'pending' }}">{{ enq.status or 'pending' }}</span></td>
+                <td><span class="badge-pill status-{{ enq.status or 'pending' }}">{{ enq.status or 'pending' }}</span>
+                </td>
                 <td>
                   {% if enq.status == 'proposal_sent' %}
-                    <span class="text-success small fw-bold"><i class="fas fa-check-circle me-1"></i>₹{{ enq.quote_amount|inr }} Quoted</span>
+                  <span class="text-success small fw-bold"><i class="fas fa-check-circle me-1"></i>₹{{ enq.quote_amount
+                    }} Quoted</span>
                   {% else %}
-                    <button class="btn-nh btn-nh-primary btn-nh-sm" onclick="openProposalModal('{{ enq.id }}', '{{ enq.hall_name }}', '{{ enq.user_email }}')">
-                      Send Proposal
-                    </button>
+                  <button class="btn-nh btn-nh-primary btn-nh-sm"
+                    onclick="openProposalModal('{{ enq.id }}', '{{ enq.hall_name }}', '{{ enq.user_email }}')">
+                    Send Proposal
+                  </button>
                   {% endif %}
                 </td>
               </tr>
@@ -83,7 +86,8 @@
           </div>
           <div class="mb-3">
             <label class="form-label">Inclusions / Proposal Notes</label>
-            <textarea class="form-control" id="proposalNotes" rows="3" placeholder="Includes ballroom setup, premium audio/visual equipment, and high tea."></textarea>
+            <textarea class="form-control" id="proposalNotes" rows="3"
+              placeholder="Includes ballroom setup, premium audio/visual equipment, and high tea."></textarea>
           </div>
           <button type="submit" class="btn-nh btn-nh-primary w-100">Dispatch Official Proposal</button>
         </form>
@@ -93,43 +97,43 @@
 </div>
 
 <script>
-let proposalModalInstance = null;
-function openProposalModal(id, hall, email) {
-  document.getElementById('proposalEnquiryId').value = id;
-  document.getElementById('proposalTargetInfo').textContent = `${hall} — ${email}`;
-  document.getElementById('proposalAmount').value = '';
-  document.getElementById('proposalNotes').value = '';
-  const el = document.getElementById('proposalModal');
-  if (window.bootstrap && bootstrap.Modal) {
-    proposalModalInstance = new bootstrap.Modal(el);
-    proposalModalInstance.show();
-  } else {
-    el.style.display = 'block';
-  }
-}
-
-document.getElementById('proposalForm')?.addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const id = document.getElementById('proposalEnquiryId').value;
-  const quote = document.getElementById('proposalAmount').value;
-  const notes = document.getElementById('proposalNotes').value;
-
-  try {
-    const res = await fetch(`/api/events/enquiries/${id}/respond`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ quote_amount: quote, notes: notes })
-    });
-    const data = await res.json();
-    if (res.ok && data.success) {
-      if (typeof showToast === 'function') showToast(data.data?.message || 'Proposal dispatched!', 'success');
-      setTimeout(() => location.reload(), 800);
+  let proposalModalInstance = null;
+  function openProposalModal(id, hall, email) {
+    document.getElementById('proposalEnquiryId').value = id;
+    document.getElementById('proposalTargetInfo').textContent = `${hall} — ${email}`;
+    document.getElementById('proposalAmount').value = '';
+    document.getElementById('proposalNotes').value = '';
+    const el = document.getElementById('proposalModal');
+    if (window.bootstrap && bootstrap.Modal) {
+      proposalModalInstance = new bootstrap.Modal(el);
+      proposalModalInstance.show();
     } else {
-      if (typeof showToast === 'function') showToast(data.error?.message || 'Failed to send proposal', 'error');
+      el.style.display = 'block';
     }
-  } catch (err) {
-    if (typeof showToast === 'function') showToast('Network error dispatching proposal', 'error');
   }
-});
+
+  document.getElementById('proposalForm')?.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const id = document.getElementById('proposalEnquiryId').value;
+    const quote = document.getElementById('proposalAmount').value;
+    const notes = document.getElementById('proposalNotes').value;
+
+    try {
+      const res = await fetch(`/api/events/enquiries/${id}/respond`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ quote_amount: quote, notes: notes })
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        if (typeof showToast === 'function') showToast(data.data?.message || 'Proposal dispatched!', 'success');
+        setTimeout(() => location.reload(), 800);
+      } else {
+        if (typeof showToast === 'function') showToast(data.error?.message || 'Failed to send proposal', 'error');
+      }
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('Network error dispatching proposal', 'error');
+    }
+  });
 </script>
 {% endblock %}

@@ -63,7 +63,7 @@
         background: #ffffff;
         padding: 12px;
         border-radius: 14px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -83,7 +83,8 @@
     <!-- Step Indicator -->
     <div class="step-pill-bar">
         <a href="/pay/{{ txn_id }}/otp" style="text-decoration: none;">
-            <span class="step-pill completed"><i class="fas fa-check-circle me-1 text-success"></i> Step 1: Phone Verified</span>
+            <span class="step-pill completed"><i class="fas fa-check-circle me-1 text-success"></i> Step 1: Phone
+                Verified</span>
         </a>
         <i class="fas fa-chevron-right text-secondary" style="font-size: 10px;"></i>
         <span class="step-pill active"><i class="fas fa-qrcode me-1"></i> Step 2: UPI QR Payment</span>
@@ -92,14 +93,20 @@
     <div class="qr-card">
         <!-- Verified phone tag -->
         <div class="mb-2">
-            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1" style="font-size: 11px; font-weight: 500;">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1"
+                style="font-size: 11px; font-weight: 500;">
                 <i class="fas fa-shield-check me-1"></i> Phone Verified: +91 {{ phone or '9876543210' }}
             </span>
         </div>
 
-        <span style="font-size: 12px; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 1px;">Payable Amount</span>
-        <h2 style="font-size: 32px; font-weight: 800; color: var(--primary-color, var(--teal)); font-family: 'Cinzel', serif; margin: 4px 0 12px;">
-            ₹{{ ((transaction.order_summary.total if (transaction and transaction.order_summary and transaction.order_summary.total) else (transaction.amount if (transaction and transaction.amount) else 8815)))|inr }}
+        <span
+            style="font-size: 12px; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 1px;">Payable
+            Amount</span>
+        <h2
+            style="font-size: 32px; font-weight: 800; color: var(--primary-color, var(--teal)); font-family: 'Cinzel', serif; margin: 4px 0 12px;">
+            ₹{{ (transaction.order_summary.total if (transaction and transaction.order_summary and
+            transaction.order_summary.total) else (transaction.amount if (transaction and transaction.amount) else
+            8815)) }}
         </h2>
 
         <!-- QR code image -->
@@ -113,12 +120,13 @@
 
         <!-- Countdown timer (10 min) -->
         <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 14px;">
-            <i class="fas fa-stopwatch" style="color: var(--primary-color); margin-right: 4px;"></i> 
+            <i class="fas fa-stopwatch" style="color: var(--primary-color); margin-right: 4px;"></i>
             QR code expires in: <strong id="countdownTimer" style="color: var(--primary-color);">10:00</strong>
         </div>
 
         <!-- Live status poll / listener -->
-        <div style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid color-mix(in srgb, var(--teal) 15%, transparent); display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px;">
+        <div
+            style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid color-mix(in srgb, var(--teal) 15%, transparent); display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px;">
             <span class="btn-spinner"></span>
             <span style="font-size: 13px; color: var(--text-primary);" id="pollStatusLabel">
                 Waiting for UPI payment confirmation...
@@ -126,12 +134,14 @@
         </div>
 
         <!-- Dev Simulator Quick Action -->
-        <button type="button" class="btn btn-secondary-glass w-100 py-2" id="btnSimulatePhonePay" style="font-size: 13px;">
+        <button type="button" class="btn btn-secondary-glass w-100 py-2" id="btnSimulatePhonePay"
+            style="font-size: 13px;">
             <i class="fas fa-mobile-alt me-1"></i> Simulate Phone Scan &amp; Pay
         </button>
 
         <div class="mt-3">
-            <a href="/pay/{{ txn_id }}/otp" id="troubleScanningLink" style="font-size: 11px; color: var(--text-secondary); text-decoration: underline;">
+            <a href="/pay/{{ txn_id }}/otp" id="troubleScanningLink"
+                style="font-size: 11px; color: var(--text-secondary); text-decoration: underline;">
                 <i class="fas fa-arrow-left me-1"></i> Back to Phone Verification
             </a>
         </div>
@@ -141,87 +151,87 @@
 
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', async () => {
-    const txnId = '{{ txn_id }}';
-    const qrImg = document.getElementById('qrImageElement');
-    const timerLabel = document.getElementById('countdownTimer');
-    const simulateBtn = document.getElementById('btnSimulatePhonePay');
-    const defaultBookingId = '{{ transaction.booking_id or transaction.reference_no or "bk_5521" }}';
+    document.addEventListener('DOMContentLoaded', async () => {
+        const txnId = '{{ txn_id }}';
+        const qrImg = document.getElementById('qrImageElement');
+        const timerLabel = document.getElementById('countdownTimer');
+        const simulateBtn = document.getElementById('btnSimulatePhonePay');
+        const defaultBookingId = '{{ transaction.booking_id or transaction.reference_no or "bk_5521" }}';
 
-    // 1. Fetch QR code per Section C.7
-    async function fetchQR() {
-        try {
-            const data = await AppAPI.post('/api/payment/create-qr', { txn_id: txnId });
-            const b64 = data.qr_image_base64 || data.qr_base64 || data.qr_code || '';
-            qrImg.src = b64.startsWith('data:') ? b64 : `data:image/png;base64,${b64}`;
-        } catch (err) {
-            Toast.error('Could not generate QR code. Retrying...');
-        }
-    }
-    await fetchQR();
-
-    // 2. Countdown timer (10 mins)
-    let secondsLeft = 600;
-    const timerInterval = setInterval(() => {
-        secondsLeft--;
-        if (secondsLeft <= 0) {
-            clearInterval(timerInterval);
-            secondsLeft = 600;
-            fetchQR(); // auto-refreshes payload
-        }
-        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-        const s = String(secondsLeft % 60).padStart(2, '0');
-        timerLabel.textContent = `${m}:${s}`;
-    }, 1000);
-
-    // 3. Live status polling listener
-    // Auto-navigates to Confirmation screen the instant transactions.status flips to "paid"
-    const pollInterval = setInterval(async () => {
-        try {
-            const res = await fetch(`/api/transactions/${txnId}/status`);
-            if (res.ok) {
-                const data = await res.json();
-                const txn = data.data || data;
-                if (txn.status === 'paid' || txn.status === 'completed') {
-                    clearInterval(pollInterval);
-                    clearInterval(timerInterval);
-                    if (txn.category === 'dining' || txn.order_id) {
-                        Toast.success('Dining payment received! Bill settled.');
-                        setTimeout(() => {
-                            window.location.href = `/dining/order/${txn.order_id || txn.reference_no || 'active'}`;
-                        }, 500);
-                        return;
-                    }
-                    Toast.success('Payment received! Finalizing booking...');
-                    setTimeout(() => {
-                        const bId = txn.booking_id || defaultBookingId;
-                        window.location.href = `/confirmation/${bId}`;
-                    }, 500);
-                }
+        // 1. Fetch QR code per Section C.7
+        async function fetchQR() {
+            try {
+                const data = await AppAPI.post('/api/payment/create-qr', { txn_id: txnId });
+                const b64 = data.qr_image_base64 || data.qr_base64 || data.qr_code || '';
+                qrImg.src = b64.startsWith('data:') ? b64 : `data:image/png;base64,${b64}`;
+            } catch (err) {
+                Toast.error('Could not generate QR code. Retrying...');
             }
-        } catch (e) {}
-    }, 2500);
-
-    // 4. Simulate phone payment
-    simulateBtn.addEventListener('click', async () => {
-        simulateBtn.disabled = true;
-        simulateBtn.innerHTML = `<span class="btn-spinner"></span> Confirming Payment...`;
-        const res = await fetch(`/api/transactions/${txnId}/simulate-pay`, { method: 'POST' });
-        const data = await res.json();
-        const payload = data.data || data;
-        if (payload.category === 'dining' || payload.order_id) {
-            Toast.success('Dining bill simulated & paid! Bill settled.');
-            setTimeout(() => {
-                window.location.href = `/dining/order/${payload.order_no || payload.order_id || 'active'}`;
-            }, 600);
-            return;
         }
-        const bId = payload.booking_id || defaultBookingId;
-        Toast.success('Payment simulated on phone! Booking confirmed.');
-        setTimeout(() => {
-            window.location.href = `/confirmation/${bId}`;
-        }, 600);
+        await fetchQR();
+
+        // 2. Countdown timer (10 mins)
+        let secondsLeft = 600;
+        const timerInterval = setInterval(() => {
+            secondsLeft--;
+            if (secondsLeft <= 0) {
+                clearInterval(timerInterval);
+                secondsLeft = 600;
+                fetchQR(); // auto-refreshes payload
+            }
+            const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+            const s = String(secondsLeft % 60).padStart(2, '0');
+            timerLabel.textContent = `${m}:${s}`;
+        }, 1000);
+
+        // 3. Live status polling listener
+        // Auto-navigates to Confirmation screen the instant transactions.status flips to "paid"
+        const pollInterval = setInterval(async () => {
+            try {
+                const res = await fetch(`/api/transactions/${txnId}/status`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const txn = data.data || data;
+                    if (txn.status === 'paid' || txn.status === 'completed') {
+                        clearInterval(pollInterval);
+                        clearInterval(timerInterval);
+                        if (txn.category === 'dining' || txn.order_id) {
+                            Toast.success('Dining payment received! Bill settled.');
+                            setTimeout(() => {
+                                window.location.href = `/dining/order/${txn.order_id || txn.reference_no || 'active'}`;
+                            }, 500);
+                            return;
+                        }
+                        Toast.success('Payment received! Finalizing booking...');
+                        setTimeout(() => {
+                            const bId = txn.booking_id || defaultBookingId;
+                            window.location.href = `/confirmation/${bId}`;
+                        }, 500);
+                    }
+                }
+            } catch (e) { }
+        }, 2500);
+
+        // 4. Simulate phone payment
+        simulateBtn.addEventListener('click', async () => {
+            simulateBtn.disabled = true;
+            simulateBtn.innerHTML = `<span class="btn-spinner"></span> Confirming Payment...`;
+            const res = await fetch(`/api/transactions/${txnId}/simulate-pay`, { method: 'POST' });
+            const data = await res.json();
+            const payload = data.data || data;
+            if (payload.category === 'dining' || payload.order_id) {
+                Toast.success('Dining bill simulated & paid! Bill settled.');
+                setTimeout(() => {
+                    window.location.href = `/dining/order/${payload.order_no || payload.order_id || 'active'}`;
+                }, 600);
+                return;
+            }
+            const bId = payload.booking_id || defaultBookingId;
+            Toast.success('Payment simulated on phone! Booking confirmed.');
+            setTimeout(() => {
+                window.location.href = `/confirmation/${bId}`;
+            }, 600);
+        });
     });
-});
 </script>
 {% endblock %}

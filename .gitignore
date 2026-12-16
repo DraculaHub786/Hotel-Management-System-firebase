@@ -59,10 +59,15 @@ nosetests.xml
 coverage.xml
 *.pytest_cache
 
+# Rust & Node.js build artifacts
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
 # Flask & App runtime
 instance/
 .webassets-cache
-data/
+/data/
 *.log
 
 # IDE & Editor files

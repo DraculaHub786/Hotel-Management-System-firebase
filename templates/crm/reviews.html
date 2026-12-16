@@ -49,20 +49,20 @@
 </div>
 
 <script>
-function writeReviewModal() {
-  const rating = prompt('Rating (1 to 5 stars):', '5');
-  if (!rating) return;
-  const comment = prompt('Your Review & Stay Feedback:');
-  if (!comment) return;
+  function writeReviewModal() {
+    const rating = prompt('Rating (1 to 5 stars):', '5');
+    if (!rating) return;
+    const comment = prompt('Your Review & Stay Feedback:');
+    if (!comment) return;
 
-  window.api('/crm/reviews', {
-    method: 'POST',
-    body: { rating, comment }
-  }).then(res => {
-    if (res.ok) {
-      window.showToast('Thank you! Review submitted for verification.', 'success');
-    }
-  });
-}
+    window.api('/crm/reviews', {
+      method: 'POST',
+      body: { rating, comment }
+    }).then(res => {
+      if (res.ok) {
+        window.showToast('Thank you! Review submitted for verification.', 'success');
+      }
+    });
+  }
 </script>
 {% endblock %}

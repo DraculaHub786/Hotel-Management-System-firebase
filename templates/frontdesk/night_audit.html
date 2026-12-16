@@ -12,7 +12,8 @@
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">Night Audit & End-of-Day Close (SCR-23)</h1>
-          <p class="text-secondary small mb-0">Perform daily room charge rollover, occupancy reconciliation, and revenue close.</p>
+          <p class="text-secondary small mb-0">Perform daily room charge rollover, occupancy reconciliation, and revenue
+            close.</p>
         </div>
         <button class="btn-nh btn-nh-primary" id="runAuditBtn">
           <i class="fas fa-moon me-1"></i> Execute Night Audit
@@ -31,7 +32,7 @@
           <div class="stat-icon-wrapper stat-icon-green"><i class="fas fa-rupee-sign"></i></div>
           <div>
             <div class="stat-label">Today's Room Revenue</div>
-            <div class="stat-value">₹{{ (today_revenue or "48,500")|inr }}</div>
+            <div class="stat-value">₹{{ today_revenue or "48,500" }}</div>
           </div>
         </div>
         <div class="stat-card">
@@ -66,12 +67,13 @@
                 <td>{{ a.total_rooms }}</td>
                 <td>{{ a.occupied_rooms }}</td>
                 <td>{{ a.occupancy_rate }}%</td>
-                <td class="text-success fw-bold">₹{{ a.total_revenue|inr }}</td>
+                <td class="text-success fw-bold">₹{{ a.total_revenue }}</td>
                 <td><span class="badge-pill status-completed">Closed</span></td>
               </tr>
               {% else %}
               <tr>
-                <td colspan="7" class="text-center text-secondary py-4">No prior night audits recorded. Click Execute Night Audit to run today's audit.</td>
+                <td colspan="7" class="text-center text-secondary py-4">No prior night audits recorded. Click Execute
+                  Night Audit to run today's audit.</td>
               </tr>
               {% endfor %}
             </tbody>
@@ -83,21 +85,21 @@
 </div>
 
 <script>
-document.getElementById('runAuditBtn').addEventListener('click', () => {
-  window.showModal({
-    title: 'Run End-of-Day Night Audit',
-    message: 'This will lock the business date, roll over in-house room charges, calculate daily occupancy, and record revenue settlement. Proceed?',
-    confirmText: 'Run Audit',
-    onConfirm: async () => {
-      const res = await window.api('/frontdesk/night-audit', { method: 'POST' });
-      if (res.ok) {
-        window.showToast('Night audit executed successfully!', 'success');
-        setTimeout(() => location.reload(), 1200);
-      } else {
-        window.showToast(res.message || 'Night audit failed', 'error');
+  document.getElementById('runAuditBtn').addEventListener('click', () => {
+    window.showModal({
+      title: 'Run End-of-Day Night Audit',
+      message: 'This will lock the business date, roll over in-house room charges, calculate daily occupancy, and record revenue settlement. Proceed?',
+      confirmText: 'Run Audit',
+      onConfirm: async () => {
+        const res = await window.api('/frontdesk/night-audit', { method: 'POST' });
+        if (res.ok) {
+          window.showToast('Night audit executed successfully!', 'success');
+          setTimeout(() => location.reload(), 1200);
+        } else {
+          window.showToast(res.message || 'Night audit failed', 'error');
+        }
       }
-    }
+    });
   });
-});
 </script>
 {% endblock %}

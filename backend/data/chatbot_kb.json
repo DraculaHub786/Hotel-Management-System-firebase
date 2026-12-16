@@ -1,0 +1,1198 @@
+{
+  "greetings": [
+    "Hello! I'm your Nur-e-Haya luxury concierge. How may I assist you today?",
+    "Welcome to Nur-e-Haya! I'm here 24/7 to help you with reservations, amenities, dining, and hotel services.",
+    "Greetings! How may I assist you with your stay or booking at Nur-e-Haya today?"
+  ],
+  "fallback_responses": [
+    "I'm here to assist you with everything at Nur-e-Haya! 🏨\n\nHere are some popular topics you can ask me about:\n• **Rooms & Pricing**: Single (₹2,500), Double (₹4,000), Suite (₹5,000), Luxury (₹8,000)\n• **Check-in/Out**: Check-in from 2:00 PM, Check-out by 11:00 AM\n• **Amenities**: WiFi, Swimming Pool, Luxury Spa, 24/7 Room Service\n• **Dining**: In-house gourmet restaurant, buffet breakfast, and 24/7 dining menu\n• **Reservations**: Easy online booking with free 48h cancellation\n\nWhat would you like to know more about?",
+    "Welcome to Nur-e-Haya Concierge! ✨\n\nI can help you explore room options, view dining menus, check facility hours, or assist with your reservation. You can also reach our front desk directly at +91 8010572845.\n\nHow may I help make your stay exceptional?",
+    "Thank you for contacting Nur-e-Haya Luxury Support! 🌟\n\nWhether you need help booking a room, checking our cancellation policy, arranging airport transportation, or ordering room service, I'm here 24/7 to assist. What information can I provide for you today?"
+  ],
+  "knowledge_base": {
+    "booking": {
+      "keywords": [
+        "book",
+        "booking",
+        "reserve",
+        "reservation",
+        "room",
+        "availability",
+        "available"
+      ],
+      "patterns": [
+        "how (do|can) i book",
+        "make (a )?reservation",
+        "room available",
+        "check availability"
+      ],
+      "responses": [
+        "To book a room, click on 'NEW BOOKING' in the navigation menu, select your check-in/check-out dates, choose your preferred room, and complete the payment process. It's quick and secure!",
+        "You can easily book through our dashboard! Navigate to 'NEW BOOKING', select your dates, pick from our available rooms (Single, Double, Suite, Luxury, or Family), and proceed with secure payment.",
+        "Booking is simple: Go to NEW BOOKING → Choose dates → Select room type → Review details → Complete payment. All bookings are instantly confirmed!"
+      ]
+    },
+    "checkin_checkout": {
+      "keywords": [
+        "check in",
+        "check out",
+        "check-in",
+        "check-out",
+        "arrival",
+        "departure",
+        "time"
+      ],
+      "patterns": [
+        "check.?in (time|timing)",
+        "check.?out (time|timing)",
+        "what time (can i|do i)",
+        "when (can i|do i) check"
+      ],
+      "responses": [
+        "Our standard check-in time is 2:00 PM and check-out is at 11:00 AM. Early check-in or late check-out may be available based on room availability - just ask!",
+        "Check-in: 2:00 PM onwards | Check-out: 11:00 AM. Need early check-in or late check-out? Contact us and we'll do our best to accommodate your needs!",
+        "You can check in from 2:00 PM and check-out is at 11:00 AM. For any timing adjustments, please contact our front desk in advance."
+      ]
+    },
+    "cancellation": {
+      "keywords": [
+        "cancel",
+        "cancellation",
+        "refund",
+        "policy"
+      ],
+      "patterns": [
+        "cancel(lation)? policy",
+        "how to cancel",
+        "get (a )?refund",
+        "cancellation charges"
+      ],
+      "responses": [
+        "Our cancellation policy:\n• 48+ hours before check-in: Full refund\n• 24-48 hours: 50% refund\n• Within 24 hours: No refund\n\nTo cancel, go to 'MY BOOKINGS' and click the cancel button.",
+        "You can cancel anytime! Free cancellation if done 48+ hours before arrival. Partial refund (50%) for 24-48 hours notice. Cancellations within 24 hours are non-refundable.",
+        "Cancellation is easy through 'MY BOOKINGS'. Full refund for 48+ hour notice, 50% for 24-48 hours, and no refund within 24 hours of check-in."
+      ]
+    },
+    "rooms": {
+      "keywords": [
+        "room",
+        "suite",
+        "single",
+        "double",
+        "luxury",
+        "family",
+        "price",
+        "cost",
+        "rate"
+      ],
+      "patterns": [
+        "room types",
+        "how much (is|does|cost)",
+        "price (of|for)",
+        "what rooms"
+      ],
+      "responses": [
+        "We offer 5 room types:\n• Single Room: ₹2,500/night (1 guest)\n• Double Room: ₹4,000/night (2 guests)\n• Suite: ₹5,000/night (3 guests)\n• Luxury Room: ₹8,000/night (4 guests)\n• Family Room: ₹2,000/night (4 guests)\n\nAll rooms include WiFi, AC, TV & room service!",
+        "Our accommodations range from ₹2,000 to ₹8,000 per night. Choose from Single, Double, Suite, Luxury, or Family rooms - each with premium amenities tailored to your needs!",
+        "Room rates:\n₹2,000-2,500: Single/Family\n₹4,000: Double\n₹5,000: Suite\n₹8,000: Luxury\n\nAll include complimentary WiFi, AC, TV, and 24/7 room service!"
+      ]
+    },
+    "amenities": {
+      "keywords": [
+        "amenity",
+        "amenities",
+        "wifi",
+        "internet",
+        "parking",
+        "safe",
+        "kettle",
+        "ac",
+        "room features"
+      ],
+      "patterns": [
+        "what amenities",
+        "do you have (a )?wifi",
+        "room features",
+        "is wifi free"
+      ],
+      "responses": [
+        "All rooms include: WiFi, AC, TV, and Room Service. Higher-tier rooms offer Mini Bar, Jacuzzi, Ocean Views, and Butler Service. Hotel amenities include 24/7 front desk, restaurant, and concierge services!",
+        "Standard amenities in every room: High-speed WiFi, Air conditioning, Smart TV, Room service. Luxury upgrades include Mini bars, Jacuzzis, Premium views, and dedicated Butler service!",
+        "We provide: Complimentary WiFi throughout, Climate-controlled rooms, Modern entertainment systems, 24/7 room service. Premium rooms add exclusive features like Jacuzzis and butler service!"
+      ]
+    },
+    "payment": {
+      "keywords": [
+        "payment",
+        "pay",
+        "card",
+        "upi",
+        "netbanking",
+        "wallet",
+        "method"
+      ],
+      "patterns": [
+        "payment (method|option)",
+        "how (can|do) i pay",
+        "accept (upi|card|netbanking)",
+        "payment gateway"
+      ],
+      "responses": [
+        "We accept all major payment methods:\n✓ Credit/Debit Cards (Visa, Mastercard, Amex)\n✓ Net Banking (All major banks)\n✓ UPI (PhonePe, Google Pay, Paytm, BHIM)\n✓ Digital Wallets (Paytm, PhonePe, Amazon Pay)\n\nAll transactions are 256-bit SSL encrypted!",
+        "Multiple payment options available: Cards, Net Banking, UPI, and Digital Wallets. Choose what's convenient! All payments are secure with industry-standard encryption.",
+        "Pay your way! We support Cards (Visa/Mastercard/Amex), UPI IDs & QR codes, Net Banking from 100+ banks, and popular wallets. 100% secure payments guaranteed!"
+      ]
+    },
+    "contact": {
+      "keywords": [
+        "contact",
+        "phone",
+        "email",
+        "call",
+        "reach",
+        "support",
+        "help"
+      ],
+      "patterns": [
+        "contact (you|number|details)",
+        "phone number",
+        "email address",
+        "how to reach"
+      ],
+      "responses": [
+        "Reach us anytime:\n📞 Phone: +91 8010572845 (24/7)\n📧 Email: support@nur-e-haya.com\n💬 Live Chat: Available on dashboard\n\nOur team responds within 24 hours!",
+        "We're always here for you!\nCall: +91 8010572845\nEmail: support@nur-e-haya.com\nChat: Use the chat bubble on your dashboard\n\nSupport available 24/7!",
+        "Contact our 24/7 support team:\n• Phone: +91 8010572845\n• Email: support@nur-e-haya.com\n• Live Chat: Dashboard → Chat icon\n• Response time: Within 24 hours"
+      ]
+    },
+    "location": {
+      "keywords": [
+        "location",
+        "address",
+        "where",
+        "airport",
+        "shuttle",
+        "transport",
+        "pickup"
+      ],
+      "patterns": [
+        "where (are you|is hotel)",
+        "hotel (location|address)",
+        "airport (shuttle|pickup|transfer)",
+        "how to reach"
+      ],
+      "responses": [
+        "We're centrally located for easy access! Complimentary airport shuttle available - book 24 hours in advance. Local transportation and taxi services readily available at our concierge desk.",
+        "Location: Easily accessible from major transit points. We offer FREE airport pickup/drop - just inform us 24 hours before arrival. Our concierge can arrange all your transportation needs!",
+        "Getting here is easy! We provide complimentary airport shuttle service (advance booking required). Once here, our concierge can arrange taxis, rental cars, or guided tours!"
+      ]
+    },
+    "special_requests": {
+      "keywords": [
+        "special",
+        "request",
+        "requirement",
+        "need",
+        "arrange"
+      ],
+      "patterns": [
+        "special (request|requirement)",
+        "can you arrange",
+        "i need (a |an )?",
+        "extra (bed|pillow|towel)"
+      ],
+      "responses": [
+        "We're happy to accommodate special requests! Mention your needs during booking or contact us directly. Popular requests: Extra bedding, dietary preferences, celebration arrangements, accessibility needs.",
+        "Your comfort matters! Add special requests during booking or email support@nur-e-haya.com. We arrange: Room preferences, Extra amenities, Celebration setups, Dietary accommodations, and more!",
+        "Special requirements? No problem! Include them in the 'Special Requests' field during booking. Need something specific? Email us or call +91 8010572845!"
+      ]
+    },
+    "pets": {
+      "keywords": [
+        "pet",
+        "pets",
+        "dog",
+        "cat",
+        "animal"
+      ],
+      "patterns": [
+        "(can i|do you) (bring|allow) pets",
+        "pet (policy|friendly)",
+        "bring (my )?(dog|cat)"
+      ],
+      "responses": [
+        "We love animals! However, to ensure comfort for all guests, we don't permit pets except registered service animals. We can recommend excellent nearby pet care facilities if needed.",
+        "For the comfort of all guests, pets are not allowed except certified service animals. Need pet care recommendations? Our concierge can suggest trusted local facilities!",
+        "Service animals are always welcome! Unfortunately, we cannot accommodate other pets to maintain comfort for all guests. We're happy to recommend pet boarding services nearby."
+      ]
+    },
+    "dining": {
+      "keywords": [
+        "food",
+        "restaurant",
+        "breakfast",
+        "lunch",
+        "dinner",
+        "dining",
+        "meal"
+      ],
+      "patterns": [
+        "(do you have|is there) (a )?restaurant",
+        "breakfast included",
+        "room service",
+        "food (available|options)"
+      ],
+      "responses": [
+        "Culinary delights await! We offer 24/7 room service, in-house restaurant with diverse cuisine, and special dietary options. Breakfast packages available upon request!",
+        "Dining options: 24/7 room service to your door, On-site restaurant with multi-cuisine menu, Special dietary accommodations, Complimentary breakfast (select packages). Bon appétit!",
+        "Enjoy delicious meals! Our restaurant serves breakfast, lunch & dinner. 24/7 room service also available. Vegetarian, vegan & special dietary requests? We've got you covered!"
+      ]
+    },
+    "loyalty": {
+      "keywords": [
+        "loyalty",
+        "points",
+        "rewards",
+        "discount",
+        "offer",
+        "promo"
+      ],
+      "patterns": [
+        "loyalty (program|points)",
+        "(any )?(discount|offer|promo)",
+        "rewards program",
+        "promo code"
+      ],
+      "responses": [
+        "Join our rewards program! Earn points with every booking visible on your dashboard. Current promo codes: WELCOME10 (10% off), SAVE500 (₹500 off), LUXURY20 (20% off luxury rooms). Check your dashboard for personalized offers!",
+        "Loyalty perks await! Automatic points on bookings, Exclusive member discounts, Early access to offers, Special occasion rewards. Try codes: WELCOME10, SAVE500, LUXURY20 at checkout!",
+        "Rewards Program benefits: Points for every stay, Redeemable for discounts, Special member rates, Birthday surprises! Active codes: WELCOME10, SAVE500, LUXURY20. Enter at payment!"
+      ]
+    },
+    "safety": {
+      "keywords": [
+        "safe",
+        "safety",
+        "security",
+        "secure",
+        "covid",
+        "hygiene",
+        "clean"
+      ],
+      "patterns": [
+        "(is it|are you) safe",
+        "safety (measure|protocol)",
+        "covid (protocol|safe)",
+        "hygiene standard"
+      ],
+      "responses": [
+        "Your safety is paramount! We maintain:\n✓ Enhanced cleaning protocols\n✓ 24/7 security surveillance\n✓ Contactless check-in options\n✓ Sanitized rooms\n✓ Staff health monitoring\n✓ Emergency response systems\n\nYour wellbeing is our priority!",
+        "Safety measures in place: Round-the-clock security, Enhanced sanitization, Health-screened staff, Contactless services, In-room safety features, Emergency protocols. Sleep soundly knowing you're secure!",
+        "We ensure: 24/7 trained security, Medical-grade cleanliness, COVID-safe practices, In-room safes, Fire safety systems, Emergency assistance. Your safety and peace of mind guaranteed!"
+      ]
+    },
+    "modify": {
+      "keywords": [
+        "modify",
+        "change",
+        "update",
+        "edit",
+        "reschedule"
+      ],
+      "patterns": [
+        "(modify|change|update) (my )?booking",
+        "reschedule",
+        "change (date|room)",
+        "edit reservation"
+      ],
+      "responses": [
+        "To modify your booking: Go to 'MY BOOKINGS' → Select your reservation → For date/room changes, cancel the existing booking (subject to cancellation policy) and create a new one. For minor changes, contact support@nur-e-haya.com.",
+        "Need changes? Visit MY BOOKINGS on your dashboard. For major modifications (dates/rooms), you'll need to cancel and rebook. For small adjustments, email support@nur-e-haya.com or call us!",
+        "Modification process: Access MY BOOKINGS, select your reservation. Date/room changes require cancellation and rebooking (standard cancellation policy applies). For guest count or special requests, email support@nur-e-haya.com!"
+      ]
+    },
+    "spa_wellness": {
+      "keywords": [
+        "spa",
+        "massage",
+        "ayurveda",
+        "ayurvedic",
+        "abhyanga",
+        "shirodhara",
+        "hammam",
+        "turkish",
+        "facial",
+        "wellness",
+        "body massage",
+        "deep tissue",
+        "scrub",
+        "reflexology"
+      ],
+      "patterns": [
+        "\\bspa\\b",
+        "\\bmassage\\b",
+        "tell me about (the )?spa",
+        "spa treatments?",
+        "book (a )?spa",
+        "massage (price|rate|cost)",
+        "ayurvedic (spa|massage|therapy)",
+        "what spa",
+        "spa timings?",
+        "(facial|hammam|shirodhara|abhyanga)"
+      ],
+      "responses": [
+        "🌿 **The Royal Ayur Spa & Wellness Sanctuary** ✨\n\nExperience bespoke Ayurvedic therapies and holistic rejuvenation:\n• **Abhyanga Full-Body Herbal Oil Massage**: 75 mins | ₹3,500 (Warm medicated oils, lymphatic detox)\n• **Shirodhara Deep Relaxation**: 60 mins | ₹4,200 (Warm herbal oil stream to relieve anxiety & insomnia)\n• **Turkish Hammam & Eucalyptus Steam**: 90 mins | ₹4,800 (Traditional exfoliating foam wash & stone bath)\n• **Balinese Deep Tissue & Hot Stone Fusion**: 90 mins | ₹4,500 (Heated volcanic basalt stones)\n• **Royal Gold Radiance Botanical Facial**: 60 mins | ₹3,200 (24K gold leaves & herbal serums)\n\n🕒 **Operating Hours**: 7:00 AM – 10:00 PM Daily (Floor 3)\n💆 **To Book**: Go to **Spa & Facilities** on your menu or dial extension 4 from your room phone!",
+        "Indulge in royal tranquility at The Royal Ayur Spa! Our certified Ayurvedic practitioners provide therapeutic massages, Shirodhara, Turkish Hammam, and rejuvenating organic facials. Operating 7:00 AM – 10:00 PM daily. Reserve your time slot under the Spa & Facilities page or contact our front desk."
+      ],
+      "suggestions": [
+        "What are your Spa rates?",
+        "Book an Ayurvedic Massage",
+        "Rooftop Pool Timings",
+        "View All Facilities"
+      ]
+    },
+    "pool_cabana": {
+      "keywords": [
+        "pool",
+        "swimming",
+        "infinity pool",
+        "cabana",
+        "rooftop pool",
+        "swim",
+        "hydrotherapy",
+        "sun lounger",
+        "towel"
+      ],
+      "patterns": [
+        "pool timings?",
+        "swimming pool (open|timing|hours)",
+        "rooftop pool",
+        "is (the )?pool heated",
+        "book (a )?cabana",
+        "pool (depth|rules|charges)"
+      ],
+      "responses": [
+        "🏊‍♂️ **Skyline Heated Infinity Pool & Private Cabanas** 🌅\n\nPerched on our 14th-floor rooftop with sweeping city skyline views:\n• **Hours**: Open daily 6:00 AM – 9:00 PM\n• **Water Temperature**: Heated year-round to a soothing 28°C – 30°C\n• **Depth**: 4.5 ft with a dedicated shallow splash zone for children\n• **VIP Private Heated Cabanas**: Dedicated butler service, tropical fruit platter & mocktail service (₹3,500 for 2 hours)\n• **Inclusions**: Fluffy Egyptian cotton towels, bathrobes, and sun loungers complimentary for all hotel guests.\n\nFree swimming access is included for all room guests; private cabanas can be booked under the **Spa & Facilities** tab!",
+        "Our 14th-floor heated infinity pool is open from 6:00 AM to 9:00 PM every day! Enjoy temperature-controlled waters at 28°C-30°C, panoramic views, sunset lounge seating, and private cabana rentals. Complimentary towels and poolside service are provided."
+      ],
+      "suggestions": [
+        "Book Private Cabana",
+        "Pool Timings & Rules",
+        "Spa & Wellness Menu",
+        "TechnoGym Fitness"
+      ]
+    },
+    "fitness_sauna": {
+      "keywords": [
+        "gym",
+        "fitness",
+        "technogym",
+        "workout",
+        "weights",
+        "trainer",
+        "sauna",
+        "steam room",
+        "cardio",
+        "treadmill",
+        "exercise"
+      ],
+      "patterns": [
+        "gym timings?",
+        "is (there a )?gym",
+        "fitness center",
+        "sauna (available|timing)",
+        "steam room",
+        "personal trainer",
+        "workout facilities"
+      ],
+      "responses": [
+        "💪 **TechnoGym Fitness Arena & Thermal Suites** 🏋️\n\nMaintain your wellness regimen with cutting-edge fitness technology:\n• **Fitness Arena**: Open 24/7 (Complimentary access using your room keycard)\n• **Equipment**: TechnoGym Artis cardio consoles with virtual routes, Olympic free weights, cable stations, and Smith machine\n• **Certified Personal Trainers**: 1-on-1 private coaching sessions available 6:00 AM – 9:00 PM (₹2,000/hour)\n• **Thermal Suite**: Authentic Finnish dry cedarwood sauna & eucalyptus aromatherapy steam room (Open 6:00 AM – 10:00 PM)\n• **Complimentary**: Chilled infused fruit water, workout towels, and luxury locker suites on Floor 4.\n\nBook personal trainers or thermal sessions via **Spa & Facilities**!",
+        "Our state-of-the-art TechnoGym Fitness Arena is open 24 hours a day with room keycard access. Features include Olympic weights, smart cardio machines, certified trainers, plus a Finnish dry sauna and eucalyptus steam room open 6:00 AM - 10:00 PM daily."
+      ],
+      "suggestions": [
+        "Book Personal Trainer",
+        "Sauna & Cold Plunge",
+        "Morning Yoga Classes",
+        "Facilities Catalog"
+      ]
+    },
+    "yoga_meditation": {
+      "keywords": [
+        "yoga",
+        "meditation",
+        "pranayama",
+        "sound bath",
+        "chakra",
+        "singing bowl",
+        "hatha",
+        "zen",
+        "breathwork"
+      ],
+      "patterns": [
+        "yoga (class|session|timing)",
+        "meditation (session|timing)",
+        "sound bath",
+        "pranayama",
+        "chakra healing",
+        "yoga schedule"
+      ],
+      "responses": [
+        "🧘‍♀️ **Rooftop Zen Yoga & Sound Healing Pavilion** 🌸\n\nNurture body and spirit in our open-air glass pavilion on Floor 14:\n• **Sunrise Hatha Yoga & Prāṇāyāma**: 6:30 AM – 7:30 AM daily (₹1,200 per guest)\n• **Tibetan Singing Bowl Sound Bath**: 5:30 PM – 6:30 PM (₹2,200 per guest, acoustic chakra balancing)\n• **Sunset Mindful Breathwork**: 6:30 PM – 7:15 PM (₹1,000 per guest)\n• **Private Restorative Sessions**: 1-on-1 custom yoga masterclasses with master yogis (₹2,500/hr)\n\nComplimentary Manduka eco-mats, bolsters, and organic herbal infusion teas provided for every participant!",
+        "Join our mindful movement sessions at the Rooftop Zen Pavilion! We host daily Sunrise Hatha Yoga at 6:30 AM and Tibetan Sound Bath Meditations at 5:30 PM. Mats, cushions, and organic tea are complimentary for attendees. Reserve your spot on the Facilities page."
+      ],
+      "suggestions": [
+        "Sunrise Yoga Timings",
+        "Tibetan Sound Bath",
+        "Book Private Yoga",
+        "Spa Treatments"
+      ]
+    },
+    "salon_grooming": {
+      "keywords": [
+        "salon",
+        "haircut",
+        "shave",
+        "hair spa",
+        "grooming",
+        "manicure",
+        "pedicure",
+        "bridal",
+        "blowdry",
+        "barber"
+      ],
+      "patterns": [
+        "salon services?",
+        "hair cut",
+        "hair spa",
+        "grooming services?",
+        "bridal styling",
+        "(manicure|pedicure)",
+        "royal shave"
+      ],
+      "responses": [
+        "✂️ **The Royal Salon & Executive Grooming** 💈\n\nRefined grooming and salon artistry on Floor 3:\n• **Gentleman's Royal Shave**: 45 mins | ₹1,500 (Hot towel ritual, single-edge razor, sandalwood oil balm)\n• **Ayurvedic Kesh Kanti Hair Spa**: 60 mins | ₹2,400 (Warm bhringraj oil head massage & herbal steam pack)\n• **Luxury Manicure & Pedicure Ritual**: 60 mins | ₹2,000 (Himalayan salt exfoliation & paraffin soak)\n• **Bridal & Gala Couture Styling**: Hair styling, makeup artistry & organic skincare (From ₹5,500)\n\n🕒 **Hours**: Open 9:00 AM – 8:00 PM Daily. Walk-ins welcome or pre-book via the Facilities tab!",
+        "Visit The Royal Salon for executive men's grooming, hair spa treatments, manicures, pedicures, and bridal styling. Located on Floor 3, open 9:00 AM to 8:00 PM daily. Book your appointment directly in the Facilities section."
+      ],
+      "suggestions": [
+        "Executive Grooming Menu",
+        "Hair Spa Treatment",
+        "Spa & Wellness",
+        "Contact Concierge"
+      ]
+    },
+    "facilities_overview": {
+      "keywords": [
+        "facilities",
+        "facility",
+        "experiences",
+        "amenities",
+        "what to do",
+        "recreation",
+        "activities"
+      ],
+      "patterns": [
+        "facilit(y|ies)",
+        "hotel facilities",
+        "all facilities",
+        "facilities available",
+        "what experiences",
+        "things to do in hotel",
+        "hotel amenities"
+      ],
+      "responses": [
+        "✨ **Nur-e-Haya Luxury Experiences & Facilities Overview** 🏰\n\nImmerse yourself in our five-star wellness and recreation destinations:\n1️⃣ **The Royal Ayur Spa**: Ayurvedic therapies, Shirodhara, Turkish hammam & eucalyptus steam (Floor 3)\n2️⃣ **Skyline Heated Infinity Pool**: Panoramic rooftop pool, private heated cabanas & sunset lounge (Floor 14)\n3️⃣ **TechnoGym Fitness Arena**: 24/7 high-tech cardio, Olympic weights & Finnish sauna (Floor 4)\n4️⃣ **Zen Yoga Pavilion**: Sunrise Prāṇāyāma & Tibetan sound bath meditation (Floor 14)\n5️⃣ **The Royal Salon**: Executive grooming, hair rituals & gala styling (Floor 3)\n6️⃣ **Gourmet Dining**: 24/7 room service, royal Mughal breakfast, and multicuisine restaurant\n\nYou can view photos, choose time slots, and reserve experiences under the **Spa & Facilities** tab (`/facilities`)!",
+        "Nur-e-Haya features world-class facilities: The Royal Ayur Spa, a 14th-floor heated rooftop infinity pool, 24/7 TechnoGym with sauna & steam, Zen Yoga Pavilion, and Royal Executive Salon. Explore all offerings and book time slots under the Spa & Facilities page!"
+      ],
+      "suggestions": [
+        "Spa Treatments & Rates",
+        "Rooftop Pool Timings",
+        "24/7 Fitness Center",
+        "Book Room"
+      ]
+    },
+    "booking_new": {
+      "intent": "booking_inquiry",
+      "confidence_boost": 0.1,
+      "keywords": [
+        "book",
+        "booking",
+        "reserve",
+        "reservation",
+        "new booking",
+        "make reservation"
+      ],
+      "entities": [
+        "room_type",
+        "date",
+        "guests"
+      ],
+      "patterns": [
+        "(how|where) (do|can) (i|we) book",
+        "(make|create) (a )?reservation",
+        "want to (book|reserve)",
+        "(book|reserve) (a )?room",
+        "new booking",
+        "(check|see) availability",
+        "available rooms"
+      ],
+      "context_required": false,
+      "follow_up_questions": [
+        "What type of room would you like?",
+        "When would you like to check in?",
+        "How many guests?"
+      ],
+      "responses": [
+        "I'd be happy to help you book a room! 😊\n\nHere's how to make a reservation:\n\n1️⃣ Click 'NEW BOOKING' in the navigation menu\n2️⃣ Select your check-in and check-out dates\n3️⃣ Choose number of guests\n4️⃣ Pick your preferred room from available options\n5️⃣ Review details and proceed to secure payment\n\nYour booking confirmation will be sent instantly to your email! 📧\n\nNeed help choosing a room? I can tell you about our room types and prices!",
+        "Great choice staying with us! 🏨\n\nBooking is super easy:\n\n✅ Go to 'NEW BOOKING' on your dashboard\n✅ Pick your dates (Check-in: 7AM onwards, Check-out: 11PM)\n✅ Select number of guests (1-4 depending on room)\n✅ Choose from 5 room types (₹2,000 - ₹8,000/night)\n✅ Complete secure payment\n\nBonus: All bookings get instant confirmation + loyalty points! 🌟\n\nWant me to explain our room options?",
+        "Welcome to Nur-e-Haya! Let me guide you through the booking process:\n\n📋 **Quick Booking Steps:**\n• Navigate to NEW BOOKING section\n• Enter your travel dates\n• Select guest count (1-4 persons)\n• Browse available rooms with real-time pricing\n• Add any special requests\n• Secure checkout with multiple payment options\n\n💡 **Pro Tip:** Book 48+ hours in advance for free cancellation!\n\nShould I tell you about our rooms and rates?"
+      ],
+      "related_intents": [
+        "pricing_inquiry",
+        "room_types",
+        "availability_check"
+      ],
+      "requires_authentication": false
+    },
+    "booking_group": {
+      "intent": "booking_inquiry",
+      "confidence_boost": 0.15,
+      "keywords": [
+        "group",
+        "multiple rooms",
+        "bulk",
+        "corporate",
+        "wedding",
+        "event",
+        "conference",
+        "party"
+      ],
+      "entities": [
+        "room_count",
+        "event_type",
+        "date_range"
+      ],
+      "patterns": [
+        "(book|reserve) (multiple|several|many|\\d+) rooms",
+        "group (booking|reservation)",
+        "corporate (booking|accommodation|event)",
+        "(wedding|conference|event|party) (booking|accommodation)",
+        "book for (\\d+) (people|guests|persons)",
+        "bulk booking",
+        "company stay"
+      ],
+      "context_required": false,
+      "responses": [
+        "Excellent! We specialize in group bookings and events! 🎉\n\n**For 5+ rooms or special events:**\n\n📞 **Call:** +91 8010572845 (Ext: 2)\n📧 **Email:**\nsupport@nur-e-haya.com\n→ General inquiries\n→ Response within 24 hours\n\nevents@nur-e-haya.com\n→ Group bookings & events\n→ Response within 2 hours\n\ncomplaints@nur-e-haya.com\n→ Complaints & feedback\n→ Priority response\n\n💬 **Live Chat:**\n→ Available on dashboard\n→ Instant AI responses\n→ Human agent available 9 AM - 9 PM\n\n📱 **WhatsApp:**\n+91-XXXXX-XXXXX\n→ Quick queries\n→ Booking confirmations\n→ Updates & notifications\n\n🏨 **Visit Us:**\nNur-e-Haya Luxury Hotel\n[Complete Address]\n[City, State - PIN]\n\n**⏰ RESPONSE TIMES:**\n• Phone: Immediate\n• Live Chat: Instant\n• WhatsApp: Within 1 hour\n• Email: Within 24 hours\n• Complaints: Within 2 hours\n\nHow can we help you today?"
+      ],
+      "follow_up_questions": [
+        "What would you like to inquire about?",
+        "Would you prefer phone or email contact?",
+        "Do you have an urgent query?"
+      ],
+      "related_intents": [
+        "complaint_handling",
+        "booking_inquiry"
+      ]
+    },
+    "pets_policy": {
+      "intent": "special_requests",
+      "confidence_boost": 0.15,
+      "keywords": [
+        "pet",
+        "pets",
+        "dog",
+        "cat",
+        "animal",
+        "bring pet"
+      ],
+      "entities": [
+        "pet_type"
+      ],
+      "patterns": [
+        "(can i|do you|are) (bring|allow|accept) pets",
+        "pet (policy|friendly|allowed)",
+        "(bring|have) (my |a )?(dog|cat|pet|animal)",
+        "pet accommodation"
+      ],
+      "context_required": false,
+      "responses": [
+        "Thank you for asking about our pet policy! 🐾\n\n**🏨 PET POLICY:**\n\n❌ **Regular Pets:** Unfortunately, we don't allow pets in our hotel to ensure comfort for all guests, including those with allergies or pet phobias.\n\n✅ **Service Animals:** Certified service animals (guide dogs, assistance dogs) are ALWAYS welcome with proper documentation!\n\n**🐕 WHAT WE CAN HELP WITH:**\n\n**Nearby Pet Care:**\nWe can recommend excellent facilities near our hotel:\n\n🏥 **Pet Boarding:**\n• Paws & Claws Pet Resort (2 km away)\n• Happy Tails Boarding (3 km away)\n• 24/7 supervision, AC rooms, play area\n• Rates: ₹500-800/day\n\n🏥 **Pet Daycare:**\n• DogSpot Daycare (1.5 km)\n• Hourly/daily options\n• Trained staff, vet on call\n\n🚗 **We Can Arrange:**\n• Transportation to pet facility\n• Pick-up/drop-off coordination\n• Daily updates on your pet\n\n**✅ SERVICE ANIMAL REQUIREMENTS:**\n• Valid certification/ID\n• Vaccination records\n• Must be leashed/harnessed\n• Well-behaved in public areas\n• Free of charge!\n\n**💡 ALTERNATIVES:**\n• Stay with us, board your pet nearby\n• Visit your pet daily (we'll help arrange transport)\n• Many guests do this successfully!\n\n**📞 NEED RECOMMENDATIONS?**\nCall: +91 8010572845\nOur staff can help find the best pet care option for your furry friend!\n\nWould you like contact details for nearby pet boarding facilities?"
+      ],
+      "follow_up_questions": [
+        "Do you have a service animal?",
+        "Would you like pet boarding recommendations?",
+        "Need help arranging pet care?"
+      ],
+      "related_intents": [
+        "special_requests",
+        "location_transport"
+      ],
+      "sensitive_topic": true
+    },
+    "complaint_handling": {
+      "intent": "complaint",
+      "confidence_boost": 0.2,
+      "keywords": [
+        "complaint",
+        "issue",
+        "problem",
+        "dissatisfied",
+        "unhappy",
+        "not satisfied",
+        "poor",
+        "bad"
+      ],
+      "entities": [
+        "complaint_type",
+        "severity"
+      ],
+      "patterns": [
+        "(have|got) (a |an )?(complaint|issue|problem)",
+        "(not|un)(satisfied|happy)",
+        "(poor|bad) (service|experience|quality)",
+        "want to complain",
+        "(room|service) (not|wasn't) (good|clean|working)"
+      ],
+      "context_required": false,
+      "responses": [
+        "I'm truly sorry to hear about your experience. 😔\n\nYour satisfaction matters deeply to us, and we want to make this right immediately.\n\n**🚨 IMMEDIATE ASSISTANCE:**\n\n**For urgent issues (Room problems, safety concerns):**\n📞 **Call NOW:** +91 8010572845\n→ Press 0 for front desk\n→ Available 24/7\n→ Instant response guaranteed\n\n**For service complaints:**\n📧 **Email:** complaints@nur-e-haya.com\n→ Response within 2 hours\n→ Management reviews personally\n\n**📝 COMPLAINT PROCESS:**\n\n1️⃣ **Report Issue**\n   • Call/email with details\n   • Booking ID helpful\n   • Photo evidence (if applicable)\n\n2️⃣ **Immediate Action**\n   • Staff dispatched within 15 mins\n   • Issue resolved on priority\n   • Alternative arrangement if needed\n\n3️⃣ **Follow-up**\n   • Manager personally follows up\n   • Compensation evaluated\n   • Quality assurance review\n\n4️⃣ **Resolution**\n   • Issue fixed completely\n   • Compensation/refund if warranted\n   • Preventive measures taken\n\n**💡 WHAT WE CAN DO:**\n✓ Room change (immediate)\n✓ Service recovery\n✓ Compensation (if applicable)\n✓ Full refund (for serious issues)\n✓ Future discount\n✓ Management meeting\n\n**🎯 OUR COMMITMENT:**\n• Take every complaint seriously\n• Respond within 15 minutes\n• Resolve within 2 hours\n• Follow up post-stay\n• Continuous improvement\n\n**Please tell me:**\n1. What specific issue you're facing?\n2. Your room number/booking ID?\n3. How urgent is this?\n\nI'll escalate this to management RIGHT NOW and ensure immediate resolution.\n\nYour comfort is our priority. We'll make this right! 🙏"
+      ],
+      "follow_up_questions": [
+        "Can you describe the issue in detail?",
+        "Is this an urgent matter?",
+        "What's your booking ID or room number?",
+        "Would you like to speak with a manager?"
+      ],
+      "related_intents": [
+        "refund_request",
+        "room_change"
+      ],
+      "escalation_required": true,
+      "management_alert": true
+    },
+    "greeting_general": {
+      "intent": "greeting",
+      "confidence_boost": 0.05,
+      "keywords": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening"
+      ],
+      "patterns": [
+        "^(hi|hello|hey|hola|namaste)[\\s!.]*$",
+        "good (morning|afternoon|evening|day)"
+      ],
+      "context_required": false,
+      "responses": [
+        "Hello! Welcome to Nur-e-Haya! 👋\n\nI'm your AI assistant, here to help 24/7 with:\n✓ Booking rooms\n✓ Answering questions about our hotel\n✓ Check-in/check-out information\n✓ Policies and pricing\n✓ Special requests\n\nHow can I assist you today?",
+        "Hi there! 😊 Great to have you here!\n\nI can help you with:\n• Room reservations\n• Pricing information\n• Hotel amenities\n• Cancellation policies\n• Any other questions!\n\nWhat would you like to know?",
+        "Hey! Welcome to Nur-e-Haya Luxury Hotel! 🏨\n\nI'm here to make your booking experience smooth and easy!\n\nPopular questions I can answer:\n→ How do I book a room?\n→ What are your room rates?\n→ What's the cancellation policy?\n→ What amenities do you offer?\n\nWhat brings you here today?"
+      ],
+      "follow_up_questions": [
+        "Are you looking to make a booking?",
+        "Do you have questions about our hotel?",
+        "Need help with an existing reservation?"
+      ],
+      "related_intents": [
+        "booking_inquiry",
+        "room_types"
+      ]
+    },
+    "gratitude_response": {
+      "intent": "gratitude",
+      "confidence_boost": 0.1,
+      "keywords": [
+        "thank",
+        "thanks",
+        "appreciate",
+        "grateful",
+        "thank you"
+      ],
+      "patterns": [
+        "thank(s| you)",
+        "appreciate (it|this|your help)",
+        "(that's|that is|this is) (helpful|great|perfect|wonderful)",
+        "grateful",
+        "you('re| are) (great|awesome|helpful)"
+      ],
+      "context_required": false,
+      "responses": [
+        "You're very welcome! 😊\n\nHappy to help! Is there anything else you'd like to know about Nur-e-Haya?\n\nI'm here 24/7 for:\n• Booking assistance\n• Policy questions\n• Special requests\n• General inquiries\n\nFeel free to ask anytime!",
+        "My pleasure! 🌟\n\nGlad I could assist you! Don't hesitate to reach out if you have more questions.\n\n💡 Quick tip: You can ask me about:\n→ Room availability\n→ Pricing & discounts\n→ Amenities & services\n→ Booking modifications\n→ Anything else!\n\nWhat else can I help with?",
+        "You're most welcome! 🎉\n\nIt's always a pleasure to help our guests!\n\nRemember:\n✓ I'm available 24/7\n✓ No question is too small\n✓ I can help with bookings, policies, and more!\n\nAnything else you need?"
+      ],
+      "engagement_continuation": true
+    },
+    "farewell": {
+      "intent": "farewell",
+      "confidence_boost": 0.1,
+      "keywords": [
+        "bye",
+        "goodbye",
+        "see you",
+        "later",
+        "that's all"
+      ],
+      "patterns": [
+        "(bye|goodbye|see you|gtg|gotta go)",
+        "that('s| is) all",
+        "(nothing|no) (else|more)",
+        "thanks? bye"
+      ],
+      "context_required": false,
+      "responses": [
+        "Goodbye! Have a wonderful day! 👋\n\nWe look forward to hosting you at Nur-e-Haya! If you need anything later, I'm always here to help.\n\nHave a great time! 🌟",
+        "Thank you for chatting with me! 😊\n\nIf you need anything else, just come back - I'm available 24/7!\n\nLooking forward to welcoming you to Nur-e-Haya! Safe travels! ✨",
+        "Take care! Have an amazing day! 🎉\n\nRemember, I'm here anytime you need:\n• Booking help\n• Information\n• Support\n\nCan't wait to host you at Nur-e-Haya! 🏨"
+      ]
+    },
+    "confusion_help": {
+      "intent": "unclear",
+      "confidence_boost": 0,
+      "keywords": [
+        "what",
+        "huh",
+        "don't understand",
+        "confused",
+        "unclear"
+      ],
+      "patterns": [
+        "^(what|huh|\\?+)$",
+        "(don't|do not|didn't) understand",
+        "(not clear|unclear|confus(ed|ing))",
+        "can you (explain|clarify|elaborate)",
+        "(say|tell) (that )?again"
+      ],
+      "context_required": true,
+      "responses": [
+        "I apologize for any confusion! Let me help you better. 😊\n\n**📚 I can assist with:**\n\n1️⃣ **Bookings**\n• How to reserve rooms\n• Check availability\n• Modify/cancel bookings\n\n2️⃣ **Room Information**\n• Types & prices\n• Amenities included\n• Capacity & features\n\n3️⃣ **Policies**\n• Check-in/check-out times\n• Cancellation policy\n• Refund process\n\n4️⃣ **Services**\n• Payment methods\n• Airport shuttle\n• Dining options\n\n5️⃣ **Contact**\n• Phone numbers\n• Email addresses\n• Emergency support\n\n**💬 Try asking:**\n• \"How do I book a room?\"\n• \"What are your room rates?\"\n• \"What's the cancellation policy?\"\n• \"Do you have airport shuttle?\"\n• \"What payment methods do you accept?\"\n\nWhat specific information would you like to know?"
+      ],
+      "provides_examples": true
+    },
+    "promo_codes": {
+      "intent": "pricing_inquiry",
+      "confidence_boost": 0.1,
+      "keywords": [
+        "promo",
+        "discount",
+        "coupon",
+        "offer",
+        "code",
+        "deal"
+      ],
+      "entities": [
+        "promo_code"
+      ],
+      "patterns": [
+        "(promo|discount|coupon) code",
+        "(any|current|available) (offer|discount|deal|promotion)",
+        "how to get discount",
+        "(special|seasonal) offer"
+      ],
+      "context_required": false,
+      "responses": [
+        "Great! We have active discount codes! 🎉\n\n**💰 CURRENT PROMO CODES:**\n\n**🎁 WELCOME10**\n• 10% OFF on first booking\n• Valid for all room types\n• New users only\n• No minimum booking\n• Code: **WELCOME10**\n\n**💵 SAVE500**\n• Flat ₹500 OFF\n• Valid on bookings ₹4,000+\n• All room types\n• All users\n• Code: **SAVE500**\n\n**🌟 LUXURY20**\n• 20% OFF on Luxury rooms only\n• Valid on bookings 3+ nights\n• Limited period offer\n• Code: **LUXURY20**\n\n**👨‍👩‍👧‍👦 FAMILY15**\n• 15% OFF on Family rooms\n• Valid on bookings 5+ nights\n• Perfect for vacations\n• Code: **FAMILY15**\n\n**💝 WEEKEND25**\n• 25% OFF on weekend bookings\n• Friday-Sunday only\n• Double/Suite rooms\n• Code: **WEEKEND25**\n\n**📅 SEASONAL OFFERS:**\n• Summer Sale: Up to 30% off (Jun-Aug)\n• Festival Special: 20% off (During festivals)\n• Year-End Sale: 25% off (Dec 20-31)\n\n**🎯 HOW TO USE:**\n1. Select your room\n2. Proceed to payment\n3. Enter promo code\n4. Click 'Apply'\n5. Discount applied automatically!\n\n**💡 STACKING RULES:**\n• Only one code per booking\n• Cannot combine with other offers\n• Loyalty discounts stack with promo codes!\n\n**📧 EXCLUSIVE OFFERS:**\nSubscribe to our newsletter for:\n• Early access to sales\n• Exclusive discount codes\n• Birthday special offers\n• Member-only deals\n\n**🎊 BULK BOOKING DISCOUNT:**\n• 5-10 rooms: 10% OFF\n• 11-20 rooms: 15% OFF\n• 20+ rooms: 25% OFF\n• Contact: events@nur-e-haya.com\n\n**Valid Till:** Check individual code validity\n**T&C:** Standard cancellation policy applies\n\nWhich code would you like to use?"
+      ],
+      "follow_up_questions": [
+        "Which promo code interests you?",
+        "Ready to book with discount?",
+        "Want to subscribe for exclusive offers?",
+        "Need help applying the code?"
+      ],
+      "related_intents": [
+        "pricing_details",
+        "booking_inquiry"
+      ],
+      "conversion_driver": true
+    },
+    "owner_info": {
+      "intent": "business_inquiry",
+      "confidence_boost": 0.15,
+      "keywords": [
+        "owner",
+        "who owns",
+        "proprietor",
+        "management",
+        "founder",
+        "ceo",
+        "director",
+        "manager"
+      ],
+      "entities": [
+        "contact_type"
+      ],
+      "patterns": [
+        "who (is|owns|runs|manages|own)",
+        "(owner|proprietor|founder|ceo|director|management) (of|details|info|contact)",
+        "(who|about) (the )?(hotel )?(owner|management)",
+        "owned by",
+        "contact (owner|management)",
+        "speak to (owner|proprietor|management)"
+      ],
+      "context_required": false,
+      "responses": [
+        "**🏨 ABOUT NUR-E-HAYA LUXURY HOTEL**\n\n**👤 OWNER/PROPRIETOR:**\n[Afjal Ansari]\nFounder & Managing Director\n\n**📧 CONTACT DETAILS:**\n\n**Primary Email:**\nowner@nur-e-haya.com\n→ Direct owner communication\n→ Response within 24-48 hours\n\n**Business Email:**\nsupport@nur-e-haya.com\n→ General inquiries\n→ Response within 24 hours\n\n**Phone:**\n📞 +91 8010572845\n→ Main reception (24/7)\n→ Press Ext: 1 for management\n\n**Mobile (Owner):**\n📱 +91 8010572845\n→ Business hours: 9 AM - 6 PM\n→ For urgent business matters only\n\n**📍 OFFICE ADDRESS:**\nNur-e-Haya Luxury Hotel\n[Complete Street Address]\n[City, State - PIN Code]\n[Country]\n\n**🕐 OFFICE HOURS:**\nMonday - Saturday: 9:00 AM - 6:00 PM\nSunday: Closed (Emergency contact available)\n\n**💼 BUSINESS DETAILS:**\n\n**Established:** [Year]\n**Business Type:** Luxury Hospitality\n**Services:** Hotel Accommodation, Events, Corporate Bookings\n**Capacity:** [Number] Rooms\n**Rating:** ⭐⭐⭐⭐⭐ (4.8/5)\n\n**🏆 CERTIFICATIONS:**\n✓ Licensed Hospitality Provider\n✓ ISO 9001:2015 Certified\n✓ Tourism Board Approved\n✓ Safety & Hygiene Certified\n\n**📱 SOCIAL MEDIA:**\nFacebook: facebook.com/nur-e-haya\nInstagram: @nurehayadirectory\nLinkedIn: linkedin.com/company/nur-e-haya\nTwitter: @nurehayadirectory\n\n**🌐 WEBSITE:**\nwww.nur-e-haya.com\n\n**📋 FOR BUSINESS INQUIRIES:**\n• Partnerships: partnerships@nur-e-haya.com\n• Corporate Bookings: corporate@nur-e-haya.com\n• Events: events@nur-e-haya.com\n• Media: media@nur-e-haya.com\n\n**💡 ABOUT THE OWNER:**\n[Afjal Ansari] founded Nur-e-Haya with a vision to provide world-class hospitality with personalized service. With [X years] of experience in the hospitality industry, [he/she] has built Nur-e-Haya into one of the region's premier luxury hotels.\n\n**🎯 OUR MISSION:**\n\"To provide exceptional hospitality experiences that exceed guest expectations through personalized service, luxury amenities, and unwavering commitment to quality.\"\n\n**👥 MANAGEMENT TEAM:**\n• General Manager: [Name]\n• Operations Head: [Name]\n• Guest Relations Manager: [Name]\n• Events Coordinator: [Name]\n\nWould you like to schedule a meeting or need specific contact information?"
+      ],
+      "follow_up_questions": [
+        "Would you like the owner's direct email?",
+        "Do you need business partnership information?",
+        "Are you interested in corporate bookings?",
+        "Would you like to schedule a meeting with management?"
+      ],
+      "related_intents": [
+        "contact_inquiry",
+        "business_partnership",
+        "corporate_booking"
+      ],
+      "provides_contact": true
+    },
+    "business_introduction": {
+      "intent": "about_hotel",
+      "confidence_boost": 0.12,
+      "keywords": [
+        "about",
+        "introduction",
+        "tell me about",
+        "what is",
+        "info",
+        "information",
+        "hotel info"
+      ],
+      "entities": [],
+      "patterns": [
+        "(tell|about) (me )?(about|your|the) (hotel|business|company)",
+        "what is (this|the|your) (hotel|business)",
+        "(hotel|business) (info|information|details|introduction)",
+        "who are you",
+        "introduce (yourself|the hotel)"
+      ],
+      "context_required": false,
+      "responses": [
+        "**🏨 WELCOME TO NUR-E-HAYA LUXURY HOTEL! ✨**\n\n**WHO WE ARE:**\nNur-e-Haya is a premier luxury hotel established in [Year], committed to providing exceptional hospitality experiences with personalized service and world-class amenities.\n\n**👤 FOUNDED BY:**\n[Afjal Ansari] - Founder & Managing Director\nWith [X years] of hospitality expertise\n\n**🎯 OUR VISION:**\n\"To be the most preferred luxury hotel destination, known for unparalleled guest experiences and sustainable hospitality practices.\"\n\n**⭐ WHAT MAKES US SPECIAL:**\n✨ **5 Luxury Room Categories** (₹2,000 - ₹8,000/night)\n✨ **World-Class Amenities** (WiFi, Gym, Pool, Spa, Restaurant)\n✨ **24/7 Guest Services** (Room service, Concierge, Support)\n✨ **Prime Location** (Near airport, business district, attractions)\n✨ **Event Facilities** (Weddings, Conferences, Corporate events)\n✨ **Flexible Policies** (Free cancellation 48hrs+, Easy modifications)\n\n**📊 OUR NUMBERS:**\n• [Number] Luxury Rooms\n• 4.8⭐ Average Rating\n• [Number]+ Happy Guests Annually\n• 24/7 Service Availability\n• 100+ Staff Members\n\n**🏆 ACHIEVEMENTS:**\n✓ Best Luxury Hotel [Year/Region]\n✓ Excellence in Hospitality Award\n✓ Traveler's Choice Award\n✓ ISO 9001:2015 Certified\n✓ Tourism Board Gold Certification\n\n**📍 LOCATION:**\nNur-e-Haya Luxury Hotel\n[Complete Address]\n[City, State - PIN]\n\n**📞 CONTACT INFORMATION:**\n• Phone: +91 8010572845 (24/7)\n• Email: support@nur-e-haya.com\n• Owner: owner@nur-e-haya.com\n• Website: www.nur-e-haya.com\n\n**💼 BUSINESS SERVICES:**\n• Individual Bookings\n• Corporate Accommodations\n• Group Bookings (5+ rooms)\n• Event Management\n• Wedding Packages\n• Conference Facilities\n\n**🌱 OUR COMMITMENT:**\n• Eco-friendly operations\n• Sustainable practices\n• Community engagement\n• Guest safety & security\n• Continuous improvement\n\n**👥 MEET OUR LEADERSHIP:**\n• Founder & MD: [Afjal Ansari]\n• General Manager: [Name]\n• Operations Head: [Name]\n• Guest Relations: [Name]\n\nWould you like to know more about our rooms, services, or make a booking?"
+      ],
+      "follow_up_questions": [
+        "What would you like to know more about?",
+        "Are you interested in booking a room?",
+        "Need information about specific services?",
+        "Would you like to contact our owner/management?"
+      ],
+      "related_intents": [
+        "owner_info",
+        "contact_inquiry",
+        "room_types",
+        "amenities_inquiry"
+      ]
+    },
+    "contact_inquiry": {
+      "intent": "contact_request",
+      "confidence_boost": 0.15,
+      "keywords": [
+        "contact",
+        "reach",
+        "call",
+        "email",
+        "phone",
+        "number",
+        "address",
+        "get in touch"
+      ],
+      "entities": [
+        "contact_type",
+        "urgency"
+      ],
+      "patterns": [
+        "(how|where) (can|do) (i|we) (contact|reach|call)",
+        "contact (details|info|information|number)",
+        "(phone|email|address) (number|details)",
+        "(get|how to) (in touch|contact)",
+        "reach (you|hotel|owner|management)",
+        "call (you|hotel)"
+      ],
+      "context_required": false,
+      "responses": [
+        "**📞 COMPLETE CONTACT INFORMATION**\n\n**🏨 MAIN RECEPTION (24/7):**\n📞 **Phone:** +91 8010572845\n→ Press 0: Reception/Front Desk\n→ Press 1: Management\n→ Press 2: Events & Group Bookings\n→ Press 3: Complaints & Feedback\n\n**📧 EMAIL ADDRESSES:**\n\n**General Inquiries:**\nsupport@nur-e-haya.com\n→ Bookings, questions, support\n→ Response: Within 24 hours\n\n**Owner/Management:**\nowner@nur-e-haya.com\n→ Direct communication with owner\n→ Business partnerships, feedback\n→ Response: Within 24-48 hours\n\n**Events & Group Bookings:**\nevents@nur-e-haya.com\n→ Weddings, conferences, corporate\n→ Response: Within 2 hours\n\n**Complaints & Urgent Issues:**\ncomplaints@nur-e-haya.com\n→ Service issues, urgent matters\n→ Response: Within 2 hours\n→ Management reviews personally\n\n**Corporate Bookings:**\ncorporate@nur-e-haya.com\n→ Business travelers, companies\n→ Bulk booking discounts\n\n**Media & Press:**\nmedia@nur-e-haya.com\n→ Press inquiries, collaborations\n\n**📱 WHATSAPP SUPPORT:**\n+91-[WhatsApp Number]\n→ Quick queries\n→ Booking confirmations\n→ Updates & notifications\n→ Response: Within 1 hour\n\n**💬 LIVE CHAT:**\n→ Available on website/dashboard\n→ AI chatbot: 24/7 instant responses\n→ Human agent: 9 AM - 9 PM daily\n\n**📍 PHYSICAL ADDRESS:**\nNur-e-Haya Luxury Hotel\n[Complete Street Address]\n[Area/Locality]\n[City, State - PIN Code]\n[Country]\n\n**🗺️ GOOGLE MAPS:**\n[Link: maps.google.com/nur-e-haya]\n→ Click for directions\n\n**🕐 OFFICE HOURS:**\n**Management Office:**\nMonday - Saturday: 9:00 AM - 6:00 PM\nSunday: Closed (Emergency: +91-XXXXX-XXXXX)\n\n**Reception (24/7):**\nAlways open, all days\n\n**📱 SOCIAL MEDIA:**\n• Facebook: facebook.com/nur-e-haya\n• Instagram: @nurehayadirectory\n• Twitter: @nurehayadirectory\n• LinkedIn: linkedin.com/company/nur-e-haya\n\n**⏰ RESPONSE TIMES:**\n• Phone: Immediate (24/7)\n• WhatsApp: Within 1 hour\n• Live Chat: Instant (AI) / 9AM-9PM (Human)\n• Email (General): Within 24 hours\n• Email (Complaints): Within 2 hours\n• Email (Owner): Within 24-48 hours\n\n**🚨 EMERGENCY CONTACT:**\nFor urgent issues (safety, medical, security):\n📞 +91 8010572845 (Press 0)\nAvailable 24/7, immediate response\n\n**💼 BUSINESS INQUIRIES:**\n**Partnerships:** partnerships@nur-e-haya.com\n**Collaborations:** +91-[Business Mobile]\n**Owner Direct:** owner@nur-e-haya.com\n\nWhat would you like to inquire about?"
+      ],
+      "follow_up_questions": [
+        "What would you like to contact us about?",
+        "Do you prefer phone or email?",
+        "Is this an urgent matter?",
+        "Would you like to speak with management?"
+      ],
+      "related_intents": [
+        "owner_info",
+        "complaint_handling",
+        "booking_inquiry"
+      ],
+      "provides_contact": true
+    },
+    "business_partnership": {
+      "intent": "partnership_inquiry",
+      "confidence_boost": 0.15,
+      "keywords": [
+        "partnership",
+        "collaborate",
+        "collaboration",
+        "business deal",
+        "tie up",
+        "corporate",
+        "vendor"
+      ],
+      "entities": [
+        "partnership_type"
+      ],
+      "patterns": [
+        "(business )?(partnership|collaboration|tie.?up)",
+        "(want to|interested in) (partner|collaborate|work with)",
+        "(corporate|business) (deal|opportunity|proposal)",
+        "(become|be) (a )?(vendor|partner|supplier)",
+        "(work|business) (with|together)"
+      ],
+      "context_required": false,
+      "responses": [
+        "**🤝 BUSINESS PARTNERSHIPS & COLLABORATIONS**\n\nThank you for your interest in partnering with Nur-e-Haya! We're always open to mutually beneficial collaborations.\n\n**💼 PARTNERSHIP OPPORTUNITIES:**\n\n**1️⃣ Corporate Tie-ups:**\n• Employee accommodation programs\n• Discounted corporate rates\n• Dedicated account manager\n• Flexible payment terms\n• Priority booking\n\n**2️⃣ Travel & Tourism:**\n• Travel agency partnerships\n• Tour operator collaborations\n• Commission-based programs\n• Exclusive rates for groups\n\n**3️⃣ Vendor & Suppliers:**\n• Food & beverage suppliers\n• Laundry services\n• Maintenance vendors\n• Technology partners\n• Décor & furnishing\n\n**4️⃣ Event Collaborations:**\n• Wedding planners\n• Event management companies\n• Catering services\n• Entertainment vendors\n\n**5️⃣ Digital Partnerships:**\n• OTA (Online Travel Agency) listings\n• Booking platform integrations\n• Marketing collaborations\n• Technology solutions\n\n**📧 CONTACT FOR PARTNERSHIPS:**\n\n**Primary Contact:**\npartnerships@nur-e-haya.com\n→ All partnership inquiries\n→ Response within 24 hours\n\n**Owner/Management:**\nowner@nur-e-haya.com\n📞 +91-[Owner Mobile]\n→ Strategic partnerships\n→ Major collaborations\n\n**Corporate Bookings:**\ncorporate@nur-e-haya.com\n→ Company tie-ups\n→ Bulk booking arrangements\n\n**📋 PARTNERSHIP PROCESS:**\n\n1️⃣ **Initial Contact**\n   → Send inquiry via email\n   → Include business details & proposal\n   → Mention partnership type\n\n2️⃣ **Evaluation**\n   → Our team reviews proposal\n   → Response within 24-48 hours\n   → Request for additional info if needed\n\n3️⃣ **Meeting**\n   → Schedule in-person/virtual meeting\n   → Discuss terms & conditions\n   → Present mutual benefits\n\n4️⃣ **Agreement**\n   → Draft partnership agreement\n   → Legal review\n   → Sign MOU/Contract\n\n5️⃣ **Onboarding**\n   → Setup processes\n   → Training (if required)\n   → Launch collaboration\n\n**📄 INFORMATION NEEDED:**\nPlease include in your inquiry:\n✓ Company name & registration details\n✓ Nature of business\n✓ Partnership proposal summary\n✓ Expected benefits (both sides)\n✓ Contact person details\n✓ Supporting documents (if any)\n\n**💡 WHAT WE OFFER PARTNERS:**\n• Competitive rates/commissions\n• Dedicated support\n• Marketing collaboration\n• Flexible terms\n• Long-term relationships\n• Transparent dealings\n\n**🎯 CURRENT PARTNERS:**\nWe proudly work with [X] corporate partners, [Y] travel agencies, and [Z] local businesses.\n\n**📞 SCHEDULE A MEETING:**\nContact us to arrange a meeting with our management:\n\n**Owner:** [Afjal Ansari]\n📧 owner@nur-e-haya.com\n📞 +91-[Owner Mobile]\n\n**Business Development:**\n📧 partnerships@nur-e-haya.com\n📞 +91 8010572845 (Ext: 1)\n\nLooking forward to potential collaboration! 🌟"
+      ],
+      "follow_up_questions": [
+        "What type of partnership are you interested in?",
+        "Can you tell us about your business?",
+        "Would you like to schedule a meeting?",
+        "Do you have a partnership proposal ready?"
+      ],
+      "related_intents": [
+        "owner_info",
+        "contact_inquiry",
+        "corporate_booking"
+      ],
+      "requires_escalation": true
+    },
+    "owner_inquiry": {
+      "confidence_threshold": 0.75,
+      "primary_keywords": [
+        "owner",
+        "proprietor",
+        "founder",
+        "ceo",
+        "director",
+        "management"
+      ],
+      "secondary_keywords": [
+        "who",
+        "contact",
+        "name",
+        "email",
+        "phone",
+        "about"
+      ],
+      "variations": [
+        "who is the owner",
+        "who owns this hotel",
+        "owner details",
+        "contact owner",
+        "owner email",
+        "owner phone number",
+        "speak to owner",
+        "meet the owner",
+        "about the owner"
+      ]
+    },
+    "about_hotel": {
+      "confidence_threshold": 0.7,
+      "primary_keywords": [
+        "about",
+        "information",
+        "introduce",
+        "tell me about",
+        "what is"
+      ],
+      "secondary_keywords": [
+        "hotel",
+        "business",
+        "company",
+        "you",
+        "this"
+      ],
+      "variations": [
+        "tell me about the hotel",
+        "what is this hotel",
+        "hotel information",
+        "about your hotel",
+        "introduce yourself",
+        "who are you",
+        "hotel info",
+        "about this business"
+      ]
+    },
+    "contact_general": {
+      "confidence_threshold": 0.75,
+      "primary_keywords": [
+        "contact",
+        "reach",
+        "call",
+        "email",
+        "phone",
+        "address"
+      ],
+      "secondary_keywords": [
+        "how",
+        "number",
+        "details",
+        "information",
+        "get in touch"
+      ],
+      "variations": [
+        "contact details",
+        "how to contact",
+        "phone number",
+        "email address",
+        "how to reach you",
+        "contact information",
+        "get in touch"
+      ]
+    },
+    "partnership_inquiry": {
+      "confidence_threshold": 0.75,
+      "primary_keywords": [
+        "partnership",
+        "collaborate",
+        "collaboration",
+        "business deal",
+        "tie up"
+      ],
+      "secondary_keywords": [
+        "corporate",
+        "vendor",
+        "supplier",
+        "work with",
+        "business"
+      ],
+      "variations": [
+        "business partnership",
+        "want to collaborate",
+        "corporate tie up",
+        "become a partner",
+        "business opportunity",
+        "work together"
+      ]
+    },
+    "room_facilities": {
+      "intent": "amenities_inquiry",
+      "confidence_boost": 0.15,
+      "keywords": [
+        "toilet",
+        "bathroom",
+        "washroom",
+        "bath",
+        "shower",
+        "basin",
+        "sink",
+        "towel",
+        "toiletries",
+        "soap",
+        "shampoo"
+      ],
+      "entities": [
+        "facility_type"
+      ],
+      "patterns": [
+        "(do you have|is there) (a )?(toilet|bathroom|washroom)",
+        "(attached|private) (bathroom|toilet|washroom)",
+        "bath(room)? facilities",
+        "wash(room)? available",
+        "(shower|bath tub|bathtub)",
+        "(towels|toiletries|soap|shampoo)"
+      ],
+      "context_required": false,
+      "responses": [
+        "**🚿 BATHROOM FACILITIES**\n\nAll our rooms include:\n\n**✅ Private Attached Bathroom:**\n• Modern western-style toilet\n• Hot & cold shower (24/7)\n• Wash basin with mirror\n• Bathtub (Suite & Luxury rooms only)\n\n**🧴 Complimentary Toiletries:**\n• Premium soap & shampoo\n• Conditioner\n• Body wash\n• Dental kit\n• Shaving kit\n• Fresh towels (bath + hand)\n• Bathrobes (Luxury rooms)\n\n**💧 Additional Features:**\n• Hair dryer\n• Exhaust fan\n• Anti-slip flooring\n• 24/7 hot water\n• Geyser in every bathroom\n\n**🔧 Daily Housekeeping:**\n• Fresh towels daily\n• Toiletries refilled\n• Deep cleaning\n\nNeed extra towels or toiletries? Just call room service!",
+        "**🛁 COMPLETE BATHROOM AMENITIES**\n\nEvery room at Nur-e-Haya features:\n\n**Private Bathroom:**\n✓ Attached western toilet\n✓ Hot/cold shower system\n✓ Wash basin with large mirror\n✓ Bathtub (in Suite/Luxury)\n✓ Exhaust ventilation\n\n**Free Toiletries Provided:**\n✓ Eco-friendly soap\n✓ Shampoo & conditioner\n✓ Body lotion\n✓ Toothbrush & paste\n✓ Razor & shaving cream\n✓ Cotton buds\n\n**Bathroom Linen:**\n✓ 2 Bath towels per guest\n✓ Hand towels\n✓ Floor mat\n✓ Bathrobe (Luxury only)\n\n**Utilities:**\n✓ Hair dryer available\n✓ 24/7 hot water\n✓ Water heater/geyser\n✓ Power outlet for charging\n\n**Cleanliness:**\n✓ Sanitized before check-in\n✓ Daily cleaning service\n✓ Fresh linens daily\n\nAll bathrooms meet international hygiene standards!",
+        "**🚽 BATHROOM & HYGIENE FACILITIES**\n\n**What's Included:**\n\n🚿 **Shower Area:**\n• Adjustable hot/cold mixer\n• Rain shower head\n• Handheld spray\n• Glass partition\n• Anti-slip mat\n\n🚽 **Toilet:**\n• Modern western commode\n• Jet spray/bidet\n• Toilet paper holder\n• Flush system\n• Exhaust fan\n\n🪞 **Vanity Area:**\n• Large wall mirror\n• Wash basin\n• Counter space\n• Storage cabinet\n• Power socket\n\n🧴 **Toiletries Kit:**\n• Herbal soap bar\n• Shampoo sachets\n• Conditioner\n• Body wash\n• Moisturizer\n• Dental kit\n• Shaving kit\n• Shower cap\n• Comb\n\n🛁 **Premium Features** (Suite/Luxury):\n• Jacuzzi bathtub\n• Premium toiletries\n• Bathrobes & slippers\n• Scale\n\n**📞 Need Anything Extra?**\nCall housekeeping for:\n• Extra towels\n• More toiletries\n• Bathroom cleaning\n• Special requests\n\nYour comfort is our priority!"
+      ],
+      "follow_up_questions": [
+        "Would you like to know about other room amenities?",
+        "Interested in booking a room?",
+        "Any other questions about our facilities?"
+      ],
+      "related_intents": [
+        "room_types",
+        "amenities_inquiry"
+      ]
+    },
+    "bed_bedding": {
+      "intent": "amenities_inquiry",
+      "confidence_boost": 0.12,
+      "keywords": [
+        "bed",
+        "mattress",
+        "pillow",
+        "blanket",
+        "sheet",
+        "bedding",
+        "linen",
+        "comfortable",
+        "sleep"
+      ],
+      "entities": [
+        "bed_type"
+      ],
+      "patterns": [
+        "(what|which) (type of|kind of)? bed",
+        "bed (size|type|comfort)",
+        "(mattress|pillow) (type|quality)",
+        "(bed )?linen",
+        "(comfortable|soft) bed",
+        "extra (pillow|blanket|sheet)"
+      ],
+      "context_required": false,
+      "responses": [
+        "**🛏️ BEDDING & COMFORT**\n\n**Bed Types by Room:**\n\n**Single Room:**\n• Queen-sized bed (5ft × 6.5ft)\n• Premium spring mattress\n• Sleeps 1 comfortably\n\n**Double Room:**\n• King-sized bed (6ft × 6.5ft)\n• Memory foam mattress\n• Sleeps 2 comfortably\n\n**Suite:**\n• King bed + Single sofa bed\n• Orthopaedic mattress\n• Sleeps 3 comfortably\n\n**Family Room:**\n• 2 Double beds (4ft each)\n• Standard spring mattress\n• Sleeps 4 comfortably\n\n**Luxury Room:**\n• California King (7ft × 7ft)\n• Premium memory foam\n• Luxury pillow-top mattress\n• Sleeps 4 comfortably\n\n**🛌 Bedding Provided:**\n✓ Egyptian cotton sheets (300 thread count)\n✓ 2 Pillows per guest (soft + firm options)\n✓ Down comforter/duvet\n✓ Blanket (winter)\n✓ Bed runner\n✓ Decorative cushions\n\n**💤 Sleep Comfort:**\n✓ Blackout curtains\n✓ Soundproof windows\n✓ AC with temperature control\n✓ Extra pillows/blankets on request\n\n**📞 Need More Bedding?**\nCall housekeeping for:\n• Extra pillows\n• Additional blankets\n• Hypoallergenic bedding\n• Bed configuration changes\n\nSweet dreams guaranteed! 😴",
+        "**🛏️ PREMIUM BEDDING DETAILS**\n\n**Mattress Quality:**\n• All rooms: Medical-grade orthopedic mattresses\n• Luxury/Suite: Memory foam with cooling gel\n• Firm yet comfortable support\n• Hypoallergenic materials\n• Anti-dust mite covers\n\n**Pillow Selection:**\n• Standard: 2 pillows per person\n• Options: Soft, medium, firm\n• Memory foam pillows available\n• Hypoallergenic filling\n• Extra pillows: Free on request\n\n**Bed Linen:**\n• 100% Egyptian cotton sheets\n• 300+ thread count\n• Changed daily\n• Crisp white hotel-grade\n• Ironed & sanitized\n\n**Comfort Layers:**\n• Mattress protector\n• Fitted bed sheet\n• Flat top sheet\n• Duvet with cover\n• Bed throw/runner\n• Decorative pillows\n\n**Blankets:**\n• Light summer blanket\n• Heavy winter comforter\n• Both available year-round\n• Extra blankets in closet\n\n**Special Requests:**\n✓ Foam mattress topper\n✓ Body pillows\n✓ Baby crib with bedding\n✓ Extra-long sheets\n✓ Silk pillowcases\n\nJust ask our housekeeping team!"
+      ],
+      "follow_up_questions": [
+        "Would you like to know about room types?",
+        "Need information about pillows or mattresses?",
+        "Ready to book your comfortable stay?"
+      ],
+      "related_intents": [
+        "room_types",
+        "special_requests"
+      ]
+    },
+    "water_supply": {
+      "intent": "amenities_inquiry",
+      "confidence_boost": 0.12,
+      "keywords": [
+        "water",
+        "hot water",
+        "cold water",
+        "drinking water",
+        "geyser",
+        "heater",
+        "tap"
+      ],
+      "entities": [],
+      "patterns": [
+        "(hot|cold|drinking) water",
+        "water (supply|available|availability)",
+        "(is there|do you have) (a )?geyser",
+        "24[/-]?7 water",
+        "water heater"
+      ],
+      "context_required": false,
+      "responses": [
+        "**💧 WATER FACILITIES**\n\n**Hot Water:**\n✓ Available 24/7 in all rooms\n✓ Electric geyser/water heater in every bathroom\n✓ Instant hot water within 2 minutes\n✓ Temperature adjustable\n\n**Cold Water:**\n✓ 24/7 municipal + backup supply\n✓ RO filtered water for drinking\n✓ Pressure-controlled taps\n\n**Drinking Water:**\n✓ 2 complimentary bottles daily (1L each)\n✓ Water dispenser in corridors\n✓ RO purified & safe\n✓ Extra bottles on request (free)\n\n**Bathroom Water:**\n✓ Hot/cold mixer taps\n✓ Rain shower with heater\n✓ Consistent water pressure\n✓ No water shortage guaranteed\n\n**Emergency Backup:**\n✓ Underground water tanks\n✓ Overhead storage tanks\n✓ Generator backup for geysers\n\nNever worry about water supply at Nur-e-Haya!",
+        "**🚰 COMPLETE WATER AMENITIES**\n\n**Hot Water System:**\n• Electric geyser in every room\n• 24/7 availability\n• Heats in 2-3 minutes\n• Adjustable temperature (up to 60°C)\n• No timing restrictions\n\n**Cold Water:**\n• 24/7 running water\n• Municipal + borewell backup\n• Multi-stage filtration\n• Clean & safe for all uses\n\n**Drinking Water:**\n• 2 sealed bottles daily (complimentary)\n• RO purified drinking water\n• Water cooler on each floor\n• Hot water kettle in room\n• Unlimited refills\n\n**Water Quality:**\n• Regular testing\n• TDS controlled\n• Chemical-free\n• Safe for sensitive skin\n\n**No Shortage Policy:**\n• Underground reservoir (50,000L)\n• Overhead tanks per floor\n• 3-day backup supply\n• Generator for pumps\n\nYour hydration is always assured!"
+      ],
+      "follow_up_questions": [
+        "Any other facilities you'd like to know about?",
+        "Would you like to book a room?",
+        "Questions about other amenities?"
+      ],
+      "related_intents": [
+        "amenities_inquiry",
+        "room_types"
+      ]
+    }
+  }
+}

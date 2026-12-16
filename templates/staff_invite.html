@@ -10,10 +10,12 @@
         {% if not invite %}
         <!-- Section B.4: Invalid/expired token state -->
         <div style="text-align: center; padding: 20px 0;">
-            <div style="width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, var(--bad) 15%, transparent); border: 2px solid var(--danger-color); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">
+            <div
+                style="width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, var(--bad) 15%, transparent); border: 2px solid var(--danger-color); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">
                 <i class="fas fa-exclamation-circle" style="font-size: 28px; color: var(--danger-color);"></i>
             </div>
-            <h3 style="color: var(--text-bright); margin-bottom: 12px; font-family: 'Cinzel', serif; font-size: 20px;">Link Expired</h3>
+            <h3 style="color: var(--text-bright); margin-bottom: 12px; font-family: 'Cinzel', serif; font-size: 20px;">
+                Link Expired</h3>
             <p style="color: var(--text-primary); font-size: 14px; line-height: 1.6; margin-bottom: 24px;">
                 This invite link has expired — ask your admin to resend it.
             </p>
@@ -25,7 +27,12 @@
         <!-- Section B.4: Valid Invite Form -->
         <div class="invite-header">
             <div class="invite-logo">
-                <svg class="q-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 25V13.5C5 8 9 4 14 4s9 4 9 9.5V25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M10.5 25v-9.2c0-2 1.5-3.6 3.5-3.6s3.5 1.6 3.5 3.6V25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Nur-e-Haya
+                <svg class="q-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path d="M5 25V13.5C5 8 9 4 14 4s9 4 9 9.5V25" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" />
+                    <path d="M10.5 25v-9.2c0-2 1.5-3.6 3.5-3.6s3.5 1.6 3.5 3.6V25" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" />
+                </svg> Nur-e-Haya
             </div>
             <h2 class="invite-heading">Staff Invite Acceptance</h2>
             <div class="invite-badge-box">
@@ -43,42 +50,23 @@
             <!-- Name (pre-filled, editable per Section B.4) -->
             <div class="form-group">
                 <label class="form-label required" for="name">Your Name</label>
-                <input 
-                    type="text" 
-                    id="name" 
-                    name="name" 
-                    class="form-control" 
-                    value="{{ invite.name or '' }}" 
-                    required 
-                    autofocus
-                >
+                <input type="text" id="name" name="name" class="form-control" value="{{ invite.name or '' }}" required
+                    autofocus>
                 <div class="form-field-error" data-for="name"></div>
             </div>
 
             <!-- Email (read-only info) -->
             <div class="form-group">
                 <label class="form-label" style="opacity: 0.7;">Invited Email</label>
-                <input 
-                    type="email" 
-                    class="form-control" 
-                    value="{{ invite.email }}" 
-                    disabled 
-                    style="opacity: 0.6; cursor: not-allowed;"
-                >
+                <input type="email" class="form-control" value="{{ invite.email }}" disabled
+                    style="opacity: 0.6; cursor: not-allowed;">
             </div>
 
             <!-- Password (stricter staff policy: min 10 chars, 1 number, 1 symbol) -->
             <div class="form-group">
                 <label class="form-label required" for="password">Set Password</label>
-                <input 
-                    type="password" 
-                    id="password" 
-                    name="password" 
-                    class="form-control" 
-                    placeholder="••••••••••" 
-                    required 
-                    minlength="10"
-                >
+                <input type="password" id="password" name="password" class="form-control" placeholder="••••••••••"
+                    required minlength="10">
                 <div class="password-hint">
                     Staff policy: Minimum 10 characters, at least 1 number, and 1 symbol.
                 </div>
@@ -88,15 +76,8 @@
             <!-- Confirm Password -->
             <div class="form-group">
                 <label class="form-label required" for="confirm_password">Confirm Password</label>
-                <input 
-                    type="password" 
-                    id="confirm_password" 
-                    name="confirm_password" 
-                    class="form-control" 
-                    placeholder="••••••••••" 
-                    required 
-                    minlength="10"
-                >
+                <input type="password" id="confirm_password" name="confirm_password" class="form-control"
+                    placeholder="••••••••••" required minlength="10">
                 <div class="form-field-error" data-for="confirm_password"></div>
             </div>
 
@@ -112,52 +93,52 @@
 {% block extra_js %}
 {% if invite %}
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const inviteForm = document.getElementById('inviteForm');
-    
-    AppForm.bind(inviteForm, {
-        onSubmit: async (data, form) => {
-            // Confirm passwords match
-            if (data.password !== data.confirm_password) {
-                const confError = form.querySelector('.form-field-error[data-for="confirm_password"]');
-                const confField = form.querySelector('#confirm_password');
-                confField.classList.add('is-invalid');
-                if (confError) {
-                    confError.textContent = 'Passwords do not match.';
-                    confError.classList.add('visible');
+    document.addEventListener('DOMContentLoaded', () => {
+        const inviteForm = document.getElementById('inviteForm');
+
+        AppForm.bind(inviteForm, {
+            onSubmit: async (data, form) => {
+                // Confirm passwords match
+                if (data.password !== data.confirm_password) {
+                    const confError = form.querySelector('.form-field-error[data-for="confirm_password"]');
+                    const confField = form.querySelector('#confirm_password');
+                    confField.classList.add('is-invalid');
+                    if (confError) {
+                        confError.textContent = 'Passwords do not match.';
+                        confError.classList.add('visible');
+                    }
+                    Toast.error('Passwords do not match.');
+                    return;
                 }
-                Toast.error('Passwords do not match.');
-                return;
-            }
 
-            // Client-side staff password policy check (min 10 chars, 1 number, 1 symbol)
-            const hasNum = /\d/.test(data.password);
-            const hasSym = /[^a-zA-Z0-9]/.test(data.password);
-            if (data.password.length < 10 || !hasNum || !hasSym) {
-                const pwField = form.querySelector('#password');
-                const pwError = form.querySelector('.form-field-error[data-for="password"]');
-                pwField.classList.add('is-invalid');
-                if (pwError) {
-                    pwError.textContent = 'Must be at least 10 chars with at least 1 number and 1 symbol.';
-                    pwError.classList.add('visible');
+                // Client-side staff password policy check (min 10 chars, 1 number, 1 symbol)
+                const hasNum = /\d/.test(data.password);
+                const hasSym = /[^a-zA-Z0-9]/.test(data.password);
+                if (data.password.length < 10 || !hasNum || !hasSym) {
+                    const pwField = form.querySelector('#password');
+                    const pwError = form.querySelector('.form-field-error[data-for="password"]');
+                    pwField.classList.add('is-invalid');
+                    if (pwError) {
+                        pwError.textContent = 'Must be at least 10 chars with at least 1 number and 1 symbol.';
+                        pwError.classList.add('visible');
+                    }
+                    Toast.error('Please meet the staff password complexity requirements.');
+                    return;
                 }
-                Toast.error('Please meet the staff password complexity requirements.');
-                return;
+
+                const result = await AppAPI.post('/api/auth/invite/accept', {
+                    token: data.token,
+                    name: data.name,
+                    password: data.password
+                });
+
+                Toast.success('Account activated! Welcome to the team.');
+                setTimeout(() => {
+                    window.location.href = result.redirect || '/dashboard';
+                }, 800);
             }
-
-            const result = await AppAPI.post('/api/auth/invite/accept', {
-                token: data.token,
-                name: data.name,
-                password: data.password
-            });
-
-            Toast.success('Account activated! Welcome to the team.');
-            setTimeout(() => {
-                window.location.href = result.redirect || '/dashboard';
-            }, 800);
-        }
+        });
     });
-});
 </script>
 {% endif %}
 {% endblock %}

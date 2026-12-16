@@ -19,7 +19,8 @@
       <div class="nh-card mb-4">
         <div class="row g-3 align-items-center">
           <div class="col-md-8">
-            <input type="text" id="guestSearch" class="form-control" placeholder="Search by guest name, email, or phone number...">
+            <input type="text" id="guestSearch" class="form-control"
+              placeholder="Search by guest name, email, or phone number...">
           </div>
           <div class="col-md-4">
             <button class="btn-nh btn-nh-primary w-100" onclick="searchGuests()">
@@ -49,7 +50,7 @@
                 <td class="fw-bold">{{ g.name }}</td>
                 <td>{{ g.email }}</td>
                 <td><span class="badge-pill priority-medium">{{ g.stays or 1 }} stays</span></td>
-                <td class="fw-bold text-success">₹{{ (g.total_spend or 12000)|inr }}</td>
+                <td class="fw-bold text-success">₹{{ g.total_spend or 12000 }}</td>
                 <td>
                   {% if g.role == 'member' %}
                   <span class="badge-pill priority-high"><i class="fas fa-crown me-1"></i> VIP Member</span>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="spaBg" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#25201B"/>
+      <stop offset="1" stop-color="#150F0C"/>
+    </linearGradient>
+    <radialGradient id="spaGlow" cx="0.5" cy="0.48" r="0.48">
+      <stop offset="0" stop-color="#4DB3A9" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#4DB3A9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#spaBg)"/>
+  <circle cx="400" cy="230" r="220" fill="url(#spaGlow)"/>
+  <path d="M400 148c-18 32-18 68 0 96 18-28 18-64 0-96Zm-46 36c-6 28 8 56 36 68-8-26-20-50-36-68Zm92 0c-16 18-28 42-36 68 28-12 42-40 36-68Z" stroke="#4DB3A9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 278c24 10 52 15 80 15s56-5 80-15" stroke="#E0C39A" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="400" y="346" text-anchor="middle" fill="#D5C8B8" font-family="Inter,system-ui,sans-serif" font-size="16" letter-spacing="3">ROYAL SANCTUARIES · SPA &amp; WELLNESS</text>
+</svg>
