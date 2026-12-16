@@ -296,3 +296,6 @@ Continuous Integration runs both suites automatically via [`.github/workflows/ci
 
 ## 📄 License
 This project is open-source under the [MIT License](LICENSE).
+
+## Demo 
+[Click Here](https://hotel-management-system-lp6b.onrender.com)
