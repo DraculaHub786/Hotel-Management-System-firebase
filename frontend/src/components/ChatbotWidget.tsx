@@ -10,6 +10,10 @@ interface ChatMsg {
   suggestTransfer?: boolean;
 }
 
+function cleanDisplayText(raw: string): string {
+  return raw.replace(/\*\*/g, '').replace(/\*/g, '');
+}
+
 const WELCOME_MSG: ChatMsg = {
   from: 'bot',
   text: "Namaste! I'm your 24/7 Nur-e-Haya Digital Concierge. Ask about suites, specific dishes, spa slots, or check-in timings.",
@@ -178,7 +182,7 @@ export const ChatbotWidget: React.FC = () => {
                     whiteSpace: 'pre-line',
                   }}
                 >
-                  {m.text}
+                  {cleanDisplayText(m.text)}
                 </div>
 
                 {m.failedQuery && (

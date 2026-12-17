@@ -18,6 +18,7 @@ export interface SessionState {
   loading: boolean;
   apiUnreachable: boolean;
   authenticated: boolean;
+  readOnly: boolean;
   user: UserInfo | null;
   role: string;
   redirectUrl: string;
@@ -34,6 +35,7 @@ const AuthContext = createContext<SessionState>({
   loading: true,
   apiUnreachable: false,
   authenticated: false,
+  readOnly: false,
   user: null,
   role: 'guest',
   redirectUrl: '/',
@@ -51,6 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [apiUnreachable, setApiUnreachable] = useState(false);
   const [data, setData] = useState<Omit<SessionState, 'loading' | 'apiUnreachable' | 'refresh' | 'logout'>>({
     authenticated: false,
+    readOnly: false,
     user: null,
     role: 'guest',
     redirectUrl: '/',
@@ -68,6 +71,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (res?.csrf_token) setCsrfToken(res.csrf_token);
       setData({
         authenticated: Boolean(res?.authenticated),
+        readOnly: Boolean(res?.read_only),
         user: res?.user ?? null,
         role: res?.role || res?.user?.role || 'guest',
         redirectUrl: res?.redirect_url || '/dashboard',
@@ -79,7 +83,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
     } catch {
       setApiUnreachable(true);
-      setData((prev) => ({ ...prev, authenticated: false, user: null, role: 'guest' }));
+      setData((prev) => ({ ...prev, authenticated: false, readOnly: false, user: null, role: 'guest' }));
     } finally {
       setLoading(false);
     }

@@ -118,4 +118,21 @@ describe('SPA Landing & Mobile Shell', () => {
     fireEvent.click(screen.getByLabelText(/Send message/i));
     expect(await screen.findByText(/Abhyanga Full-Body Warm Herbal Oil Massage/i)).toBeInTheDocument();
   });
+
+  it('shows read-only demo accounts on /login even when demo_mode is false', async () => {
+    window.history.pushState({}, '', '/login');
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      headers: new Headers(),
+      text: async () => JSON.stringify({
+        ok: true,
+        data: { authenticated: false, read_only: false, role: 'guest', demo_mode: false, csrf_token: 'abc' },
+      }),
+    }) as any;
+
+    render(<App />);
+    expect(await screen.findByText(/Demo Accounts \(Read-Only Preview\)/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Preview Read-Only Demo/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Guest$/ })).toBeInTheDocument();
+  });
 });

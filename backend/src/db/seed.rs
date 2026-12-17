@@ -59,6 +59,15 @@ pub async fn seed_demo_data(db: &dyn DbBackend, cfg: &AppConfig, catalog: &Catal
     if !cfg.demo_mode || !db.is_memory() {
         return;
     }
+    seed_demo_records(db, &cfg.demo_password, catalog).await;
+}
+
+/// Seeds isolated in-memory collections with synthetic demo records for both Demo Mode
+/// and read-only preview sessions. Strictly refuses non-memory backends.
+pub async fn seed_demo_records(db: &dyn DbBackend, demo_password: &str, catalog: &CatalogData) {
+    if !db.is_memory() {
+        return;
+    }
 
     let now = Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
 
@@ -164,7 +173,7 @@ pub async fn seed_demo_data(db: &dyn DbBackend, cfg: &AppConfig, catalog: &Catal
         ("user@nur-e-haya.com", "Guest Traveler", "guest", None, 0.0, 0),
     ];
 
-    let pw_hash = hash_password(&cfg.demo_password);
+    let pw_hash = hash_password(demo_password);
     for (email, name, role, staff_role, discount, points) in demo_users {
         let mut u = Map::new();
         u.insert("email".into(), json!(email));

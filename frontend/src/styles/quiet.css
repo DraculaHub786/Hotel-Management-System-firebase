@@ -198,13 +198,17 @@ button, input, select, textarea {
 .brand-mark {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .brand-title {
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .sidebar-identity {
@@ -841,8 +845,16 @@ button, input, select, textarea {
   .sidebar { display: none; }
   .hamburger-btn { display: inline-flex; }
   .public-nav-links { display: none; }
-  .public-nav-inner { padding: 0 12px; }
-  .public-nav { height: 58px; }
+  .public-nav-inner { padding: 0 10px; gap: 6px; }
+  .public-nav { height: 56px; }
+  .public-nav-actions { gap: 6px; flex-shrink: 0; }
+  .public-nav .brand-mark { gap: 6px; }
+  .public-nav .brand-mark svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .public-nav .brand-title { font-size: 0.96rem; }
+  .public-nav .hamburger-btn { width: 40px; height: 40px; }
+  .public-nav .seg-pill button { padding: 4px 8px; }
+  .public-nav .icon-btn { width: 38px; height: 38px; min-width: 38px; }
+  .public-nav .btn-sm { padding: 6px 11px; min-height: 36px; font-size: 0.79rem; }
 
   .topbar {
     height: calc(56px + env(safe-area-inset-top));
@@ -957,6 +969,9 @@ button, input, select, textarea {
 @media (max-width: 359px) {
   .grid-kpis { grid-template-columns: 1fr; }
   .bottom-nav-item span { font-size: 0.62rem; }
+  .public-nav .brand-title { font-size: 0.88rem; }
+  .public-nav .brand-mark svg { width: 20px; height: 20px; }
+  .public-nav-reserve-btn { display: none; }
 }
 
 @media (max-height: 480px) and (max-width: 900px) {

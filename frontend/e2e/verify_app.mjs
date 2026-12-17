@@ -18,16 +18,31 @@ async function checkNoOverflowAndImages(page, vp, route, failures) {
     const brokenImgs = imgs
       .filter((im) => im.complete && im.naturalWidth === 0)
       .map((im) => im.getAttribute('src'));
+    const brandTitle = document.querySelector('.public-nav .brand-title');
+    let brandLines = 1;
+    let brandClipped = false;
+    if (brandTitle) {
+      const range = document.createRange();
+      range.selectNodeContents(brandTitle);
+      brandLines = range.getClientRects().length;
+      const r = brandTitle.getBoundingClientRect();
+      brandClipped = r.right > window.innerWidth || brandTitle.scrollWidth > brandTitle.clientWidth + 1;
+    }
     return {
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
       overflow: document.documentElement.scrollWidth > window.innerWidth,
       brokenImgs,
       imgCount: imgs.length,
+      brandLines,
+      brandClipped,
     };
   });
   if (metrics.overflow) {
     failures.push(`[${vp.name} ${vp.width}x${vp.height}] Horizontal overflow on ${route}: scrollWidth=${metrics.scrollWidth} > innerWidth=${metrics.innerWidth}`);
+  }
+  if (metrics.brandLines > 1 || metrics.brandClipped) {
+    failures.push(`[${vp.name}] Brand title wrapped or clipped on ${route}: lines=${metrics.brandLines} clipped=${metrics.brandClipped}`);
   }
   if (metrics.brokenImgs.length > 0) {
     failures.push(`[${vp.name}] Broken images on ${route}: ${JSON.stringify(metrics.brokenImgs)}`);
@@ -159,6 +174,12 @@ async function main() {
       await checkNoOverflowAndImages(page, { name: 'phone_360', width: 360, height: 800 }, adminRoute, failures);
     }
     report.flows.adminAndAccountsMobile = 'passed';
+
+    // 2e. Read-only Demo Preview Mode blocks writes cleanly
+    await page.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Preview Read-Only Demo (No Writes)' }).click();
+    await page.waitForSelector('text=/Demo Preview \\(Read-Only\\)/i', { timeout: 6000 });
+    report.flows.readOnlyDemoPreview = 'passed';
 
     if (flowErrors.length > 0) {
       failures.push(`Mobile E2E console/page errors: ${JSON.stringify(flowErrors)}`);

@@ -112,6 +112,95 @@ pub trait DbBackend: Send + Sync {
 
 pub type SharedDb = Arc<dyn DbBackend>;
 
+tokio::task_local! {
+    pub static DEMO_SANDBOX_ACTIVE: bool;
+}
+
+pub fn is_demo_sandbox_active() -> bool {
+    DEMO_SANDBOX_ACTIVE.try_with(|v| *v).unwrap_or(false)
+}
+
+/// Routes database calls to an isolated in-memory fake-data sandbox whenever
+/// the current request belongs to a read-only demo preview session.
+pub struct RoutingDb {
+    pub primary: SharedDb,
+    pub demo_sandbox: SharedDb,
+}
+
+impl RoutingDb {
+    pub fn new(primary: SharedDb, demo_sandbox: SharedDb) -> Self {
+        Self {
+            primary,
+            demo_sandbox,
+        }
+    }
+
+    fn active(&self) -> &dyn DbBackend {
+        if is_demo_sandbox_active() {
+            self.demo_sandbox.as_ref()
+        } else {
+            self.primary.as_ref()
+        }
+    }
+}
+
+#[async_trait]
+impl DbBackend for RoutingDb {
+    fn is_memory(&self) -> bool {
+        self.active().is_memory()
+    }
+
+    async fn get_doc(&self, col: &str, id: &str) -> Result<Option<Document>, String> {
+        self.active().get_doc(col, id).await
+    }
+
+    async fn set_doc(&self, col: &str, id: &str, data: Map<String, Value>) -> Result<(), String> {
+        if is_demo_sandbox_active() {
+            return Err("Demo preview accounts are read-only. Changes cannot be saved.".into());
+        }
+        self.primary.set_doc(col, id, data).await
+    }
+
+    async fn update_doc(
+        &self,
+        col: &str,
+        id: &str,
+        updates: Map<String, Value>,
+    ) -> Result<Option<Document>, String> {
+        if is_demo_sandbox_active() {
+            return Err("Demo preview accounts are read-only. Changes cannot be saved.".into());
+        }
+        self.primary.update_doc(col, id, updates).await
+    }
+
+    async fn add_doc(&self, col: &str, data: Map<String, Value>) -> Result<String, String> {
+        if is_demo_sandbox_active() {
+            return Err("Demo preview accounts are read-only. Changes cannot be saved.".into());
+        }
+        self.primary.add_doc(col, data).await
+    }
+
+    async fn delete_doc(&self, col: &str, id: &str) -> Result<bool, String> {
+        if is_demo_sandbox_active() {
+            return Err("Demo preview accounts are read-only. Changes cannot be saved.".into());
+        }
+        self.primary.delete_doc(col, id).await
+    }
+
+    async fn stream(&self, col: &str) -> Result<Vec<Document>, String> {
+        self.active().stream(col).await
+    }
+
+    async fn query(
+        &self,
+        col: &str,
+        filters: Vec<Filter>,
+        limit: Option<usize>,
+    ) -> Result<Vec<Document>, String> {
+        self.active().query(col, filters, limit).await
+    }
+}
+
 pub fn matches_filters(doc: &Document, filters: &[Filter]) -> bool {
     for f in filters {
         let field_val = doc.data.get(&f.field).unwrap_or(&Value::Null);

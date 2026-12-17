@@ -21,6 +21,8 @@ pub fn router() -> Router<AppState> {
         .route("/api/auth/session", get(get_session_info))
         .route("/api/auth/login", post(login_api))
         .route("/api/login", post(login_api))
+        .route("/api/auth/demo-login", post(demo_login_api))
+        .route("/api/demo-login", post(demo_login_api))
         .route("/api/auth/register", post(register_api))
         .route("/api/register", post(register_api))
         .route("/api/auth/google", post(google_auth_api))
@@ -80,6 +82,7 @@ async fn get_session_info(State(state): State<AppState>, headers: HeaderMap) -> 
             "role": role,
             "redirect_url": if sess.user_email.is_some() { get_role_redirect(&role) } else { "/" },
             "csrf_token": csrf,
+            "read_only": sess.read_only,
             "demo_mode": state.config.demo_mode,
             "demo_password": demo_pw,
             "google_client_id": state.config.google_client_id,
@@ -173,6 +176,7 @@ async fn login_api(
         .map(str::to_string)
         .or_else(|| Some("prop_1".to_string()));
     sess.user_phone = user_doc.get_str("phone").map(str::to_string);
+    sess.read_only = false;
     sess.exp = Utc::now().timestamp() + 86400 * 7;
 
     let redirect_url = get_role_redirect(&role);
@@ -182,10 +186,83 @@ async fn login_api(
             "user": sanitize_user_doc(&user_doc),
             "role": role,
             "staff_role": staff_role,
+            "read_only": false,
             "redirect": redirect_url,
             "redirect_url": redirect_url,
             "csrf_token": sess.csrf_token,
             "message": format!("Welcome back, {name}!")
+        }
+    });
+    Ok(with_cookie(&sess, &state, payload))
+}
+
+/// Signs into an isolated, strictly read-only fake-data sandbox session.
+/// Works safely even when production Firebase is enabled (`DEMO_MODE=false`),
+/// because the session can never read real DB records or execute any mutations.
+async fn demo_login_api(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Response, AppError> {
+    let portal = body
+        .get("portal")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_ascii_lowercase();
+    let default_email = if portal == "staff" {
+        "frontdesk@nur-e-haya.com"
+    } else {
+        "user@nur-e-haya.com"
+    };
+    let email = body
+        .get("email")
+        .and_then(|v| v.as_str())
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or(default_email)
+        .to_ascii_lowercase();
+
+    let docs = state
+        .demo_sandbox
+        .query("users", vec![Filter::eq("email", email.clone())], Some(1))
+        .await
+        .map_err(AppError::internal)?;
+
+    let Some(user_doc) = docs.into_iter().next() else {
+        return Err(AppError::bad_request("Unknown demo preview account."));
+    };
+
+    let role = user_doc.get_str("role").unwrap_or("guest").to_string();
+    let staff_role = user_doc.get_str("staff_role").map(str::to_string);
+    let mut sess = state.session(&headers);
+    sess.ensure_csrf();
+    let name = user_doc
+        .get_str("name")
+        .or_else(|| user_doc.get_str("username"))
+        .unwrap_or(&email)
+        .to_string();
+    sess.user_email = Some(email.clone());
+    sess.user_name = Some(name.clone());
+    sess.user_role = Some(role.clone());
+    sess.staff_role = staff_role.clone();
+    sess.property_id = Some("prop_1".to_string());
+    sess.user_phone = user_doc.get_str("phone").map(str::to_string);
+    sess.read_only = true;
+    sess.exp = Utc::now().timestamp() + 86400 * 7;
+
+    let redirect_url = get_role_redirect(&role);
+    let payload = json!({
+        "ok": true,
+        "data": {
+            "user": sanitize_user_doc(&user_doc),
+            "role": role,
+            "staff_role": staff_role,
+            "read_only": true,
+            "redirect": redirect_url,
+            "redirect_url": redirect_url,
+            "csrf_token": sess.csrf_token,
+            "message": format!("Entered read-only demo view as {name} (no edits allowed).")
         }
     });
     Ok(with_cookie(&sess, &state, payload))

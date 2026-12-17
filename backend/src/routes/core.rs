@@ -428,8 +428,10 @@ async fn chatbot_message_api(
     entry.insert("confidence".into(), res["confidence"].clone());
     entry.insert("timestamp".into(), json!(now));
     entry.insert("created_at".into(), json!(now));
-    if let Err(e) = state.db.add_doc("chat_history", entry).await {
-        warn!("Could not persist chat history: {e}");
+    if !sess.read_only {
+        if let Err(e) = state.db.add_doc("chat_history", entry).await {
+            warn!("Could not persist chat history: {e}");
+        }
     }
 
     let mut hdrs = HeaderMap::new();

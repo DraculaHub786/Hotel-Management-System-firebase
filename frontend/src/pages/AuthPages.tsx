@@ -35,6 +35,25 @@ export const LoginPage: React.FC = () => {
   const [showPw, setShowPw] = useState(false);
   const [busy, setBusy] = useState(false);
 
+  const demoPreviewLogin = async (targetEmail?: string, targetPortal?: 'guest' | 'staff') => {
+    setBusy(true);
+    try {
+      const p = targetPortal || portal;
+      const chosenEmail = (targetEmail || email || (p === 'staff' ? 'frontdesk@nur-e-haya.com' : 'user@nur-e-haya.com')).trim();
+      const res = await apiRequest<any>('/api/auth/demo-login', {
+        method: 'POST',
+        body: { email: chosenEmail, portal: p },
+      });
+      await refresh();
+      pushToast(res.message || 'Entered read-only demo view', 'success');
+      navigate(res.redirect_url || '/dashboard');
+    } catch (err: any) {
+      pushToast(err?.message || 'Unable to start demo preview', 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const canGoogleSso =
     Boolean(googleClientId) &&
     !demoMode &&
@@ -132,31 +151,46 @@ export const LoginPage: React.FC = () => {
             </span>
           </div>
 
-          {demoMode && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem' }}>
-                <span style={{ color: 'var(--text-2)', fontWeight: 600 }}>Quick Demo Logins</span>
-                <span className="pill pill-neutral" style={{ fontSize: '0.72rem' }}>Password: {demoPassword || 'Hotel@123'}</span>
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {QUICK_CHIPS.map((c) => (
-                  <button
-                    key={c.email}
-                    type="button"
-                    className="tab-chip"
-                    style={{ minHeight: 32, padding: '4px 11px', fontSize: '0.77rem' }}
-                    onClick={() => {
-                      setPortal(c.isGuest ? 'guest' : 'staff');
-                      setEmail(c.email);
-                      setPassword(demoPassword || 'Hotel@123');
-                    }}
-                  >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6, fontSize: '0.78rem' }}>
+              <span style={{ color: 'var(--text-2)', fontWeight: 600 }}>Demo Accounts (Read-Only Preview)</span>
+              <span className="pill pill-neutral" style={{ fontSize: '0.72rem' }}>
+                {demoMode ? `View-only or Pw: ${demoPassword || 'Hotel@123'}` : 'Sample data · View only'}
+              </span>
             </div>
-          )}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {QUICK_CHIPS.map((c) => (
+                <button
+                  key={c.email}
+                  type="button"
+                  className="tab-chip"
+                  disabled={busy}
+                  style={{ minHeight: 32, padding: '4px 11px', fontSize: '0.77rem' }}
+                  onClick={() => {
+                    const targetPortal = c.isGuest ? 'guest' : 'staff';
+                    setPortal(targetPortal);
+                    setEmail(c.email);
+                    if (demoMode) {
+                      setPassword(demoPassword || 'Hotel@123');
+                    } else {
+                      demoPreviewLogin(c.email, targetPortal);
+                    }
+                  }}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={busy}
+              onClick={() => demoPreviewLogin()}
+              style={{ width: '100%' }}
+            >
+              Preview Read-Only Demo (No Writes)
+            </button>
+          </div>
 
           <form onSubmit={doLogin} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div className="form-field">

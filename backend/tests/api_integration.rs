@@ -292,9 +292,11 @@ async fn payment_hardening_outside_demo_mode_and_chatbot() {
     let (status, _, _) = read_json(app.clone().oneshot(req).await.unwrap()).await;
     assert_eq!(status, StatusCode::FORBIDDEN);
 
-    // Chatbot responds cleanly across KB, typos, catalog lookup, and identity (without falling back to human)
+    // Chatbot responds cleanly across KB, typos, casual greetings, catalog lookup, and identity (without asterisks)
     for (msg, expected_substr) in [
+        ("Yo", "Nur-e-Haya"),
         ("What time is check in?", "2:00 PM"),
+        ("Tell me about room rates", "2,500"),
         ("chekin timing", "2:00 PM"),
         ("Who are you?", "Nur-e-Haya Digital Concierge"),
         ("Tell me about Galouti Kebab", "Galouti"),
@@ -311,11 +313,54 @@ async fn payment_hardening_outside_demo_mode_and_chatbot() {
         assert_eq!(body["success"], true);
         let reply = body["response"].as_str().unwrap_or("");
         assert!(
+            !reply.contains('*'),
+            "Unexpected markdown asterisk in reply for '{msg}': {reply}"
+        );
+        assert!(
             reply.contains(expected_substr),
             "Expected '{expected_substr}' in reply for '{msg}', got: {reply}"
         );
         assert_eq!(body["suggest_transfer"], false);
     }
+
+    // Read-only demo login works even when DEMO_MODE=false: reads fake sandbox data, rejects writes with 403
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri("/api/auth/demo-login")
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(json!({ "email": "admin@nur-e-haya.com", "portal": "staff" }).to_string()))
+        .unwrap();
+    let (status, demo_cookies, demo_body) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(demo_body["data"]["read_only"], true);
+    let demo_cookie = cookie_header_from(&demo_cookies);
+    let demo_csrf = demo_body["data"]["csrf_token"].as_str().unwrap().to_string();
+
+    // Reads fake seeded admin metrics cleanly
+    let req = Request::builder()
+        .uri("/api/admin/dashboard")
+        .header(header::COOKIE, &demo_cookie)
+        .body(Body::empty())
+        .unwrap();
+    let (status, _, adm_body) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(adm_body["data"]["total_rooms"].as_u64().unwrap_or(0) >= 30);
+
+    // Any write mutation is rejected with 403 Forbidden
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri("/api/admin/rooms")
+        .header(header::COOKIE, &demo_cookie)
+        .header("X-CSRF-Token", &demo_csrf)
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(json!({ "number": "999", "price": 5000 }).to_string()))
+        .unwrap();
+    let (status, _, mut_body) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    assert!(mut_body["message"].as_str().unwrap_or("").contains("read-only"));
+
+    // Real primary DB stays untouched
+    assert!(state.db.get_doc("rooms", "room_999").await.unwrap().is_none());
 
     // Unknown API returns structured 404 JSON
     let req = Request::builder().uri("/api/unknown-route").body(Body::empty()).unwrap();

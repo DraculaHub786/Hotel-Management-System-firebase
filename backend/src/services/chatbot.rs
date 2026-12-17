@@ -32,6 +32,17 @@ fn tokenize(s: &str) -> Vec<String> {
         .collect()
 }
 
+/// Remove raw markdown asterisks and legacy navigation labels so replies render cleanly.
+fn clean_chat_text(raw: &str) -> String {
+    raw.replace("**", "")
+        .replace('*', "")
+        .replace("'NEW BOOKING'", "Rooms")
+        .replace("NEW BOOKING", "Rooms")
+        .replace("'MY BOOKINGS'", "My Bookings")
+        .replace("MY BOOKINGS", "My Bookings")
+        .replace("Spa & Facilities", "Spa & Wellness")
+}
+
 fn char_bigrams(s: &str) -> Vec<(u8, u8)> {
     let b = s.as_bytes();
     if b.len() < 2 {
@@ -173,7 +184,7 @@ impl ChatbotEngine {
         if let Some(ai_text) = self.try_external_llm(message, catalog, http).await {
             let now_iso = Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
             return json!({
-                "response": ai_text,
+                "response": clean_chat_text(&ai_text),
                 "intent": if intent.is_empty() || intent == "clarify" { "ai_concierge" } else { intent },
                 "confidence": conf.max(0.92),
                 "model": "external_llm",
@@ -384,13 +395,17 @@ impl ChatbotEngine {
             });
         }
 
-        // 4. Greetings
-        let greet_words = ["hi", "hello", "hey", "namaste", "good morning", "good afternoon", "good evening", "hola"];
-        if greet_words
-            .iter()
-            .any(|w| lower == *w || (lower.starts_with(w) && tokens.len() <= 4))
+        // 4. Greetings (covers short casual greetings including yo, hey, namaste, etc.)
+        let greet_words = [
+            "hi", "hii", "hello", "helo", "hey", "heyy", "yo", "sup",
+            "namaste", "namaskar", "hola", "greetings",
+        ];
+        if (tokens.len() <= 3 && tokens.iter().any(|t| greet_words.contains(&t.as_str())))
+            || ["good morning", "good afternoon", "good evening"]
+                .iter()
+                .any(|p| lower.starts_with(p) && tokens.len() <= 4)
         {
-            let reply = self.greetings.choose(&mut rng).cloned().unwrap_or_default();
+            let reply = clean_chat_text(&self.greetings.choose(&mut rng).cloned().unwrap_or_default());
             return json!({
                 "response": reply,
                 "intent": "greeting",
@@ -429,11 +444,33 @@ impl ChatbotEngine {
         // 6. Live catalog search (dishes, spa facilities, specific rooms)
         let catalog_hit = catalog.and_then(|cat| self.lookup_catalog(&lower, &tokens, cat));
 
-        // 7. Regex + keyword + typo-tolerant fuzzy match across 40+ KB intents
+        // 7. Regex + keyword + typo-tolerant fuzzy match across KB intents
         let mut best_idx: Option<usize> = None;
         let mut best_score = 0.0_f64;
+        let filler_kw: HashSet<&str> = [
+            "about", "what", "huh", "time", "info", "information", "tell me about", "what is", "hotel",
+        ]
+        .into_iter()
+        .collect();
+        let meta_query = ["owner", "founder", "partnership", "collaborate", "company history", "about the hotel"]
+            .iter()
+            .any(|p| lower.contains(p));
 
         for (idx, rule) in self.rules.iter().enumerate() {
+            if !meta_query
+                && matches!(
+                    rule.name.as_str(),
+                    "business_introduction"
+                        | "confusion_help"
+                        | "owner_info"
+                        | "business_partnership"
+                        | "owner_inquiry"
+                        | "about_hotel"
+                        | "partnership_inquiry"
+                )
+            {
+                continue;
+            }
             let mut score = 0.0;
             for pat in &rule.patterns {
                 if pat.is_match(&lower) {
@@ -441,8 +478,12 @@ impl ChatbotEngine {
                 }
             }
             for kw in &rule.keywords {
-                if !kw.is_empty() && lower.contains(kw) {
-                    score += 1.2 + (kw.len() as f64 * 0.05);
+                if kw.is_empty() || filler_kw.contains(kw.as_str()) {
+                    continue;
+                }
+                if lower.contains(kw) {
+                    let word_bonus = if !kw.contains(' ') && tokens.iter().any(|t| t == kw) { 0.6 } else { 0.0 };
+                    score += 1.2 + word_bonus + (kw.len() as f64 * 0.05);
                 } else if kw.len() >= 4 && !kw.contains(' ') {
                     for tok in &tokens {
                         let sim = fuzzy_ratio(tok, kw);
@@ -464,7 +505,7 @@ impl ChatbotEngine {
             if cat_score >= best_score || best_score < 2.5 {
                 let conf = (0.76 + (cat_score * 0.05)).min(0.98);
                 return json!({
-                    "response": cat_reply,
+                    "response": clean_chat_text(&cat_reply),
                     "intent": cat_intent,
                     "confidence": (conf * 100.0).round() / 100.0,
                     "model": "nur_e_haya_concierge_v2",
@@ -478,7 +519,7 @@ impl ChatbotEngine {
         if let Some(idx) = best_idx {
             if best_score >= 0.9 {
                 let rule = &self.rules[idx];
-                let reply = rule.responses.choose(&mut rng).cloned().unwrap_or_default();
+                let reply = clean_chat_text(&rule.responses.choose(&mut rng).cloned().unwrap_or_default());
                 let conf = (0.68 + (best_score * 0.07)).min(0.99);
                 return json!({
                     "response": reply,
@@ -492,10 +533,10 @@ impl ChatbotEngine {
             }
         }
 
-        // 8. Clear help/fallback without dead-ending to human phone
+        // 8. Clear help/fallback without raw asterisks or dead-ending to human phone
         let _ = &self.fallback_responses;
         json!({
-            "response": "Here is what I can help with right away:\n• **Rooms & Suites**: View rates from ₹2,500/night (Heritage, Royal, Skyline Wings)\n• **Dining**: Browse 151 Veg & Non-Veg dishes or order to your room\n• **Spa & Wellness**: Reserve Abhyanga, Shirodhara, Sound Bath, Sauna & Pool slots\n• **Stays & Policies**: Check-in 2:00 PM, Check-out 11:00 AM, 48h free cancellation\n\nAsk me about any dish, room type, spa treatment, or booking step!",
+            "response": "Here is what I can help with right away:\n• Rooms & Suites: Rates from ₹2,500/night (Heritage, Royal, Skyline Wings)\n• Dining: Browse 151 Veg & Non-Veg dishes or order to your room\n• Spa & Wellness: Reserve Abhyanga, Shirodhara, Sound Bath, Sauna & Pool slots\n• Stays & Policies: Check-in 2:00 PM, Check-out 11:00 AM, 48h free cancellation\n\nAsk me about any dish, room type, spa treatment, or booking step!",
             "intent": "clarify",
             "confidence": 0.60,
             "model": "nur_e_haya_concierge_v2",
@@ -570,14 +611,14 @@ impl ChatbotEngine {
                         let dur = f["duration"].as_str().unwrap_or("60 mins");
                         let price = f["price"].as_i64().unwrap_or(0);
                         let p_txt = if price > 0 { format!("₹{price}") } else { "Complimentary".into() };
-                        format!("• **{name}** ({dur} · {p_txt})")
+                        format!("• {name} ({dur} · {p_txt})")
                     })
                     .collect();
                 return Some((
                     *top_s + 0.8,
                     "catalog_facilities".into(),
                     format!(
-                        "Here are matching **Royal Sanctuaries** experiences:\n{}\n\nOpen **Spa & Wellness** to pick a date & reserve a slot.",
+                        "Here are matching Royal Sanctuaries experiences:\n{}\n\nOpen Spa & Wellness to pick a date and reserve a slot.",
                         lines.join("\n")
                     ),
                     vec!["What are your Spa treatments and rates?".into(), "Heated rooftop pool hours".into()],
@@ -625,14 +666,14 @@ impl ChatbotEngine {
                     let name = m["name"].as_str().unwrap_or("Dish");
                     let price = m["price"].as_i64().unwrap_or(0);
                     let tag = if m["is_veg"].as_bool().unwrap_or(true) { "Veg" } else { "Non-veg" };
-                    format!("• **{name}** — ₹{price} ({tag})")
+                    format!("• {name} — ₹{price} ({tag})")
                 })
                 .collect();
             return Some((
                 *top_s + 0.8,
                 "catalog_dining".into(),
                 format!(
-                    "From our **Kitchen & Dining Menu**:\n{}\n\nVisit **Dining** to customize quantities or order straight to your room.",
+                    "From our Kitchen & Dining Menu:\n{}\n\nVisit Dining to customize quantities or order straight to your room.",
                     lines.join("\n")
                 ),
                 vec!["Breakfast & room service hours".into(), "Tell me about room rates".into()],
@@ -664,14 +705,14 @@ impl ChatbotEngine {
                     let rtype = r["type"].as_str().unwrap_or("Suite");
                     let price = r["price"].as_i64().unwrap_or(3500);
                     let status = r["status"].as_str().unwrap_or("available");
-                    format!("• **Room {num} — {rtype}**: ₹{price}/night ({status})")
+                    format!("• Room {num} ({rtype}): ₹{price}/night ({status})")
                 })
                 .collect();
             return Some((
                 *top_s,
                 "catalog_rooms".into(),
                 format!(
-                    "Matching **Rooms & Suites** at Nur-e-Haya:\n{}\n\nVisit **Stay / Rooms** to pick dates and reserve instantly.",
+                    "Matching Rooms & Suites at Nur-e-Haya:\n{}\n\nVisit Rooms to pick dates and reserve instantly.",
                     lines.join("\n")
                 ),
                 vec!["What are check-in and check-out times?".into(), "What is your cancellation policy?".into()],

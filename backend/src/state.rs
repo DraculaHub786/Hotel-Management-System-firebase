@@ -2,8 +2,8 @@ use crate::auth::{extract_session, RateLimiter, SessionData};
 use crate::config::AppConfig;
 use crate::db::firestore::FirestoreDb;
 use crate::db::memory::MemoryDb;
-use crate::db::seed::{bootstrap_admin, seed_demo_data, CatalogData};
-use crate::db::SharedDb;
+use crate::db::seed::{bootstrap_admin, seed_demo_data, seed_demo_records, CatalogData};
+use crate::db::{RoutingDb, SharedDb};
 use crate::services::chatbot::ChatbotEngine;
 use crate::sync::SyncHub;
 use axum::http::HeaderMap;
@@ -22,6 +22,7 @@ pub struct OtpRecord {
 pub struct AppState {
     pub config: Arc<AppConfig>,
     pub db: SharedDb,
+    pub demo_sandbox: SharedDb,
     pub sync: Arc<SyncHub>,
     pub catalog: Arc<CatalogData>,
     pub chatbot: Arc<ChatbotEngine>,
@@ -53,9 +54,14 @@ impl AppState {
         }
         bootstrap_admin(db.as_ref(), &config).await;
 
+        let demo_sandbox: SharedDb = Arc::new(MemoryDb::new());
+        seed_demo_records(demo_sandbox.as_ref(), &config.demo_password, &catalog).await;
+        let routing_db: SharedDb = Arc::new(RoutingDb::new(db, demo_sandbox.clone()));
+
         Ok(Self {
             config: Arc::new(config),
-            db,
+            db: routing_db,
+            demo_sandbox,
             sync: Arc::new(SyncHub::new()),
             catalog,
             chatbot: Arc::new(ChatbotEngine::load()),

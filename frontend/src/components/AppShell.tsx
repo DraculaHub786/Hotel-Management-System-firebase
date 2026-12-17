@@ -88,7 +88,7 @@ interface AppShellProps {
 }
 
 export const AppShell: React.FC<AppShellProps> = ({ title, publicLayout, fullBleed, children }) => {
-  const { authenticated, apiUnreachable, user, role, redirectUrl, logout } = useAuth();
+  const { authenticated, readOnly, apiUnreachable, user, role, redirectUrl, logout } = useAuth();
   const { count: cartCount } = useCart();
   const { resolved, setPref } = useTheme();
   const { pushToast } = useToast();
@@ -180,6 +180,44 @@ export const AppShell: React.FC<AppShellProps> = ({ title, publicLayout, fullBle
     >
       <AlertTriangle size={16} />
       <span>Backend API unreachable on port 5000. Run <code>.\start-demo.ps1</code> or start the Rust server on port 5000.</span>
+    </div>
+  ) : readOnly ? (
+    <div
+      role="status"
+      style={{
+        background: 'var(--warn-soft)',
+        color: 'var(--warn)',
+        borderBottom: '1px solid var(--border)',
+        padding: '8px 14px',
+        fontSize: '0.82rem',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+        gap: 10,
+        textAlign: 'center',
+      }}
+    >
+      <span>Demo Preview (Read-Only) — Viewing sample demo data; edits &amp; submissions are disabled.</span>
+      <button
+        type="button"
+        onClick={async () => {
+          await logout();
+          navigate('/login');
+        }}
+        style={{
+          background: 'transparent',
+          border: '1px solid currentColor',
+          color: 'inherit',
+          borderRadius: 999,
+          padding: '2px 10px',
+          fontSize: '0.75rem',
+          fontWeight: 600,
+          cursor: 'pointer',
+        }}
+      >
+        Exit Demo
+      </button>
     </div>
   ) : null;
 
@@ -307,13 +345,13 @@ export const AppShell: React.FC<AppShellProps> = ({ title, publicLayout, fullBle
       <div className="public-shell">
         <header className="public-nav">
           <div className="public-nav-inner">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexShrink: 0 }}>
               <button type="button" className="hamburger-btn" onClick={() => setDrawerOpen(true)} aria-label="Open navigation menu">
                 <Menu size={20} />
               </button>
               <Link to="/" className="brand-mark">
                 <BrandCrest />
-                <span className="brand-title" style={{ fontSize: '1.1rem' }}>Nur-e-Haya</span>
+                <span className="brand-title">Nur-e-Haya</span>
               </Link>
             </div>
 
@@ -339,7 +377,7 @@ export const AppShell: React.FC<AppShellProps> = ({ title, publicLayout, fullBle
               ) : (
                 <>
                   <Link to="/login" className="desktop-only" style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--teal)' }}>Sign in</Link>
-                  <Link to="/rooms" className="btn btn-primary btn-sm">Reserve</Link>
+                  <Link to="/rooms" className="btn btn-primary btn-sm public-nav-reserve-btn">Reserve</Link>
                 </>
               )}
             </div>

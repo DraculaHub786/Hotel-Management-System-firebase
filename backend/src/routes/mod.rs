@@ -13,6 +13,7 @@ pub mod security;
 pub mod services;
 
 use crate::auth::constant_time_eq;
+use crate::db::DEMO_SANDBOX_ACTIVE;
 use crate::error::api_error;
 use crate::state::AppState;
 use axum::body::Body;
@@ -32,6 +33,8 @@ use tower_http::services::ServeDir;
 const CSRF_EXEMPT_PREFIXES: &[&str] = &[
     "/api/auth/login",
     "/api/login",
+    "/api/auth/demo-login",
+    "/api/demo-login",
     "/api/auth/register",
     "/api/register",
     "/api/auth/google",
@@ -55,18 +58,51 @@ async fn csrf_middleware(
 ) -> Response {
     let method = req.method().clone();
     let path = req.uri().path().to_string();
+    let sess = state.session(req.headers());
+    let is_mutation = !matches!(method, Method::GET | Method::HEAD | Method::OPTIONS | Method::TRACE);
+
+    // Enforce read-only preview mode across all API mutations (except signing out,
+    // switching sessions, or read-only Q&A chatbot queries).
+    if sess.read_only && path.starts_with("/api/") && is_mutation {
+        let allowed_readonly_post = matches!(
+            path.as_str(),
+            "/api/auth/logout"
+                | "/api/auth/login"
+                | "/api/login"
+                | "/api/auth/demo-login"
+                | "/api/demo-login"
+                | "/api/auth/register"
+                | "/api/register"
+                | "/api/chatbot"
+                | "/api/chatbot/message"
+        );
+        if !allowed_readonly_post {
+            return api_error(
+                StatusCode::FORBIDDEN,
+                "Demo preview accounts are read-only. Changes cannot be saved.",
+            )
+            .into_response();
+        }
+    }
+
+    let run_next = |r: Request<Body>| async move {
+        if sess.read_only {
+            DEMO_SANDBOX_ACTIVE.scope(true, next.run(r)).await
+        } else {
+            next.run(r).await
+        }
+    };
 
     if state.csrf_bypass_for_tests
-        || matches!(method, Method::GET | Method::HEAD | Method::OPTIONS | Method::TRACE)
+        || !is_mutation
         || !path.starts_with("/api/")
         || CSRF_EXEMPT_PREFIXES.iter().any(|p| path.starts_with(p))
     {
-        return next.run(req).await;
+        return run_next(req).await;
     }
 
-    let sess = state.session(req.headers());
     if sess.user_email.is_none() {
-        return next.run(req).await;
+        return run_next(req).await;
     }
 
     if let Some(hdr) = req
@@ -79,7 +115,7 @@ async fn csrf_middleware(
             && !sess.csrf_token.is_empty()
             && constant_time_eq(hdr, &sess.csrf_token)
         {
-            return next.run(req).await;
+            return run_next(req).await;
         }
         return api_error(StatusCode::FORBIDDEN, "Invalid or missing CSRF token.").into_response();
     }
@@ -102,7 +138,7 @@ async fn csrf_middleware(
     }
 
     let rebuilt = Request::from_parts(parts, Body::from(bytes));
-    next.run(rebuilt).await
+    run_next(rebuilt).await
 }
 
 pub fn build_router(state: AppState) -> Router {

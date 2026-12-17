@@ -38,6 +38,8 @@ pub struct SessionData {
     #[serde(default)]
     pub chat_session_id: Option<String>,
     #[serde(default)]
+    pub read_only: bool,
+    #[serde(default)]
     pub exp: i64,
 }
 
