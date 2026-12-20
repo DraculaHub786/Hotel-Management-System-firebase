@@ -38,7 +38,10 @@ export const KitchenMenuAvailabilityPage: React.FC = () => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center' }}>
           <input className="input" style={{ flex: '1 1 220px' }} placeholder="Filter menu dishes..." value={q} onChange={(e) => setQ(e.target.value)} />
-          <Link to="/staff/kitchen" className="btn btn-secondary btn-sm">Back to Kitchen KDS</Link>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <Link to="/staff/proposals" className="btn btn-primary btn-sm">Propose New Recipe</Link>
+            <Link to="/staff/kitchen" className="btn btn-secondary btn-sm">Back to Kitchen KDS</Link>
+          </div>
         </div>
         <div className="grid-cards">
           {filtered.slice(0, 60).map((m) => {

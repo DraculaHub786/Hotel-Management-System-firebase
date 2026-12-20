@@ -394,6 +394,46 @@ pub async fn seed_demo_records(db: &dyn DbBackend, demo_password: &str, catalog:
     });
     let _ = db.set_doc("banquet_bookings", "enq_demo_01", enq_seed.as_object().unwrap().clone()).await;
 
+    let chef_prop = json!({
+        "id": "prop_chef_demo_01",
+        "proposal_type": "menu",
+        "name": "Kolhapuri Pandhra Rassa Thali",
+        "category": "Mains",
+        "price": 680.0,
+        "prep": "25 mins",
+        "is_veg": false,
+        "description": "Traditional aromatic white coconut-cashew broth served with slow-cooked heritage cuts and bhakri.",
+        "recipe_notes": "Coconut paste, cashew emulsion, cardamom, cloves, slow-simmered 45 mins.",
+        "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+        "image_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+        "status": "pending",
+        "submitted_by": "chef@nur-e-haya.com",
+        "submitted_by_name": "Head Chef",
+        "submitted_role": "chef",
+        "created_at": now,
+    });
+    let _ = db.set_doc("catalog_proposals", "prop_chef_demo_01", chef_prop.as_object().unwrap().clone()).await;
+
+    let spa_prop = json!({
+        "id": "prop_spa_demo_01",
+        "proposal_type": "facility",
+        "name": "Maratha Royal Ubtan & Rose Hydro Ritual",
+        "category": "Ayurvedic Spa & Wellness",
+        "price": 4600.0,
+        "duration": "90 mins",
+        "location": "Floor 3, Royal Sanctuary",
+        "slots": ["10:00 AM", "01:30 PM", "05:00 PM"],
+        "description": "Exfoliating chickpea-sandalwood ubtan wrap followed by warm damask rose petal hydrotherapy.",
+        "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80",
+        "image_url": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80",
+        "status": "pending",
+        "submitted_by": "spa@nur-e-haya.com",
+        "submitted_by_name": "Spa & Wellness Attendant",
+        "submitted_role": "spa",
+        "created_at": now,
+    });
+    let _ = db.set_doc("catalog_proposals", "prop_spa_demo_01", spa_prop.as_object().unwrap().clone()).await;
+
     info!("Demo database seeded cleanly (21 users, {} rooms, {} menu items, {} tables)", catalog.rooms.len(), catalog.menu_items.len(), catalog.tables.len());
 }
 

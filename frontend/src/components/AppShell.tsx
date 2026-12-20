@@ -88,7 +88,7 @@ interface AppShellProps {
 }
 
 export const AppShell: React.FC<AppShellProps> = ({ title, publicLayout, fullBleed, children }) => {
-  const { authenticated, readOnly, apiUnreachable, user, role, redirectUrl, logout } = useAuth();
+  const { authenticated, readOnly, demoMode, apiUnreachable, user, role, redirectUrl, logout } = useAuth();
   const { count: cartCount } = useCart();
   const { resolved, setPref } = useTheme();
   const { pushToast } = useToast();
@@ -218,6 +218,20 @@ export const AppShell: React.FC<AppShellProps> = ({ title, publicLayout, fullBle
       >
         Exit Demo
       </button>
+    </div>
+  ) : demoMode && authenticated ? (
+    <div
+      role="status"
+      style={{
+        background: 'var(--teal-soft)',
+        color: 'var(--teal)',
+        borderBottom: '1px solid var(--border)',
+        padding: '6px 14px',
+        fontSize: '0.78rem',
+        textAlign: 'center',
+      }}
+    >
+      In-Memory Demo Mode — Edits &amp; approvals affect temporary demo memory only (never Firebase).
     </div>
   ) : null;
 

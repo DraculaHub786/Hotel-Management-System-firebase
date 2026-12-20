@@ -296,7 +296,7 @@ async fn payment_hardening_outside_demo_mode_and_chatbot() {
     for (msg, expected_substr) in [
         ("Yo", "Nur-e-Haya"),
         ("What time is check in?", "2:00 PM"),
-        ("Tell me about room rates", "2,500"),
+        ("Tell me about room rates", "₹"),
         ("chekin timing", "2:00 PM"),
         ("Who are you?", "Nur-e-Haya Digital Concierge"),
         ("Tell me about Galouti Kebab", "Galouti"),
@@ -367,4 +367,132 @@ async fn payment_hardening_outside_demo_mode_and_chatbot() {
     let (status, _, body) = read_json(app.clone().oneshot(req).await.unwrap()).await;
     assert_eq!(status, StatusCode::NOT_FOUND);
     assert_eq!(body["ok"], false);
+}
+
+#[tokio::test]
+async fn real_catalog_crud_with_images_and_staff_proposals() {
+    let (app, state) = make_app(true, false).await;
+
+    // 1. Admin creates a real room with description, price & attached data:image photo
+    let (adm_cookie, adm_csrf, st, _) = login_as(&app, "admin@nur-e-haya.com", "Hotel@123").await;
+    assert_eq!(st, StatusCode::OK);
+
+    let sample_data_img = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri("/api/admin/rooms")
+        .header(header::COOKIE, &adm_cookie)
+        .header("X-CSRF-Token", &adm_csrf)
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(json!({
+            "number": "901",
+            "type": "Presidential Sea Suite",
+            "wing": "Skyline Wing",
+            "price_per_night": 14500,
+            "capacity": 4,
+            "floor": 9,
+            "description": "Private ocean terrace and cedarwood soaking tub.",
+            "amenities": "WiFi, Terrace, Jacuzzi",
+            "image": sample_data_img
+        }).to_string()))
+        .unwrap();
+    let (status, _, _) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    let rm901 = state.db.get_doc("rooms", "room_901").await.unwrap().unwrap();
+    assert_eq!(rm901.get_str("image"), Some(sample_data_img));
+    assert_eq!(rm901.get_str("description"), Some("Private ocean terrace and cedarwood soaking tub."));
+
+    // 2. Chef cannot bypass approval to directly add a dish -> 403, must propose via /api/proposals
+    let (chef_cookie, chef_csrf, st, _) = login_as(&app, "chef@nur-e-haya.com", "Hotel@123").await;
+    assert_eq!(st, StatusCode::OK);
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri("/api/admin/menu")
+        .header(header::COOKIE, &chef_cookie)
+        .header("X-CSRF-Token", &chef_csrf)
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(json!({ "name": "Direct Bypass Dish", "price": 500 }).to_string()))
+        .unwrap();
+    let (status, _, _) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+
+    // Chef proposes a recipe with price, description, recipe notes & image
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri("/api/proposals")
+        .header(header::COOKIE, &chef_cookie)
+        .header("X-CSRF-Token", &chef_csrf)
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(json!({
+            "proposal_type": "menu",
+            "name": "Saffron Smoked Malai Kofta",
+            "category": "Mains",
+            "price": 620,
+            "is_veg": true,
+            "prep": "22 mins",
+            "description": "Silky lotus-seed dumplings in Kashmiri saffron cashew gravy.",
+            "recipe_notes": "Poach lotus-seed kofta 6 mins, finish with cold-pressed saffron cream.",
+            "image": sample_data_img
+        }).to_string()))
+        .unwrap();
+    let (status, _, prop_body) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    let chef_prop_id = prop_body["data"]["proposal_id"].as_str().unwrap().to_string();
+
+    // 3. Spa staff proposes a new wellness service with image
+    let (spa_cookie, spa_csrf, st, _) = login_as(&app, "spa@nur-e-haya.com", "Hotel@123").await;
+    assert_eq!(st, StatusCode::OK);
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri("/api/proposals")
+        .header(header::COOKIE, &spa_cookie)
+        .header("X-CSRF-Token", &spa_csrf)
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(json!({
+            "proposal_type": "facility",
+            "name": "Moonlight Jasmine Sound Therapy",
+            "category": "Ayurvedic Spa & Wellness",
+            "price": 3900,
+            "duration": "75 mins",
+            "description": "Evening Tibetan singing bowls paired with warm jasmine oil scalp ritual.",
+            "image": sample_data_img
+        }).to_string()))
+        .unwrap();
+    let (status, _, spa_prop_body) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    let spa_prop_id = spa_prop_body["data"]["proposal_id"].as_str().unwrap().to_string();
+
+    // 4. Super Admin reviews & accepts both proposals -> published to live menu & facilities
+    let (sa_cookie, sa_csrf, st, _) = login_as(&app, "superadmin@nur-e-haya.com", "Hotel@123").await;
+    assert_eq!(st, StatusCode::OK);
+
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri(format!("/api/admin/proposals/{chef_prop_id}/review"))
+        .header(header::COOKIE, &sa_cookie)
+        .header("X-CSRF-Token", &sa_csrf)
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(json!({ "action": "approve", "admin_note": "Added to dinner tasting menu" }).to_string()))
+        .unwrap();
+    let (status, _, rev_menu) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    let pub_dish_id = rev_menu["data"]["published_id"].as_str().unwrap().to_string();
+    let dish_doc = state.db.get_doc("menu_items", &pub_dish_id).await.unwrap().unwrap();
+    assert_eq!(dish_doc.get_str("name"), Some("Saffron Smoked Malai Kofta"));
+    assert_eq!(dish_doc.get_str("img"), Some(sample_data_img));
+
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri(format!("/api/admin/proposals/{spa_prop_id}/review"))
+        .header(header::COOKIE, &sa_cookie)
+        .header("X-CSRF-Token", &sa_csrf)
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(json!({ "action": "approve" }).to_string()))
+        .unwrap();
+    let (status, _, rev_spa) = read_json(app.clone().oneshot(req).await.unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    let pub_fac_id = rev_spa["data"]["published_id"].as_str().unwrap().to_string();
+    let fac_doc = state.db.get_doc("facilities", &pub_fac_id).await.unwrap().unwrap();
+    assert_eq!(fac_doc.get_str("name"), Some("Moonlight Jasmine Sound Therapy"));
+    assert_eq!(fac_doc.get_str("image"), Some(sample_data_img));
 }

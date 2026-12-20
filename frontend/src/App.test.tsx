@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { formatInr, statusTone } from './lib/format';
+import { sanitizeDecimalInput } from './components/CatalogProposalSection';
 import { diningImageUrl, facilityImageUrl, roomImageUrl } from './lib/media';
 import { getNavForRole } from './lib/navConfig';
 import App from './App';
@@ -23,6 +24,7 @@ describe('INR formatter & status helpers', () => {
     expect(roomImageUrl('Deluxe Double')).toBe('/static/images/double-room.webp');
     expect(roomImageUrl('Royal Suite')).toBe('/static/images/suite-room.webp');
     expect(roomImageUrl('Luxury Villa')).toBe('/static/images/luxury-room.jpg');
+    expect(roomImageUrl({ type: 'Deluxe Double', image: 'data:image/jpeg;base64,xyz' })).toBe('data:image/jpeg;base64,xyz');
     expect(roomImageUrl(undefined)).toBe('/static/images/default-room.png');
     expect(diningImageUrl({ img: 'https://images.unsplash.com/photo-1544025162-d76694265947' })).toContain('unsplash');
     expect(diningImageUrl(null)).toBe('/static/images/dish-fallback.svg');
@@ -33,7 +35,7 @@ describe('INR formatter & status helpers', () => {
 
 describe('Role-based navigation & Mobile Bottom Tabs', () => {
   it('always provides 4 bottom tabs for every role plus drawer menu trigger', () => {
-    for (const r of ['guest', 'front_desk', 'chef', 'housekeeping', 'manager', 'admin', 'super_admin']) {
+    for (const r of ['guest', 'front_desk', 'chef', 'housekeeping', 'spa', 'manager', 'admin', 'super_admin']) {
       const nav = getNavForRole(r, true);
       expect(nav.bottomTabs.length).toBe(4);
       expect(nav.sections.length).toBeGreaterThan(0);
@@ -117,6 +119,13 @@ describe('SPA Landing & Mobile Shell', () => {
     fireEvent.change(input, { target: { value: 'Abhyanga massage' } });
     fireEvent.click(screen.getByLabelText(/Send message/i));
     expect(await screen.findByText(/Abhyanga Full-Body Warm Herbal Oil Massage/i)).toBeInTheDocument();
+  });
+
+  it('normalizes decimal inputs without leaving a leading zero before digits', () => {
+    expect(sanitizeDecimalInput('')).toBe('');
+    expect(sanitizeDecimalInput('0')).toBe('0');
+    expect(sanitizeDecimalInput('0200')).toBe('200');
+    expect(sanitizeDecimalInput('0045.50')).toBe('45.50');
   });
 
   it('shows read-only demo accounts on /login even when demo_mode is false', async () => {

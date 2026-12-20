@@ -169,13 +169,62 @@ async function main() {
     await page.getByRole('button', { name: 'Enter Staff Workspace' }).click();
     await page.waitForURL('**/admin', { timeout: 8000 });
 
-    for (const adminRoute of ['/admin/rooms', '/admin/menu', '/admin/refunds', '/accounts/ledger', '/accounts/invoices/b_demo_8812', '/manager/calendar', '/super-admin/audit-log']) {
+    for (const adminRoute of ['/admin/rooms', '/admin/menu', '/admin/facilities', '/admin/proposals', '/admin/refunds', '/accounts/ledger', '/accounts/invoices/b_demo_8812', '/manager/calendar', '/super-admin/audit-log']) {
       await page.goto(BASE + adminRoute, { waitUntil: 'networkidle' });
       await checkNoOverflowAndImages(page, { name: 'phone_360', width: 360, height: 800 }, adminRoute, failures);
     }
     report.flows.adminAndAccountsMobile = 'passed';
 
-    // 2e. Read-only Demo Preview Mode blocks writes cleanly
+    // 2e. Chef Proposes New Recipe (with image URL) -> Spa Portal check -> Admin Accepts & Publishes
+    await page.getByLabel('Open full menu').click();
+    await page.getByRole('button', { name: 'Sign Out' }).click();
+    await page.waitForURL(BASE + '/', { timeout: 6000 });
+
+    await page.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Kitchen/Chef', exact: true }).click();
+    await page.getByRole('button', { name: 'Enter Staff Workspace' }).click();
+    await page.waitForURL('**/staff/kitchen', { timeout: 8000 });
+    await checkNoOverflowAndImages(page, { name: 'phone_360', width: 360, height: 800 }, '/staff/kitchen', failures);
+
+    await page.getByRole('button', { name: 'Propose New Recipe / Dish' }).click();
+    await page.getByPlaceholder('e.g. Saffron Kashmiri Pulao').fill('E2E Royal Saffron Pulao');
+    const priceInput = page.locator('#proposal-price');
+    await priceInput.fill('');
+    await priceInput.pressSequentially('200');
+    const priceVal = await priceInput.inputValue();
+    if (priceVal !== '200') {
+      failures.push(`[phone_360] Price input retained leading zero: expected '200', got '${priceVal}'`);
+    }
+    await page.getByPlaceholder('Guest-facing description, key highlights...').fill('Aged basmati slow-cooked with saffron and toasted almonds.');
+    await page.getByPlaceholder('https://... or attach photo below').fill('/static/images/dish-fallback.svg');
+    await page.getByRole('button', { name: 'Submit Proposal to Admin' }).click();
+    await page.waitForSelector('text=E2E Royal Saffron Pulao', { timeout: 6000 });
+
+    await page.getByLabel('Open full menu').click();
+    await page.getByRole('button', { name: 'Sign Out' }).click();
+    await page.waitForURL(BASE + '/', { timeout: 6000 });
+
+    await page.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Spa & Wellness', exact: true }).click();
+    await page.getByRole('button', { name: 'Enter Staff Workspace' }).click();
+    await page.waitForURL('**/wellness/spa', { timeout: 8000 });
+    await checkNoOverflowAndImages(page, { name: 'phone_360', width: 360, height: 800 }, '/wellness/spa', failures);
+
+    await page.getByLabel('Open full menu').click();
+    await page.getByRole('button', { name: 'Sign Out' }).click();
+    await page.waitForURL(BASE + '/', { timeout: 6000 });
+
+    await page.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Admin', exact: true }).click();
+    await page.getByRole('button', { name: 'Enter Staff Workspace' }).click();
+    await page.waitForURL('**/admin', { timeout: 8000 });
+    await page.goto(BASE + '/admin/proposals', { waitUntil: 'networkidle' });
+    await page.waitForSelector('text=E2E Royal Saffron Pulao', { timeout: 6000 });
+    await page.getByRole('button', { name: 'Accept & Publish' }).first().click();
+    await page.waitForTimeout(400);
+    report.flows.chefSpaProposalsAndAdminApproval = 'passed';
+
+    // 2f. Read-only Demo Preview Mode blocks writes cleanly
     await page.goto(BASE + '/login', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Preview Read-Only Demo (No Writes)' }).click();
     await page.waitForSelector('text=/Demo Preview \\(Read-Only\\)/i', { timeout: 6000 });

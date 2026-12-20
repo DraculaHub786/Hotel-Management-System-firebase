@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppShell } from '../components/AppShell';
+import { CatalogProposalSection } from '../components/CatalogProposalSection';
 import { ResponsiveDataView } from '../components/ResponsiveDataView';
 import { StatusPill } from '../components/StatusPill';
 import { useToast } from '../context/ToastContext';
@@ -348,7 +349,14 @@ export const KitchenPortal: React.FC = () => {
           <Link to="/staff/kitchen/menu" className="tab-chip">Menu 86 Control</Link>
           <Link to="/dining/inventory" className="tab-chip">Pantry Inventory</Link>
           <Link to="/staff/room-service" className="tab-chip">Room Service Dispatch</Link>
+          <Link to="/staff/proposals" className="tab-chip">All Proposals</Link>
         </div>
+        <CatalogProposalSection
+          defaultType="menu"
+          title="Chef Recipes & New Dish Proposals"
+          subtitle="Add new recipes with dish name, price, description, and photo — forwarded to Admin to publish live."
+          buttonLabel="Propose New Recipe / Dish"
+        />
         <div className="grid-cards">
           {orders.length === 0 ? (
             <div className="card">Kitchen queue is clear!</div>
@@ -602,3 +610,57 @@ export const SimpleStaffListPortal: React.FC<{ title: string; endpoint: string }
     </AppShell>
   );
 };
+
+export const SpaStaffPortal: React.FC = () => {
+  const [bookings, setBookings] = useState<any[]>([]);
+  useEffect(() => {
+    apiRequest<any[]>('/api/wellness/spa').then(setBookings).catch(() => {});
+  }, []);
+
+  return (
+    <AppShell title="Spa & Wellness Staff">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <CatalogProposalSection
+          defaultType="facility"
+          allowTypeSwitch
+          title="Propose Spa Treatment or Wellness Experience"
+          subtitle="Submit new therapies, cabanas, or wellness packages with pricing, description & photo for Admin acceptance."
+          buttonLabel="Propose Spa / Wellness Service"
+        />
+
+        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <strong>Upcoming Spa Appointments ({bookings.length})</strong>
+          {bookings.length === 0 ? (
+            <div style={{ fontSize: '0.86rem', color: 'var(--text-2)' }}>No spa appointments booked yet.</div>
+          ) : (
+            <div className="grid-cards">
+              {bookings.map((b, i) => (
+                <div className="card-muted" key={b.id || i} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <strong>{b.facility_name || b.treatment || 'Spa Session'}</strong>
+                    <StatusPill status={b.status || 'confirmed'} />
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-2)' }}>
+                    {b.guest_name || b.user_email} · {b.date} at {b.slot_time}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </AppShell>
+  );
+};
+
+export const StaffProposalsPage: React.FC = () => (
+  <AppShell title="Submit Catalog Proposal">
+    <CatalogProposalSection
+      defaultType="facility"
+      allowTypeSwitch
+      title="Department Catalog Proposals"
+      subtitle="Chefs, Spa therapists, Front Desk & Engineering staff can propose new dishes, spa treatments, rooms, or features for Admin approval."
+      buttonLabel="Propose New Catalog Item"
+    />
+  </AppShell>
+);

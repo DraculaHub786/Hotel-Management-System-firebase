@@ -594,7 +594,7 @@ impl ChatbotEngine {
                 }
             }
             if has_name_hit && s >= 3.5 {
-                s += 3.0;
+                s += 6.0;
             }
             if s >= 2.0 {
                 fac_hits.push((s, f));
@@ -651,7 +651,7 @@ impl ChatbotEngine {
                 }
             }
             if has_name_hit && s >= 3.5 {
-                s += 3.0;
+                s += 6.0;
             }
             if s >= 2.2 {
                 dish_hits.push((s, m));

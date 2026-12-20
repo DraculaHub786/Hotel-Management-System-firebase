@@ -68,6 +68,7 @@ export function getNavForRole(role: string, authenticated: boolean): {
             { label: 'Manage Rooms', to: '/admin/rooms', icon: 'bed' },
             { label: 'Manage Menu', to: '/admin/menu', icon: 'utensils' },
             { label: 'Manage Facilities', to: '/admin/facilities', icon: 'sparkles' },
+            { label: 'Catalog Proposals', to: '/admin/proposals', icon: 'star' },
             { label: 'All Bookings', to: '/admin/bookings', icon: 'calendar' },
             { label: 'Newsletter & CRM', to: '/admin/newsletter', icon: 'mail' },
             { label: 'Refund Approvals', to: '/admin/refunds', icon: 'creditCard' },
@@ -138,6 +139,7 @@ export function getNavForRole(role: string, authenticated: boolean): {
             { label: 'Night Audit', to: '/frontdesk/night-audit', icon: 'moon' },
             { label: 'Guest Directory', to: '/frontdesk/guests', icon: 'users' },
             { label: 'Events Calendar', to: '/events/calendar', icon: 'calendar' },
+            { label: 'Propose Room / Feature', to: '/staff/proposals', icon: 'sparkles' },
           ],
         },
       ],
@@ -158,6 +160,7 @@ export function getNavForRole(role: string, authenticated: boolean): {
           items: [
             { label: 'Kitchen KDS', to: '/staff/kitchen', icon: 'chefHat' },
             { label: 'Menu 86 Control', to: '/staff/kitchen/menu', icon: 'bookOpen' },
+            { label: 'Propose Recipe', to: '/staff/proposals', icon: 'sparkles' },
             { label: 'Tables Floorplan', to: '/dining/tables', icon: 'utensils' },
             { label: 'Room Service Queue', to: '/staff/room-service', icon: 'bell' },
             { label: 'Inventory Stock', to: '/dining/inventory', icon: 'package' },
@@ -170,6 +173,28 @@ export function getNavForRole(role: string, authenticated: boolean): {
         { label: 'Tables', to: '/dining/tables', icon: 'utensils' },
         { label: 'Delivery', to: '/staff/room-service', icon: 'bell' },
         { label: 'Stock', to: '/dining/inventory', icon: 'package' },
+      ],
+    };
+  }
+
+  if (r === 'spa') {
+    return {
+      sections: [
+        {
+          title: 'Spa & Wellness',
+          items: [
+            { label: 'Spa Desk & Bookings', to: '/wellness/spa', icon: 'sparkles' },
+            { label: 'Propose Spa / Feature', to: '/staff/proposals', icon: 'plus' },
+            { label: 'Guest Sanctuary Catalog', to: '/facilities', icon: 'calendar' },
+            { label: 'My Profile', to: '/account', icon: 'user' },
+          ],
+        },
+      ],
+      bottomTabs: [
+        { label: 'Spa Desk', to: '/wellness/spa', icon: 'sparkles' },
+        { label: 'Propose', to: '/staff/proposals', icon: 'calendar' },
+        { label: 'Alerts', to: '/notifications', icon: 'bell' },
+        { label: 'Profile', to: '/account', icon: 'user' },
       ],
     };
   }
@@ -201,6 +226,7 @@ export function getNavForRole(role: string, authenticated: boolean): {
             { label: 'Concierge Transfers', to: '/concierge/transfers', icon: 'compass' },
             { label: 'Security & Visitors', to: '/security/visitors', icon: 'shieldAlert' },
             { label: 'Accounts Ledger', to: '/accounts/ledger', icon: 'creditCard' },
+            { label: 'Propose Feature / Room', to: '/staff/proposals', icon: 'sparkles' },
             { label: 'My Profile', to: '/account', icon: 'user' },
           ],
         },

@@ -8,7 +8,7 @@ import {
   AccountsLedgerPage, InvoicePrintPage, QrVerifyPage, RefundApprovalsPage, SettlementAndTaxPage,
 } from './pages/AccountsPortals';
 import {
-  AdminAllBookingsPage, AdminAnalyticsPage, AdminFacilitiesCrudPage, AdminMenuCrudPage,
+  AdminAllBookingsPage, AdminAnalyticsPage, AdminCatalogProposalsPage, AdminFacilitiesCrudPage, AdminMenuCrudPage,
   AdminRoomsCrudPage, SuperAdminPortalExtras,
 } from './pages/AdminCrudPortals';
 import { ForgotPasswordPage, LoginPage, SignupPage, StaffInviteAcceptPage } from './pages/AuthPages';
@@ -32,7 +32,7 @@ import {
 } from './pages/StaffOpsPortals';
 import {
   ConciergeStaffPortal, DiningTablesPortal, FrontDeskPortal, HousekeepingPortal,
-  KitchenPortal, MaintenancePortal, NightAuditPage, SecurityPortal, SimpleStaffListPortal, WalkInPage,
+  KitchenPortal, MaintenancePortal, NightAuditPage, SecurityPortal, SimpleStaffListPortal, SpaStaffPortal, StaffProposalsPage, WalkInPage,
 } from './pages/StaffPortals';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -114,6 +114,9 @@ export const AppRoutes: React.FC = () => (
 
     <Route path="/staff/concierge" element={<ProtectedRoute><ConciergeStaffPortal /></ProtectedRoute>} />
     <Route path="/concierge/transfers" element={<ProtectedRoute><ConciergeTransfersPage /></ProtectedRoute>} />
+    <Route path="/wellness/spa" element={<ProtectedRoute><SpaStaffPortal /></ProtectedRoute>} />
+    <Route path="/staff/spa" element={<ProtectedRoute><SpaStaffPortal /></ProtectedRoute>} />
+    <Route path="/staff/proposals" element={<ProtectedRoute><StaffProposalsPage /></ProtectedRoute>} />
 
     <Route path="/staff/security" element={<ProtectedRoute><SecurityPortal /></ProtectedRoute>} />
     <Route path="/staff/security/flags" element={<ProtectedRoute><SecurityExtrasPage /></ProtectedRoute>} />
@@ -146,6 +149,7 @@ export const AppRoutes: React.FC = () => (
     <Route path="/admin/rooms" element={<ProtectedRoute><AdminRoomsCrudPage /></ProtectedRoute>} />
     <Route path="/admin/menu" element={<ProtectedRoute><AdminMenuCrudPage /></ProtectedRoute>} />
     <Route path="/admin/facilities" element={<ProtectedRoute><AdminFacilitiesCrudPage /></ProtectedRoute>} />
+    <Route path="/admin/proposals" element={<ProtectedRoute><AdminCatalogProposalsPage /></ProtectedRoute>} />
     <Route path="/admin/promo-codes" element={<ProtectedRoute><AdminFacilitiesCrudPage /></ProtectedRoute>} />
     <Route path="/admin/bookings" element={<ProtectedRoute><AdminAllBookingsPage /></ProtectedRoute>} />
     <Route path="/admin/incidents" element={<ProtectedRoute><SimpleStaffListPortal title="Incidents Executive Rollup" endpoint="/api/admin/incidents" /></ProtectedRoute>} />

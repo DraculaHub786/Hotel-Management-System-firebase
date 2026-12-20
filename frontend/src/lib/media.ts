@@ -1,5 +1,12 @@
-export function roomImageUrl(roomType?: string | null): string {
-  const t = (roomType || '').toLowerCase();
+export function roomImageUrl(
+  roomOrType?: string | { type?: string; image?: string; image_url?: string; img?: string } | null,
+): string {
+  if (roomOrType && typeof roomOrType === 'object') {
+    const custom = roomOrType.image || roomOrType.image_url || roomOrType.img || '';
+    if (custom.trim()) return custom;
+  }
+  const typeStr = typeof roomOrType === 'string' ? roomOrType : roomOrType?.type || '';
+  const t = typeStr.toLowerCase();
   if (t.includes('luxury') || t.includes('villa')) {
     return '/static/images/luxury-room.jpg';
   }

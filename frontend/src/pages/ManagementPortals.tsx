@@ -376,7 +376,11 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+        <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+          <Link to="/admin/rooms" className="btn btn-secondary btn-sm">Real Rooms CRUD</Link>
+          <Link to="/admin/menu" className="btn btn-secondary btn-sm">Real Menu CRUD</Link>
+          <Link to="/admin/facilities" className="btn btn-secondary btn-sm">Real Spa &amp; Features</Link>
+          <Link to="/admin/proposals" className="btn btn-primary btn-sm">Review Staff Proposals</Link>
           <a href="/api/admin/backup-export?collection=bookings" className="btn btn-secondary btn-sm">Export Bookings CSV</a>
           <a href="/api/admin/backup-export?collection=transactions" className="btn btn-secondary btn-sm">Export Transactions CSV</a>
           <a href="/api/admin/newsletter/export" className="btn btn-secondary btn-sm">Export Newsletter CSV</a>

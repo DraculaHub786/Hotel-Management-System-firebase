@@ -134,7 +134,7 @@ export const RoomsPage: React.FC = () => {
                 <div className="card" key={rm.id || rm.number} style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
                   <div style={{ position: 'relative' }}>
                     <img
-                      src={roomImageUrl(rm.type)}
+                      src={roomImageUrl(rm)}
                       alt={`Room ${rm.number} — ${rm.type || 'Suite'}`}
                       className="room-photo"
                       loading="lazy"
@@ -197,7 +197,7 @@ export const RoomDetailPage: React.FC = () => {
     <AppShell title={`Room ${room.number}`} publicLayout>
       <div className="card" style={{ maxWidth: 680, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <img
-          src={roomImageUrl(room.type)}
+          src={roomImageUrl(room)}
           alt={`Room ${room.number}`}
           className="room-photo"
           onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/static/images/default-room.png'; }}

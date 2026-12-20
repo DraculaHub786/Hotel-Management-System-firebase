@@ -19,7 +19,7 @@ pub fn router() -> Router<AppState> {
         .route("/api/events/calendar", get(events_calendar_get).post(events_calendar_post))
         .route("/api/events/enquiries", get(enquiries_get))
         .route("/api/events/enquiries/:id/respond", post(enquiry_respond))
-        .route("/api/wellness/spa", post(spa_book_api))
+        .route("/api/wellness/spa", get(spa_bookings_list_api).post(spa_book_api))
         .route("/api/wellness/fitness", post(fitness_book_api))
 }
 
@@ -41,11 +41,11 @@ async fn facility_detail_api(
     State(state): State<AppState>,
     Path(id): Path<String>,
 ) -> Result<impl IntoResponse, AppError> {
-    if let Some(item) = state.catalog.facilities_catalog.get(&id) {
-        return Ok(api_success(item.clone()));
-    }
     if let Ok(Some(doc)) = state.db.get_doc("facilities", &id).await {
         return Ok(api_success(doc.into_value_with_id()));
+    }
+    if let Some(item) = state.catalog.facilities_catalog.get(&id) {
+        return Ok(api_success(item.clone()));
     }
     Err(AppError::not_found("Facility not found"))
 }
@@ -232,6 +232,18 @@ async fn enquiry_respond(
     upd.insert("responded_at".into(), json!(Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)));
     let _ = state.db.update_doc("banquet_bookings", &id, upd).await.map_err(AppError::internal)?;
     Ok(api_success(json!({ "message": format!("Proposal of ₹{quote} dispatched to client.") })))
+}
+
+async fn spa_bookings_list_api(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<impl IntoResponse, AppError> {
+    let sess = state.session(&headers);
+    require_roles(&sess, &["admin", "super_admin", "manager", "spa", "concierge", "front_desk"], state.db.as_ref(), "/api/wellness/spa").await?;
+    let mut docs = state.db.stream("spa_bookings").await.unwrap_or_default();
+    docs.sort_by(|a, b| crate::db::safe_sort_key(b.data.get("created_at")).cmp(&crate::db::safe_sort_key(a.data.get("created_at"))));
+    let out: Vec<Value> = docs.into_iter().map(|d| d.into_value_with_id()).collect();
+    Ok(api_success(out))
 }
 
 async fn spa_book_api(

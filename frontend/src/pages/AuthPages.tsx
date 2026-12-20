@@ -17,6 +17,7 @@ const QUICK_CHIPS = [
   { label: 'Engineer', email: 'maintenance@nur-e-haya.com', isGuest: false },
   { label: 'Security', email: 'security@nur-e-haya.com', isGuest: false },
   { label: 'Concierge', email: 'concierge@nur-e-haya.com', isGuest: false },
+  { label: 'Spa & Wellness', email: 'spa@nur-e-haya.com', isGuest: false },
   { label: 'Accounts', email: 'accountant@nur-e-haya.com', isGuest: false },
   { label: 'Manager', email: 'manager@nur-e-haya.com', isGuest: false },
   { label: 'Admin', email: 'admin@nur-e-haya.com', isGuest: false },
